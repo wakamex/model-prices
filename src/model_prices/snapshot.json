@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "25bb0240955ad7c05e454183918f812c39351ee8",
-  "committed_at": "2026-11-29T14:18:00Z",
+  "commit": "ad3969fddcd5f6f0b2a1e0abcd926ff205eaf332",
+  "committed_at": "2026-11-29T17:05:33Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -21663,6 +21663,16 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "input": 0.1,
+       "output": 0.3,
+       "source": "https://github.com/sst/models.dev/commit/ad3969fddcd5",
+       "valid_from": "2026-11-29T17:05:33Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-29T17:05:33Z"
      }
     ]
    },
@@ -21694,6 +21704,23 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-10-20T03:20:56Z"
+     },
+     {
+      "rates": {
+       "input": 0.1,
+       "output": 0.4,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-08-02T16:08:24Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "input": 0.1,
+       "output": 0.3,
+       "source": "https://github.com/sst/models.dev/commit/ad3969fddcd5",
+       "valid_from": "2026-11-29T17:05:33Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-29T17:05:33Z"
      }
     ]
    },
@@ -48304,5 +48331,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-29T14:19:34Z"
+ "updated_at": "2026-11-29T17:07:48Z"
 }
