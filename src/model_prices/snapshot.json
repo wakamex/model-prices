@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "637d7cfaab126b58ef2cb5c842d05abca8ed590b",
-  "committed_at": "2026-11-28T17:33:40Z",
+  "commit": "25bb0240955ad7c05e454183918f812c39351ee8",
+  "committed_at": "2026-11-29T14:18:00Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -17249,7 +17249,7 @@
       "rates": {
        "input": 0.5,
        "output": 6.0,
-       "source": "https://github.com/sst/models.dev/commit/fa4cbe25e6e4",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17275,7 +17275,7 @@
       "rates": {
        "input": 0.5,
        "output": 6.0,
-       "source": "https://github.com/sst/models.dev/commit/fa4cbe25e6e4",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17301,7 +17301,7 @@
       "rates": {
        "input": 1.8,
        "output": 21.6,
-       "source": "https://github.com/sst/models.dev/commit/fa4cbe25e6e4",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17333,7 +17333,7 @@
       "rates": {
        "input": 1.0,
        "output": 12.0,
-       "source": "https://github.com/sst/models.dev/commit/fa4cbe25e6e4",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17371,7 +17371,7 @@
       "rates": {
        "input": 0.5,
        "output": 9.0,
-       "source": "https://github.com/sst/models.dev/commit/d24949e2fe39",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17397,7 +17397,7 @@
       "rates": {
        "input": 0.5,
        "output": 9.0,
-       "source": "https://github.com/sst/models.dev/commit/d24949e2fe39",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17423,7 +17423,7 @@
       "rates": {
        "input": 1.8,
        "output": 32.4,
-       "source": "https://github.com/sst/models.dev/commit/d24949e2fe39",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -17455,7 +17455,7 @@
       "rates": {
        "input": 1.0,
        "output": 18.0,
-       "source": "https://github.com/sst/models.dev/commit/d24949e2fe39",
+       "source": "https://github.com/sst/models.dev/commit/ac8c8dee28ca",
        "valid_from": "2027-01-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
@@ -24362,9 +24362,9 @@
        "cache_write_1h_multiple": 2.5,
        "input": 0.6,
        "output": 12.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
-       "valid_from": "2026-11-08T20:44:47Z",
-       "valid_from_basis": "first observed"
+       "source": "https://github.com/sst/models.dev/commit/efd88a768e7f",
+       "valid_from": "2026-10-20T00:05:42Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": null
      }
@@ -48189,6 +48189,7 @@
    "gpt-4o-2024-11-20": "deprecated",
    "gpt-4o-mini": "deprecated",
    "gpt-4o-mini-transcribe": "deprecated",
+   "gpt-4o-mini-tts": "deprecated",
    "gpt-4o-transcribe": "deprecated",
    "gpt-4o-transcribe-diarize": "deprecated",
    "gpt-5": "deprecated",
@@ -48303,5 +48304,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-28T17:34:59Z"
+ "updated_at": "2026-11-29T14:19:34Z"
 }

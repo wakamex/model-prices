@@ -5977,7 +5977,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "fa4cbe25e6e4",
+     "commit": "ac8c8dee28ca",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -6016,7 +6016,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "d24949e2fe39",
+     "commit": "ac8c8dee28ca",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -8774,6 +8774,16 @@
      "rates": {
       "input": 1.25,
       "output": 5.0
+     },
+     "valid_from": "2026-10-20T00:05:42Z"
+    }
+   ],
+   "gpt-4o-mini-tts": [
+    {
+     "commit": "efd88a768e7f",
+     "rates": {
+      "input": 0.6,
+      "output": 12.0
      },
      "valid_from": "2026-10-20T00:05:42Z"
     }
@@ -17150,8 +17160,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "637d7cfaab126b58ef2cb5c842d05abca8ed590b",
- "source_committed_at": "2026-11-28T17:33:40Z",
+ "source_commit": "25bb0240955ad7c05e454183918f812c39351ee8",
+ "source_committed_at": "2026-11-29T14:18:00Z",
  "status": {
   "alibaba": {
    "qvq-max": "removed",
@@ -17346,6 +17356,7 @@
    "gpt-4o-2024-11-20": "deprecated",
    "gpt-4o-mini": "deprecated",
    "gpt-4o-mini-transcribe": "deprecated",
+   "gpt-4o-mini-tts": "deprecated",
    "gpt-4o-transcribe": "deprecated",
    "gpt-4o-transcribe-diarize": "deprecated",
    "gpt-5": "deprecated",
