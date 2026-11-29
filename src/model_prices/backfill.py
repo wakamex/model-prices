@@ -208,10 +208,15 @@ def _present(values: dict[str, Any]) -> dict[str, Any]:
 
 def _schema1_cost(cost: dict[str, Any], where: str) -> dict[str, Any] | None:
     """A schema 2 cost in schema 1's per-token fields, or None when it has no per-token text
-    input and output price, such as a model priced per image or per second."""
+    input and output price, such as a model priced per image or per second. A speech model,
+    with text input and only audio output, takes its audio output price as its output, as
+    model-prices prices the speech models pricing pages list; models.dev's own schema 1
+    copy leaves it unpriced, as it has the Gemini 3.8 TTS models since 2026-11-29."""
     text = cost.get("text") or {}
     given, made = text.get("input"), text.get("output")
     per_token = lambda price: price.get("unit") in (None, "token")
+    if made is None and not any((cost.get(name) or {}).get("output") for name in ("image", "video")):
+        made = (cost.get("audio") or {}).get("output")
     if given is None or made is None or not per_token(given) or not per_token(made):
         return None
     tiers: dict[float, dict[str, Any]] = {}

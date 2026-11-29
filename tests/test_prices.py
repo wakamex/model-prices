@@ -531,6 +531,22 @@ class PriceTests(unittest.TestCase):
         self.assertAlmostEqual(found.breakdown(modality_tokens=large).input,
                                (30_000 * 0.134 + 10_000 * 2.004) / 1e6)
 
+    def test_a_speech_model_takes_its_audio_output_price_as_its_output(self):
+        # models.dev's Gemini 3.8 Flash TTS file since 2026-11-29, which models.dev's own
+        # schema 1 copy leaves unpriced; its dated multiplier doubles the price from 2027.
+        tts = {"schema": 2, "cost": {"text": {"input": {"price": 0.5}}, "audio": {"output": {"price": 9}},
+                                     "multipliers": [{"when": {"date": {"gte": "2027-01-01"}}, "factor": 2}]}}
+        self.assertEqual(parse_rates(schema1(tts)), {"input": 0.5, "output": 9.0})
+        later = _on(tts, "2027-01-01T00:00:00Z", "tts")
+        self.assertEqual(parse_rates(schema1(later)), {"input": 1.0, "output": 18.0})
+        # A model that outputs images or audio priced per second stays unpriced.
+        image = {"schema": 2, "cost": {"text": {"input": {"price": 1}}, "audio": {"output": {"price": 2}},
+                                       "image": {"output": {"price": 30}}}}
+        seconds = {"schema": 2, "cost": {"text": {"input": {"price": 1}},
+                                         "audio": {"output": {"price": 0.01, "unit": "second"}}}}
+        self.assertIsNone(parse_rates(schema1(image)))
+        self.assertIsNone(parse_rates(schema1(seconds)))
+
     def test_backfill_carries_cached_audio_back_over_schema_1(self):
         schema_1 = '[cost]\ninput = 4\noutput = 16\ncache_read = 0.4\ninput_audio = 32\noutput_audio = 64\n'
         schema_2 = ('schema = 2\n[cost.text.input]\nprice = 4\ncache = { read = 0.4 }\n'
