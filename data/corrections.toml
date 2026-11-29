@@ -849,11 +849,32 @@ note = "Claude Opus 4.6 includes its 1M token context window at standard pricing
 provider = "mistral"
 model = "voxtral-small-latest"
 valid_from = "2026-08-02T16:08:24Z"
+valid_until = "2026-11-27T18:22:27Z"
 input = 0.1
 output = 0.4
 replaces = { output = 0.3 }
 source = "https://mistral.ai/pricing/api"
-note = "Voxtral Small, whose docs page lists voxtral-small-latest and voxtral-small-2507 among its API names, at $0.4 output per 1M tokens, observed 2026-10-22; models.dev lists $0.4 for voxtral-small-2507 and $0.3 for voxtral-small-latest. Applies from models.dev's first record, since archived copies of the pricing page render their prices in the browser and show none."
+note = "Voxtral Small, whose docs page lists voxtral-small-latest and voxtral-small-2507 among its API names, at $0.4 output per 1M tokens, observed 2026-10-22; models.dev lists $0.4 for voxtral-small-2507 and $0.3 for voxtral-small-latest. Applies from models.dev's first record, since archived copies of the pricing page render their prices in the browser and show none. Ends at the first reading of Mistral's $0.3 price, which the next correction gives."
+
+[[correction]]
+provider = "mistral"
+model = "voxtral-small-2507"
+valid_from = "2026-11-27T18:22:27Z"
+valid_until = "2026-11-29T17:05:33Z"
+input = 0.1
+output = 0.3
+source = "https://mistral.ai/pricing/api"
+note = "Mistral's API pricing page and Voxtral Small's docs page list $0.3 output per 1M tokens, down from $0.4, from the page reading of 2026-11-27T18:22:27Z; the 14:34 UTC reading that day still showed $0.4. models.dev recorded $0.3 on 2026-11-29 (commit ad3969fdd), where this ends."
+
+[[correction]]
+provider = "mistral"
+model = "voxtral-small-latest"
+valid_from = "2026-11-27T18:22:27Z"
+valid_until = "2026-11-29T17:05:33Z"
+input = 0.1
+output = 0.3
+source = "https://mistral.ai/pricing/api"
+note = "Mistral's API pricing page and Voxtral Small's docs page list $0.3 output per 1M tokens, down from $0.4, from the page reading of 2026-11-27T18:22:27Z; the 14:34 UTC reading that day still showed $0.4. models.dev recorded $0.3 on 2026-11-29 (commit ad3969fdd), where this ends."
 
 [[correction]]
 provider = "inception"
