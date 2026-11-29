@@ -7999,6 +7999,14 @@
       "output": 0.4
      },
      "valid_from": "2026-10-07T14:52:40Z"
+    },
+    {
+     "commit": "ad3969fddcd5",
+     "rates": {
+      "input": 0.1,
+      "output": 0.3
+     },
+     "valid_from": "2026-11-29T17:05:33Z"
     }
    ],
    "voxtral-small-latest": [
@@ -8017,6 +8025,14 @@
       "output": 0.4
      },
      "valid_from": "2026-10-20T03:20:56Z"
+    },
+    {
+     "commit": "ad3969fddcd5",
+     "rates": {
+      "input": 0.1,
+      "output": 0.3
+     },
+     "valid_from": "2026-11-29T17:05:33Z"
     }
    ],
    "zai-glm-5-2": [
@@ -17160,8 +17176,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "25bb0240955ad7c05e454183918f812c39351ee8",
- "source_committed_at": "2026-11-29T14:18:00Z",
+ "source_commit": "c604cd6f54bc0eaef5d663061cd87b7745281c2a",
+ "source_committed_at": "2026-11-29T17:16:40Z",
  "status": {
   "alibaba": {
    "qvq-max": "removed",
