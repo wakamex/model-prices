@@ -5975,25 +5975,6 @@
       "output": 6.0
      },
      "valid_from": "2026-10-20T01:14:04Z"
-    },
-    {
-     "commit": "fa4cbe25e6e4",
-     "rates": {
-      "input": 1.0,
-      "modes": {
-       "flex": {
-        "input": 0.5,
-        "output": 6.0
-       },
-       "priority": {
-        "input": 1.8,
-        "output": 21.6
-       }
-      },
-      "output": 12.0
-     },
-     "scheduled": true,
-     "valid_from": "2027-01-01T00:00:00Z"
     }
    ],
    "gemini-3.8-flash-tts": [
@@ -6014,25 +5995,6 @@
       "output": 9.0
      },
      "valid_from": "2026-10-20T01:14:04Z"
-    },
-    {
-     "commit": "d24949e2fe39",
-     "rates": {
-      "input": 1.0,
-      "modes": {
-       "flex": {
-        "input": 0.5,
-        "output": 9.0
-       },
-       "priority": {
-        "input": 1.8,
-        "output": 32.4
-       }
-      },
-      "output": 18.0
-     },
-     "scheduled": true,
-     "valid_from": "2027-01-01T00:00:00Z"
     }
    ],
    "gemini-3.8-live": [
@@ -17150,8 +17112,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "637d7cfaab126b58ef2cb5c842d05abca8ed590b",
- "source_committed_at": "2026-11-28T17:33:40Z",
+ "source_commit": "ac8c8dee28ca2340d5c25aeedcb948e6947f89c2",
+ "source_committed_at": "2026-11-29T14:07:57Z",
  "status": {
   "alibaba": {
    "qvq-max": "removed",
