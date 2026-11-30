@@ -763,6 +763,11 @@ Batch
             "    - Web search tool fee per 1,000 calls:\n\n"
             "      - China (Beijing), US (Virginia) regions: \\$0.573411.\n"
             "      - Singapore region: \\$12.00.\n")), {"web_search": {12.0}})
+        # Since 2026-11-30 a table row gives each region's price.
+        self.assertEqual(checks.tool_prices("alibaba", (
+            "<tr><td>agent、agent\\_max、web\\_search</td><td>Beijing, Virginia</td><td>\\$0.573411</td></tr>"
+            "<tr><td>agent、agent\\_max、web\\_search</td><td>Singapore</td><td>\\$10.00</td></tr>")),
+            {"web_search": {10.0}})
         self.assertEqual(checks.tool_prices("meta", (
             "- **Web search grounding**: **$2.50 per 1,000 search queries**, in addition to the "
             "request's token cost.")), {"web_search": {2.5}})
