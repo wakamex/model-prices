@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "fc3019853eaf5ae2b7d97bebed42a71e4d687d14",
-  "committed_at": "2026-11-30T22:50:35Z",
+  "commit": "db6946523d19f92096f1018086255a10aae89763",
+  "committed_at": "2026-11-30T23:13:47Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -48539,8 +48539,8 @@
    "claude-opus-4-6-20260205": "removed",
    "claude-sonnet-4-0": "removed",
    "claude-sonnet-4-20250514": "removed",
-   "claude-sonnet-4-5": "deprecated",
-   "claude-sonnet-4-5-20250929": "deprecated"
+   "claude-sonnet-4-5": "removed",
+   "claude-sonnet-4-5-20250929": "removed"
   },
   "arcee": {
    "deepseek/deepseek-v4-pro": "deprecated",
@@ -48625,7 +48625,7 @@
    "devstral-medium-latest": "removed",
    "devstral-small-2505": "removed",
    "devstral-small-2507": "removed",
-   "glm-5-2": "deprecated",
+   "glm-5-2": "removed",
    "labs-devstral-small-2512": "removed",
    "labs-leanstral-1-5-1": "removed",
    "magistral-medium-latest": "deprecated",
@@ -48645,7 +48645,7 @@
    "open-mixtral-8x7b": "removed",
    "pixtral-12b": "removed",
    "pixtral-large-latest": "removed",
-   "zai-glm-5-2": "deprecated"
+   "zai-glm-5-2": "removed"
   },
   "moonshotai": {
    "kimi-k2-0711-preview": "removed",
@@ -48740,6 +48740,11 @@
    "inkling": "removed",
    "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": "removed"
   },
+  "upstage": {
+   "solar-mini": "removed",
+   "solar-pro2": "removed",
+   "solar-pro3": "removed"
+  },
   "volcengine": {
    "doubao-seed-1-6-251015": "removed",
    "doubao-seed-1-6-flash-250828": "removed",
@@ -48790,5 +48795,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-30T22:52:24Z"
+ "updated_at": "2026-11-30T23:15:10Z"
 }
