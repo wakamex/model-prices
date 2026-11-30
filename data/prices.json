@@ -17221,8 +17221,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "78bd92a676f7d5353b5db5aa43442b151f1e2806",
- "source_committed_at": "2026-11-30T14:09:07Z",
+ "source_commit": "6c1fa0d3c4903b7d9794bf245a6014f471401942",
+ "source_committed_at": "2026-11-30T17:09:30Z",
  "status": {
   "alibaba": {
    "qvq-max": "removed",
@@ -17473,6 +17473,7 @@
    "step-2-16k": "removed"
   },
   "tencent-tokenhub": {
+   "hy3": "deprecated",
    "hy3-preview": "removed",
    "hy4-preview": "deprecated"
   },
