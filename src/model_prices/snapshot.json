@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "c604cd6f54bc0eaef5d663061cd87b7745281c2a",
-  "committed_at": "2026-11-29T17:16:40Z",
+  "commit": "78bd92a676f7d5353b5db5aa43442b151f1e2806",
+  "committed_at": "2026-11-30T14:09:07Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -13668,6 +13668,75 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-25T14:09:02Z"
+     },
+     {
+      "rates": {
+       "input": 0.15,
+       "modalities": {
+        "image": {
+         "output": 15.0
+        },
+        "text": {
+         "input": 0.15,
+         "output": 1.25
+        }
+       },
+       "output": 15.0,
+       "source": "https://github.com/sst/models.dev/commit/d87c198d45dd",
+       "valid_from": "2026-11-30T14:08:11Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-30T14:08:11Z"
+     }
+    ],
+    "flex": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.15,
+       "modalities": {
+        "image": {
+         "output": 15.0
+        },
+        "text": {
+         "input": 0.15,
+         "output": 1.25
+        }
+       },
+       "output": 15.0,
+       "source": "https://github.com/sst/models.dev/commit/d87c198d45dd",
+       "valid_from": "2026-11-30T14:08:11Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-30T14:08:11Z"
+     }
+    ],
+    "priority": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.54,
+       "modalities": {
+        "image": {
+         "output": 54.0
+        },
+        "text": {
+         "input": 0.54,
+         "output": 4.5
+        }
+       },
+       "output": 54.0,
+       "source": "https://github.com/sst/models.dev/commit/d87c198d45dd",
+       "valid_from": "2026-11-30T14:08:11Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-30T14:08:11Z"
      }
     ],
     "standard": [
@@ -13721,6 +13790,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-25T14:09:02Z"
+     },
+     {
+      "rates": {
+       "input": 0.3,
+       "modalities": {
+        "image": {
+         "output": 30.0
+        },
+        "text": {
+         "input": 0.3,
+         "output": 2.5
+        }
+       },
+       "output": 30.0,
+       "source": "https://github.com/sst/models.dev/commit/d87c198d45dd",
+       "valid_from": "2026-11-30T14:08:11Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-11-30T14:08:11Z"
      }
     ]
    },
@@ -48358,5 +48446,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-29T17:20:03Z"
+ "updated_at": "2026-11-30T14:19:52Z"
 }

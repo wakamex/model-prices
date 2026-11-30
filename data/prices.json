@@ -4659,6 +4659,51 @@
       "output": 30.0
      },
      "valid_from": "2026-11-25T14:09:02Z"
+    },
+    {
+     "commit": "d87c198d45dd",
+     "rates": {
+      "input": 0.3,
+      "modalities": {
+       "image": {
+        "output": 30.0
+       },
+       "text": {
+        "input": 0.3,
+        "output": 2.5
+       }
+      },
+      "modes": {
+       "flex": {
+        "input": 0.15,
+        "modalities": {
+         "image": {
+          "output": 15.0
+         },
+         "text": {
+          "input": 0.15,
+          "output": 1.25
+         }
+        },
+        "output": 15.0
+       },
+       "priority": {
+        "input": 0.54,
+        "modalities": {
+         "image": {
+          "output": 54.0
+         },
+         "text": {
+          "input": 0.54,
+          "output": 4.5
+         }
+        },
+        "output": 54.0
+       }
+      },
+      "output": 30.0
+     },
+     "valid_from": "2026-11-30T14:08:11Z"
     }
    ],
    "gemini-2.5-flash-image-preview": [
@@ -17176,8 +17221,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "c604cd6f54bc0eaef5d663061cd87b7745281c2a",
- "source_committed_at": "2026-11-29T17:16:40Z",
+ "source_commit": "78bd92a676f7d5353b5db5aa43442b151f1e2806",
+ "source_committed_at": "2026-11-30T14:09:07Z",
  "status": {
   "alibaba": {
    "qvq-max": "removed",
