@@ -117,6 +117,15 @@ def _context_tiers(cost: dict[str, Any]) -> list[dict[str, Any]]:
     return sorted(tiers, key=lambda item: item["above"])
 
 
+def _generated_output(rates: dict[str, Any], modalities: dict[str, Any]) -> None:
+    """An image or video generation model's output price is that of the media it generates,
+    as models.dev gave it before pricing text output apart, in each mode as in standard; text
+    output keeps its own price as the text modality's."""
+    generated = [name for name in ("image", "video") if "output" in modalities.get(name, {})]
+    if len(generated) == 1:
+        rates["output"] = modalities[generated[0]]["output"]
+
+
 def parse_rates(document: dict[str, Any], provider: str = "") -> dict[str, Any] | None:
     """Return per-million rates, long-context tiers, and alternate modes from a model file."""
     cost = document.get("cost")
@@ -147,12 +156,7 @@ def parse_rates(document: dict[str, Any], provider: str = "") -> dict[str, Any] 
                          if tier.get(key, rates.get(key)) is not None}}
     if modalities:
         rates["modalities"] = modalities
-        # An image or video generation model's output price is that of the media it
-        # generates, as models.dev gave it before pricing text output apart; text output
-        # keeps its own price as the text modality's.
-        generated = [name for name in ("image", "video") if "output" in modalities.get(name, {})]
-        if len(generated) == 1:
-            rates["output"] = modalities[generated[0]]["output"]
+        _generated_output(rates, modalities)
 
     experimental = document.get("experimental")
     configured = experimental.get("modes") if isinstance(experimental, dict) else None
@@ -161,6 +165,8 @@ def parse_rates(document: dict[str, Any], provider: str = "") -> dict[str, Any] 
         values = _rate_values(mode.get("cost") or {}) if isinstance(mode, dict) else {}
         if values:
             modalities = _modalities(mode["cost"], values) if "input" in values else None
+            if modalities:
+                _generated_output(values, modalities)
             mode_tiers = _context_tiers(mode["cost"])
             modes[name] = {**values, **({"modalities": modalities} if modalities else {}),
                            **({"tiers": mode_tiers} if mode_tiers else {})}

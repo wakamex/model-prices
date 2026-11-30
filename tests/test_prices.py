@@ -531,6 +531,18 @@ class PriceTests(unittest.TestCase):
         self.assertAlmostEqual(found.breakdown(modality_tokens=large).input,
                                (30_000 * 0.134 + 10_000 * 2.004) / 1e6)
 
+    def test_an_image_model_takes_its_image_output_price_in_every_service_tier(self):
+        # models.dev's Gemini 2.5 Flash Image file since 2026-11-30, whose priority output was
+        # read from its text output, below the standard image output.
+        image = {"schema": 2, "cost": {
+            "text": {"input": {"price": 0.3}, "output": {"price": 2.5}}, "image": {"output": {"price": 30}},
+            "multipliers": [{"when": {"service_tier": {"equals": "priority"}}, "factor": 1.8},
+                            {"when": {"service_tier": {"equals": "flex"}}, "factor": 0.5}]}}
+        parsed = parse_rates(schema1(image))
+        self.assertEqual((parsed["output"], parsed["modes"]["priority"]["output"], parsed["modes"]["flex"]["output"]),
+                         (30.0, 54.0, 15.0))
+        self.assertEqual(parsed["modes"]["priority"]["modalities"]["text"]["output"], 4.5)
+
     def test_a_speech_model_takes_its_audio_output_price_as_its_output(self):
         # models.dev's Gemini 3.8 Flash TTS file since 2026-11-29, which models.dev's own
         # schema 1 copy leaves unpriced; its dated multiplier doubles the price from 2027.
