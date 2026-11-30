@@ -73,7 +73,7 @@ jobs:
           # one is tried again, twice, 30 seconds and then 2 minutes later.
           deploy() {
             for wait in 30 120 none; do
-              npx wrangler@4.69.0 deploy "$@" && return 0
+              npx wrangler@4.169.1 deploy "$@" && return 0
               [ "$wait" = none ] && return 1
               echo "The deploy failed; trying again in ${wait} seconds."
               sleep "$wait"
