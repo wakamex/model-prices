@@ -401,7 +401,9 @@ def _alibaba_tier(cell: str) -> int | None:
     return int(match.group(1)) * {"": 1, "K": 1_000, "M": 1_000_000}[match.group(2)]
 
 
-ALIBABA_CACHE = "https://www.alibabacloud.com/help/en/model-studio/context-cache.md"
+# Alibaba's Model Studio docs host, which serves the same pages as www.alibabacloud.com/help;
+# since 2026-11-29 that host answers about 40% of GitHub's runners only with 504s.
+ALIBABA_CACHE = "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/context-cache.md"
 _ALIBABA_ID = r"(?:qwen|deepseek|glm|kimi)[a-z0-9.-]*[a-z0-9]"
 
 
@@ -1468,7 +1470,7 @@ def parse_volcengine(page: str, today: datetime, get: Callable[[str], str]) -> l
 
 
 SOURCES: dict[str, tuple[str, Callable[[str, datetime], list[Observed]]]] = {
-    "alibaba": ("https://www.alibabacloud.com/help/en/model-studio/model-pricing.md",
+    "alibaba": ("https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
                 parse_alibaba),
     "ai21": ("https://www.ai21.com/pricing/", parse_ai21),
     "arcee": ("https://docs.arcee.ai/get-started/pricing.md", parse_arcee),
@@ -1701,7 +1703,7 @@ TOOL_PAGES = {
     "anthropic": "https://platform.claude.com/docs/en/about-claude/pricing.md",
     "xai": "https://docs.x.ai/developers/pricing.md",
     "perplexity": "https://docs.perplexity.ai/docs/agent-api/tools/web-search.md",
-    "alibaba": "https://www.alibabacloud.com/help/en/model-studio/web-search.md",
+    "alibaba": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/web-search.md",
     "meta": "https://dev.meta.ai/docs/pricing-rate-limits.md",
 }
 

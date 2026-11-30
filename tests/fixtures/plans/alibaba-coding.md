@@ -1,3 +1,7 @@
+> ## Documentation Index
+> Fetch the complete documentation index at: https://docs.modelstudio.console.alibabacloud.com/llms.txt
+> Use this file to discover all available pages before exploring further.
+
 # Coding plan overview
 
 > Coding Plan gives you access to models including Qwen, GLM, Kimi, and MiniMax in popular AI coding tools. For a fixed monthly fee, it offers a cost-effective alternative to pay-as-you-go API billing.
@@ -60,19 +64,19 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
   <tbody>
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openclaw-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/openclaw">OpenClaw</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/openclaw-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/openclaw">OpenClaw</a></strong>
 
         Open-source, self-hosted personal AI assistant
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/nousresearch.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/hermes-agent">Hermes Agent</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/nousresearch.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/hermes-agent">Hermes Agent</a></strong>
 
         Open-source AI agent framework with a built-in self-learning loop
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/claude-code">Claude Code</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/claude-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/claude-code">Claude Code</a></strong>
 
         Terminal AI coding assistant that supports natural language programming
       </td>
@@ -80,19 +84,19 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
 
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/opencode.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/opencode">OpenCode</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/opencode.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/opencode">OpenCode</a></strong>
 
         Open-source AI coding agent tool
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cursor.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/cursor">Cursor</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cursor.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/cursor">Cursor</a></strong>
 
         AI-native code editor
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/codex.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/codex">Codex</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/codex.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/codex">Codex</a></strong>
 
         Command-line coding tool released by OpenAI
       </td>
@@ -100,19 +104,19 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
 
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qwen-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/qwen-code">Qwen Code</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qwen-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/qwen-code">Qwen Code</a></strong>
 
         Open-source command-line AI coding tool
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://cdn.jsdelivr.net/gh/agentscope-ai/QwenPaw@main/website/public/qwenpaw-symbol.png" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/qwenpaw">QwenPaw</a></strong>
+        <Image src="https://cdn.jsdelivr.net/gh/agentscope-ai/QwenPaw@main/website/public/qwenpaw-symbol.png" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/qwenpaw">QwenPaw</a></strong>
 
         Open-source personal AI assistant that supports both local and cloud deployment
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cherrystudio-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/cherry-studio">Cherry Studio</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cherrystudio-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/cherry-studio">Cherry Studio</a></strong>
 
         Multi-model desktop client
       </td>
@@ -126,13 +130,13 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cline.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/cline">Cline</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/cline.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/cline">Cline</a></strong>
 
         VS Code extension with intelligent code completion and debugging
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qoder-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/qoder-agent">Qoder</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/qoder-color.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/qoder-agent">Qoder</a></strong>
 
         Agentic coding platform for real-world software development
       </td>
@@ -140,13 +144,13 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
 
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/kilocode.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/kilo-cli">Kilo CLI</a></strong>
+        <Image src="https://unpkg.com/@lobehub/icons-static-svg@latest/icons/kilocode.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/kilo-cli">Kilo CLI</a></strong>
 
         Lightweight, high-performance command-line coding tool
       </td>
 
       <td style={{ verticalAlign: "top" }}>
-        <Image src="https://api.iconify.design/thesvg-color/workbuddy.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/help/en/model-studio/workbuddy">WorkBuddy</a></strong>
+        <Image src="https://api.iconify.design/thesvg-color/workbuddy.svg" alt="" className="inline" noZoom width={28} height={28} /> <strong><a href="/en/model-studio/workbuddy">WorkBuddy</a></strong>
 
         Desktop AI Agent Dashboard
       </td>
@@ -154,7 +158,7 @@ You must obtain and configure the API Key and Base URL of the plan before you ca
 
     <tr>
       <td style={{ verticalAlign: "top" }}>
-        <strong><a href="/help/en/model-studio/more-tools">More tools</a></strong>
+        <strong><a href="/en/model-studio/more-tools">More tools</a></strong>
 
         Other coding tools
       </td>
@@ -177,7 +181,7 @@ The Coding Plan service is <strong>non-refundable</strong>. Therefore, please be
 
 ### Why is an overdue balance or charge still shown after I have purchased a Coding Plan? <span id="db649df68086n" />
 
-You have used the Model Studio general API Key and Base URL by mistake, so the system identifies the usage as pay-as-you-go billing, resulting in additional charges. Please switch to the Coding Plan API Key (starting with `sk-sp-`) and the plan Base URL (containing `coding-intl.dashscope.aliyuncs.com`). For configuration instructions, see [Obtain the plan API Key and Base URL](/help/en/model-studio/coding-plan#2531c37fd64f9).
+You have used the Model Studio general API Key and Base URL by mistake, so the system identifies the usage as pay-as-you-go billing, resulting in additional charges. Please switch to the Coding Plan API Key (starting with `sk-sp-`) and the plan Base URL (containing `coding-intl.dashscope.aliyuncs.com`). For configuration instructions, see [Obtain the plan API Key and Base URL](/en/model-studio/coding-plan#2531c37fd64f9).
 
 ### Why has new purchase of the Lite plan been discontinued? <span id="b2c3d4e5f6g7h" />
 
@@ -187,4 +191,4 @@ Due to a product upgrade, the Coding Plan Lite plan stopped accepting new orders
 
 Existing Coding Plan Lite subscribers can continue using the service until it expires. Renewals and upgrades for the Lite plan were discontinued on April 13, 2026. To continue using Coding Plan, subscribe to the Pro plan.
 
-For more questions, refer to the [FAQ](/help/en/model-studio/coding-plan-faq).
+For more questions, refer to the [FAQ](/en/model-studio/coding-plan-faq).

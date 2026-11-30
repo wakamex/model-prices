@@ -245,7 +245,7 @@ PLAN_PAGES: dict[str, tuple[str, bytes | None, Callable[[str], Prices], tuple[tu
                    read_kimi, _plans("moonshotai", "plus", "pro", "max", "ultra")),
     "minimax": ("https://platform.minimax.io/docs/m-plan/monthly-offer.md", None, read_minimax,
                 _plans("minimax", "go", "explore", "build")),
-    "alibaba-coding": ("https://www.alibabacloud.com/help/en/model-studio/coding-plan.md", None,
+    "alibaba-coding": ("https://docs.modelstudio.console.alibabacloud.com/en/model-studio/coding-plan.md", None,
                        read_alibaba_coding, _plans("alibaba", "coding_pro")),
     "alibaba-token": ("https://docs.modelstudio.console.alibabacloud.com/en/model-studio/"
                       "token-plan-personal-overview.md", None, read_alibaba_token,
