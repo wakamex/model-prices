@@ -2923,6 +2923,17 @@
      "valid_from": "2026-10-08T17:55:23Z"
     }
    ],
+   "step-5": [
+    {
+     "rates": {
+      "cache_read": 0.1,
+      "input": 1.0,
+      "output": 2.7
+     },
+     "source": "https://platform.stepfun.ai/docs/en/guides/pricing/details.md",
+     "valid_from": "2026-11-30T16:20:40Z"
+    }
+   ],
    "step-audio-2": [
     {
      "rates": {
