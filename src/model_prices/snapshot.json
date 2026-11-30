@@ -314,67 +314,63 @@
    "usd_per_month": 188
   },
   {
-   "checked": "2026-11-06",
    "id": "plus",
    "name": "Plus",
-   "note": "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date.",
+   "note": "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30.",
    "provider": "xai",
-   "source": "https://grok.com/plans",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 8
   },
   {
-   "checked": "2026-11-06",
    "id": "premium",
    "name": "Premium",
-   "note": "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date.",
+   "note": "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30.",
    "provider": "xai",
-   "source": "https://grok.com/plans",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 30
   },
   {
-   "checked": "2026-11-06",
    "id": "super",
    "name": "Super",
-   "note": "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date.",
+   "note": "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30.",
    "provider": "xai",
-   "source": "https://grok.com/plans",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 100
   },
   {
-   "checked": "2026-11-06",
    "id": "ultra",
    "name": "Ultra",
-   "note": "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date.",
+   "note": "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30.",
    "provider": "xai",
-   "source": "https://grok.com/plans",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 200
   },
   {
    "id": "plus",
    "name": "Cursor Plus",
    "provider": "cursor",
-   "source": "https://cursor.com/pricing",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 8
   },
   {
    "id": "premium",
    "name": "Cursor Premium",
    "provider": "cursor",
-   "source": "https://cursor.com/pricing",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 30
   },
   {
    "id": "super",
    "name": "Cursor Super",
    "provider": "cursor",
-   "source": "https://cursor.com/pricing",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 100
   },
   {
    "id": "ultra",
    "name": "Cursor Ultra",
    "provider": "cursor",
-   "source": "https://cursor.com/pricing",
+   "source": "https://grok.com/pricing",
    "usd_per_month": 200
   },
   {
@@ -48790,5 +48786,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-30T17:39:04Z"
+ "updated_at": "2026-11-30T18:52:02Z"
 }

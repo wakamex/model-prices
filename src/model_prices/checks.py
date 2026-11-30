@@ -281,7 +281,8 @@ def parse_xai(text: str, today: datetime) -> list[Observed]:
 def xai_batch(text: str) -> dict[str, float]:
     """The batch multiple of each model xAI's pricing page lists under "Batch API Pricing",
     from its "**20% off standard rates**" headings and the model ids listed below each."""
-    section = re.search(r"^## Batch API Pricing$(.*?)^Models not listed above have no batch discount\.$",
+    # The heading is "Batch API pricing" since 2026-11-30, "Batch API Pricing" before.
+    section = re.search(r"^## Batch API [Pp]ricing$(.*?)^Models not listed above have no batch discount\.$",
                         text, re.M | re.S)
     if section is None:
         raise ValueError("xai: no batch discount list; the page format changed")

@@ -16,8 +16,7 @@ FIXTURES = Path(__file__).parent / "fixtures" / "plans"
 # the Markdown pages and of the JSON price feeds, which allow no provenance comment.
 PAGES = {key: next(FIXTURES.glob(key + ".*")).read_text() for key in plan_checks.PLAN_PAGES}
 TODAY = datetime(2026, 11, 6, 12, tzinfo=timezone.utc)
-UNREADABLE = {"zai/lite", "zai/pro", "zai/max", "perplexity/max",
-              "xai/plus", "xai/premium", "xai/super", "xai/ultra"}
+UNREADABLE = {"zai/lite", "zai/pro", "zai/max", "perplexity/max"}
 
 
 def _results(pages=PAGES):
@@ -63,7 +62,7 @@ class PlanCheckTests(unittest.TestCase):
         steps["plans"][0]["type"] = 9
         changed = {
             # A plan listed at a second price.
-            "cursor": PAGES["cursor"] + "<p>Plus</p><p>$9</p><p>/month</p>",
+            "cursor": PAGES["cursor"] + "<p>Plus</p><p>$</p><p>9</p><p>/month</p><p>Get Plus</p>",
             # A struck-out original price before the plan's price.
             "google": PAGES["google"].replace("$4.99", "<s>$9.99</s> $4.99", 1),
             # A price shown beside the plan's other than the labelled new-user price.

@@ -203,64 +203,60 @@ provider = "xai"
 id = "plus"
 name = "Plus"
 usd_per_month = 8
-source = "https://grok.com/plans"
-checked = "2026-11-06"
-note = "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date."
+source = "https://grok.com/pricing"
+note = "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30."
 
 [[plan]]
 provider = "xai"
 id = "premium"
 name = "Premium"
 usd_per_month = 30
-source = "https://grok.com/plans"
-checked = "2026-11-06"
-note = "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date."
+source = "https://grok.com/pricing"
+note = "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30."
 
 [[plan]]
 provider = "xai"
 id = "super"
 name = "Super"
 usd_per_month = 100
-source = "https://grok.com/plans"
-checked = "2026-11-06"
-note = "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date."
+source = "https://grok.com/pricing"
+note = "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30."
 
 [[plan]]
 provider = "xai"
 id = "ultra"
 name = "Ultra"
 usd_per_month = 200
-source = "https://grok.com/plans"
-checked = "2026-11-06"
-note = "One subscription covers Grok and Cursor. grok.com/plans shows these plans in local currency only, so the price is the one cursor.com/pricing lists, read on the checked date."
+source = "https://grok.com/pricing"
+note = "One subscription, The X Subscription, covers Grok and Cursor, now Grok Build; grok.com/pricing lists it in US dollars since 2026-11-30."
 
 [[plan]]
 provider = "cursor"
 id = "plus"
 name = "Cursor Plus"
 usd_per_month = 8
-source = "https://cursor.com/pricing"
+source = "https://grok.com/pricing"
 
 [[plan]]
 provider = "cursor"
 id = "premium"
 name = "Cursor Premium"
 usd_per_month = 30
-source = "https://cursor.com/pricing"
+source = "https://grok.com/pricing"
 
 [[plan]]
 provider = "cursor"
 id = "super"
 name = "Cursor Super"
 usd_per_month = 100
-source = "https://cursor.com/pricing"
+source = "https://grok.com/pricing"
 
 [[plan]]
 provider = "cursor"
 id = "ultra"
 name = "Cursor Ultra"
 usd_per_month = 200
-source = "https://cursor.com/pricing"
+source = "https://grok.com/pricing"
 
 [[plan]]
 provider = "cognition"

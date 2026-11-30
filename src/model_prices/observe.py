@@ -21,28 +21,33 @@ import tomllib
 from model_prices import checks, openai_regions
 from model_prices.checks import _mdx_grid, _price, fetch
 
-CURSOR_INDEX = "https://cursor.com/llms.txt"
-_CURSOR_COLUMNS = {"Input": "input", "Cache Write": "cache_write", "Cache Read": "cache_read",
-                   "Output": "output"}
+# Cursor's docs moved to xAI's docs host, where Cursor is Grok Build, on 2026-11-30;
+# cursor.com/llms.txt redirects to this index.
+CURSOR_INDEX = "https://docs.grok.com/llms.txt"
+_CURSOR_COLUMNS = {"input": "input", "cache write": "cache_write", "cache read": "cache_read",
+                   "output": "output"}
 
 
 def cursor_pages(index: str) -> list[str]:
     """The HTML pages of Cursor's own models, from its docs index. Their Markdown copies omit
     the rate table."""
     return sorted({url.removesuffix(".md") for url in re.findall(
-        r"https://cursor\.com/docs/models/cursor-[a-z0-9-]+\.md", index)})
+        r"https://(?:cursor\.com/docs|docs\.grok\.com/build/agents-window)/models/cursor-[a-z0-9-]+\.md",
+        index)})
 
 
 def parse_cursor(page: str) -> dict[str, dict[str, Any]]:
-    """Rates by model id from a Cursor model page: "Composer 2.5" is composer-2.5, and a
-    "Composer 2.5 (Fast)" row is that model's fast mode."""
-    table = re.search(r"<table.*?</table>", page, re.S)
-    if table is None:
-        raise ValueError("cursor: no rate table found; the page format changed")
-    header, rows = _mdx_grid(table.group(0))
-    titles = header[0] if header else []
-    if titles != ["Name", *_CURSOR_COLUMNS]:
-        raise ValueError(f"cursor: rate table columns are {titles}; the page format changed")
+    """Rates by model id from a Cursor model page's rate table, the one whose first column is
+    Name: "Composer 2.5" is composer-2.5, and a "Composer 2.5 (Fast)" row is that model's fast
+    mode. Since 2026-11-30 the table also names each model's provider."""
+    tables = [_mdx_grid(table) for table in re.findall(r"<table.*?</table>", page, re.S)]
+    named = [(header, rows) for header, rows in tables if header and header[0][:1] == ["Name"]]
+    if len(named) != 1:
+        raise ValueError(f"cursor: {len(named)} rate tables found; the page format changed")
+    header, rows = named[0]
+    titles = [title.lower() for title in header[0]]
+    if titles not in (["name", *_CURSOR_COLUMNS], ["name", "provider", *_CURSOR_COLUMNS]):
+        raise ValueError(f"cursor: rate table columns are {header[0]}; the page format changed")
     models: dict[str, dict[str, Any]] = {}
     for row in rows:
         name = re.match(r"(.*?)\s*(?:\((.+)\))?$", row[0])

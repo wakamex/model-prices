@@ -102,10 +102,14 @@ def read_zai_team(page: str) -> Prices:
                             if product["subscribePeriod"] == "MONTHLY"))
 
 
-def read_cursor(page: str) -> Prices:
-    return _cells("cursor", _html_text(page), "cursor", {
-        name.lower(): rf"\| {name} \|" + TEXT + r" \$([0-9]+) \| /month \|"
+def read_x_subscription(page: str) -> Prices:
+    """The X Subscription's plans, which cover Grok and Cursor alike, from the plan cards on
+    grok.com/pricing, such as "| Plus | $ | 8 | /month | Get Plus |"; cursor.com/pricing
+    redirects there since 2026-11-30."""
+    stated = _cells("xai", _html_text(page), "xai", {
+        name.lower(): rf"\| {name} \| \$ \| ([0-9]+) \| /month \| Get {name} \|"
         for name in ("Plus", "Premium", "Super", "Ultra")})
+    return stated | {("cursor", plan_id): price for (_, plan_id), price in stated.items()}
 
 
 def read_cognition(page: str) -> Prices:
@@ -235,8 +239,9 @@ PLAN_PAGES: dict[str, tuple[str, bytes | None, Callable[[str], Prices], tuple[tu
                _plans("google", "plus", "pro", "ultra_100", "ultra_200")),
     "zai-team": ("https://api.z.ai/api/biz/overseas/team/subscribe/product/public_pricing", None,
                  read_zai_team, _plans("zai", "team_standard", "team_premium")),
-    "cursor": ("https://cursor.com/pricing", None, read_cursor,
-               _plans("cursor", "plus", "premium", "super", "ultra")),
+    "cursor": ("https://grok.com/pricing", None, read_x_subscription,
+               _plans("cursor", "plus", "premium", "super", "ultra")
+               + _plans("xai", "plus", "premium", "super", "ultra")),
     "cognition": ("https://devin.ai/pricing", None, read_cognition, _plans("cognition", "pro", "max")),
     "mistral": ("https://mistral.ai/pricing", None, read_mistral, _plans("mistral", "pro", "team", "student")),
     "meta": ("https://dev.meta.ai/products/muse-code", None, read_meta,
