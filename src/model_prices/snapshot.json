@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "e393e626acac6c590586f78d817842ed45ac99e3",
-  "committed_at": "2026-11-30T17:37:38Z",
+  "commit": "fc3019853eaf5ae2b7d97bebed42a71e4d687d14",
+  "committed_at": "2026-11-30T22:50:35Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -48478,6 +48478,10 @@
  },
  "schema": 2,
  "status": {
+  "ai21": {
+   "jamba-large": "removed",
+   "jamba-mini": "removed"
+  },
   "alibaba": {
    "qvq-max": "removed",
    "qwen-mt-turbo": "removed",
@@ -48786,5 +48790,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-11-30T18:52:02Z"
+ "updated_at": "2026-11-30T22:52:24Z"
 }

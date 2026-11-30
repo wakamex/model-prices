@@ -17382,9 +17382,13 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "e393e626acac6c590586f78d817842ed45ac99e3",
- "source_committed_at": "2026-11-30T17:37:38Z",
+ "source_commit": "fc3019853eaf5ae2b7d97bebed42a71e4d687d14",
+ "source_committed_at": "2026-11-30T22:50:35Z",
  "status": {
+  "ai21": {
+   "jamba-large": "removed",
+   "jamba-mini": "removed"
+  },
   "alibaba": {
    "qvq-max": "removed",
    "qwen-mt-turbo": "removed",
