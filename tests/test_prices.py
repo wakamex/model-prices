@@ -15,6 +15,7 @@ import warnings
 
 import model_prices
 from model_prices import Rates, Tier, compiler, cost, main, rates, rates_between, resolve
+from model_prices import backfill
 from model_prices.backfill import _date_rules, _on, _tracked, build, changed_providers, hold, parse_rates, schema1, write
 
 DATA = Path(__file__).resolve().parent.parent / "data"
@@ -530,6 +531,40 @@ class PriceTests(unittest.TestCase):
                                (1_000 * 0.089 + 10_000 * 1.336) / 1e6)
         self.assertAlmostEqual(found.breakdown(modality_tokens=large).input,
                                (30_000 * 0.134 + 10_000 * 2.004) / 1e6)
+
+    def test_a_dated_price_override_takes_effect_on_its_date(self):
+        # models.dev's Gemini 2.5 Pro file since 2026-11-30: billed at Gemini 3.8 Flash rates
+        # from 2026-12-01, where the later dated override also sets the long-context prices.
+        pro = {"schema": 2, "cost": {
+            "text": {"input": {"price": 1.25, "cache": {"read": 0.125, "storage": 4.5}, "overrides": [
+                         {"when": {"context": {"gt": 200_000}}, "price": 2.5, "cache": {"read": 0.25}},
+                         {"when": {"date": {"gte": "2026-12-01"}}, "price": 0.75,
+                          "cache": {"read": 0.075, "storage": 0.5}}]},
+                     "output": {"price": 10, "overrides": [
+                         {"when": {"context": {"gt": 200_000}}, "price": 15},
+                         {"when": {"date": {"gte": "2026-12-01"}}, "price": 3.75}]}},
+            "multipliers": [
+                {"when": {"service_tier": {"equals": "priority"}, "date": {"lt": "2026-12-01"}}, "factor": {"text": 1.8}},
+                {"when": {"service_tier": {"equals": "priority"}, "date": {"gte": "2026-12-01"}},
+                 "factor": {"text": {"input": {"price": 1.8, "cache": {"read": 1.8}}, "output": 1.8}}}]}}
+        def at(day):
+            return parse_rates(schema1(_on(pro, day, "pro")))
+        before, after = at("2026-11-30T00:00:00Z"), at("2026-12-01T00:00:00Z")
+        self.assertEqual((before["input"], before["tiers"][0]["input"]), (1.25, 2.5))
+        self.assertEqual({key: after[key] for key in ("input", "output", "cache_read")},
+                         {"input": 0.75, "output": 3.75, "cache_read": 0.075})
+        self.assertNotIn("tiers", after)
+        self.assertEqual(after["modes"]["priority"], {"input": 1.35, "output": 6.75, "cache_read": 0.135})
+        # The override's date starts an entry in the history.
+        history = backfill._entries([("2026-11-30T17:16:02Z", "c" * 40, pro)], "google", "gemini-2.5-pro")
+        self.assertEqual([(entry["valid_from"], entry.get("scheduled")) for entry in history],
+                         [("2026-11-30T17:16:02Z", None), ("2026-12-01T00:00:00Z", True)])
+        # A dated override with another condition stops the build.
+        mixed = {"schema": 2, "cost": {"text": {"input": {"price": 1, "overrides": [
+            {"when": {"date": {"gte": "2026-12-01"}, "context": {"gt": 1}}, "price": 2}]},
+            "output": {"price": 2}}}}
+        with self.assertRaisesRegex(ValueError, "unsupported dated override"):
+            _on(mixed, "2026-12-01T00:00:00Z", "mixed")
 
     def test_an_image_model_takes_its_image_output_price_in_every_service_tier(self):
         # models.dev's Gemini 2.5 Flash Image file since 2026-11-30, whose priority output was

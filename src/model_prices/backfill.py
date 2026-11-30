@@ -453,10 +453,75 @@ def _priced(cost: dict[str, Any], factor: Any) -> dict[str, Any]:
     return {**cost, **_scaled(sections, factor)}
 
 
+def _dated_overrides(document: dict[str, Any], where: str) -> list[tuple[str | None, str | None]]:
+    """The (UTC start, UTC end) of each price override a schema 2 file conditions on a date
+    alone, such as Gemini 2.5 Pro's lower prices from 2026-12-01. Any other date condition on
+    an override stops the build until it is handled."""
+    bounds = []
+    for section in _sections(document.get("cost") or {}):
+        for override in section.get("overrides") or []:
+            when = override.get("when") or {}
+            if "date" not in repr(when):
+                continue
+            dates = when.get("date")
+            if (set(when) != {"date"} or not isinstance(dates, dict) or not dates
+                    or set(dates) - {"gte", "lt"}):
+                raise ValueError(f"{where}: unsupported dated override {when}")
+            bounds.append((_day(dates.get("gte")), _day(dates.get("lt"))))
+    return bounds
+
+
+def _sections(cost: dict[str, Any]) -> list[dict[str, Any]]:
+    """The input and output prices of each modality a schema 2 cost prices."""
+    return [cost[name][side] for name in _MODALITIES for side in ("input", "output")
+            if isinstance((cost.get(name) or {}).get(side), dict)]
+
+
+def _merged_prices(base: dict[str, Any], override: dict[str, Any]) -> dict[str, Any]:
+    """`base` with an override's prices merged over it field by field, as models.dev merges
+    matching overrides."""
+    merged = dict(base)
+    for key, value in override.items():
+        if key == "when":
+            continue
+        merged[key] = (_merged_prices(base[key], value) if isinstance(value, dict)
+                       and isinstance(base.get(key), dict) else value)
+    return merged
+
+
+def _on_overrides(section: dict[str, Any], at: str) -> dict[str, Any]:
+    """A price section as it prices requests at `at`. Matching overrides merge in order, so a
+    dated override in effect then sets the base price and every override before it, as a
+    request that matches both takes the later one's prices; an override that then states the
+    base price adds nothing, and one out of effect is dropped."""
+    base = {key: value for key, value in section.items() if key != "overrides"}
+    kept: list[dict[str, Any]] = []
+    for override in section.get("overrides") or []:
+        dates = (override.get("when") or {}).get("date")
+        if dates is None:
+            kept.append(override)
+            continue
+        start, end = _day(dates.get("gte")), _day(dates.get("lt"))
+        if (start is None or start <= at) and (end is None or at < end):
+            base = _merged_prices(base, override)
+            kept = [_merged_prices(item, override) for item in kept]
+    kept = [item for item in kept if _merged_prices(base, item) != base]
+    return {**base, **({"overrides": kept} if kept else {})}
+
+
 def _on(document: dict[str, Any], at: str, where: str) -> dict[str, Any]:
-    """A schema 2 file as it prices requests at `at`: every dated multiplier in effect then
-    multiplies the prices it covers, including those a mode states, or its service tier's."""
+    """A schema 2 file as it prices requests at `at`: every dated price override in effect
+    then sets its prices, and every dated multiplier in effect then multiplies the prices it
+    covers, including those a mode states, or its service tier's."""
     rules = _date_rules(document, where)
+    if _dated_overrides(document, where):
+        cost = dict(document["cost"])
+        for name in _MODALITIES:
+            if isinstance(cost.get(name), dict):
+                cost[name] = {side: _on_overrides(prices, at) if side in ("input", "output")
+                              and isinstance(prices, dict) else prices
+                              for side, prices in cost[name].items()}
+        document = {**document, "cost": cost}
     if not rules:
         return document
     active = [(rest, factor) for start, end, rest, factor in rules
@@ -486,7 +551,8 @@ def _entries(versions: list[tuple[str, str, dict[str, Any] | None]], provider: s
     scheduled, since its date comes from the announcement models.dev recorded."""
     where = f"providers/{provider}/models/{model}.toml"
     starts = {bound for _, _, document in versions if document and document.get("schema") == 2
-              for start, end, _, _ in _date_rules(document, where) for bound in (start, end) if bound}
+              for start, end in [(start, end) for start, end, _, _ in _date_rules(document, where)]
+              + _dated_overrides(document, where) for bound in (start, end) if bound}
     commits = {committed_at for committed_at, _, _ in versions}
     entries: list[dict[str, Any]] = []
     schemas: list[int] = []
@@ -655,7 +721,10 @@ def _replay(repo: Path, providers: tuple[str, ...]) -> tuple[dict, dict, dict, d
             continue
         current[(provider, model)] = document
         versions.setdefault((provider, model), []).append((committed_at, commit, document))
-        document = schema1(document, f"{commit[:12]}:{path}")
+        where = f"{commit[:12]}:{path}"
+        # Read for its status and base model, as it prices requests when committed.
+        document = schema1(_on(document, committed_at, where) if document.get("schema") == 2
+                           else document, where)
         if document.get("status") == "deprecated":
             retired[(provider, model)] = "deprecated"
         else:
