@@ -3560,6 +3560,22 @@
       }
      },
      "valid_from": "2026-10-19T07:27:46Z"
+    },
+    {
+     "commit": "15cd12275840",
+     "rates": {
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "input": 5.0,
+      "output": 25.0,
+      "regions": {
+       "us": 1.1
+      },
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T14:19:51Z"
     }
    ],
    "claude-opus-5": [
@@ -17368,8 +17384,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "c7097f6fb792467126ec86cb4b87fae539e9acf4",
- "source_committed_at": "2026-12-01T14:16:17Z",
+ "source_commit": "fc6d6780496964ff7e3555d722acaa016690e4d1",
+ "source_committed_at": "2026-12-01T14:23:12Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

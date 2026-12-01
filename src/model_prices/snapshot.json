@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "c7097f6fb792467126ec86cb4b87fae539e9acf4",
-  "committed_at": "2026-12-01T14:16:17Z",
+  "commit": "fc6d6780496964ff7e3555d722acaa016690e4d1",
+  "committed_at": "2026-12-01T14:23:12Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -10078,6 +10078,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-10-19T07:27:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.25,
+       "cache_write": 3.125,
+       "cache_write_1h_multiple": 2.0,
+       "input": 2.5,
+       "output": 12.5,
+       "regions": {
+        "us": 1.1
+       },
+       "source": "https://github.com/sst/models.dev/commit/15cd12275840",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-01T14:19:51Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-01T14:19:51Z"
      }
     ],
     "fast": [
@@ -10115,6 +10134,10 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-10-19T07:27:46Z"
+     },
+     {
+      "rates": null,
+      "start": "2026-12-01T14:19:51Z"
      }
     ],
     "standard": [
@@ -10152,6 +10175,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-10-19T07:27:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.5,
+       "cache_write": 6.25,
+       "cache_write_1h_multiple": 2.0,
+       "input": 5.0,
+       "output": 25.0,
+       "regions": {
+        "us": 1.1
+       },
+       "source": "https://github.com/sst/models.dev/commit/15cd12275840",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-01T14:19:51Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-01T14:19:51Z"
      }
     ]
    },
@@ -49168,5 +49210,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-01T14:18:20Z"
+ "updated_at": "2026-12-01T14:24:52Z"
 }
