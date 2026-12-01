@@ -5186,7 +5186,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "0e7c973457ed",
+     "commit": "a7b0dff3be15",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -10310,6 +10310,75 @@
       }
      },
      "valid_from": "2026-10-19T18:06:59Z"
+    },
+    {
+     "commit": "a7b0dff3be15",
+     "rates": {
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "input": 5.0,
+      "modes": {
+       "fast": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       },
+       "flex": {
+        "cache_read": 0.25,
+        "cache_write": 3.125,
+        "input": 2.5,
+        "output": 15.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "input": 5.0,
+          "output": 22.5
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       }
+      },
+      "output": 30.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 45.0
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T15:49:49Z"
     }
    ],
    "gpt-5.6-cyber": [
@@ -10587,6 +10656,75 @@
       }
      },
      "valid_from": "2026-10-19T18:06:59Z"
+    },
+    {
+     "commit": "a7b0dff3be15",
+     "rates": {
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "input": 5.0,
+      "modes": {
+       "fast": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       },
+       "flex": {
+        "cache_read": 0.25,
+        "cache_write": 3.125,
+        "input": 2.5,
+        "output": 15.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "input": 5.0,
+          "output": 22.5
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       }
+      },
+      "output": 30.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 45.0
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T15:49:49Z"
     }
    ],
    "gpt-5.6-terra": [
@@ -11963,6 +12101,60 @@
       }
      },
      "valid_from": "2026-10-19T18:06:59Z"
+    },
+    {
+     "commit": "a7b0dff3be15",
+     "rates": {
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "input": 5.0,
+      "modes": {
+       "flex": {
+        "cache_read": 0.25,
+        "cache_write": 3.125,
+        "input": 2.5,
+        "output": 15.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "input": 5.0,
+          "output": 22.5
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       }
+      },
+      "output": 30.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 45.0
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T15:49:49Z"
     }
    ],
    "gpt-daybreak-red-latest": [
@@ -16854,10 +17046,10 @@
   "openai": {
    "gpt-5.6": {
     "cache_write": {
-     "12h": 10,
-     "30m": 5
+     "12h": 12.5,
+     "30m": 6.25
     },
-    "input": 4
+    "input": 5
    },
    "gpt-5.6-cyber": {
     "cache_write": {
@@ -16875,10 +17067,10 @@
    },
    "gpt-5.6-sol": {
     "cache_write": {
-     "12h": 10,
-     "30m": 5
+     "12h": 12.5,
+     "30m": 6.25
     },
-    "input": 4
+    "input": 5
    },
    "gpt-5.6-terra": {
     "cache_write": {
@@ -16959,10 +17151,10 @@
    },
    "gpt-daybreak-blue-latest": {
     "cache_write": {
-     "12h": 10,
-     "30m": 5
+     "12h": 12.5,
+     "30m": 6.25
     },
-    "input": 4
+    "input": 5
    },
    "gpt-daybreak-red-latest": {
     "cache_write": {
@@ -17384,8 +17576,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "fc6d6780496964ff7e3555d722acaa016690e4d1",
- "source_committed_at": "2026-12-01T14:23:12Z",
+ "source_commit": "a7b0dff3be15dc289b9a462bb7bd102b850193c7",
+ "source_committed_at": "2026-12-01T15:49:49Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
