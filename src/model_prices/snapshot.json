@@ -76,7 +76,7 @@
    "sarvam-105b": "sarvam-105b-conversations"
   },
   "thinkingmachines": {
-   "inkling": "thinkingmachines/Inkling",
+   "inkling": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4",
    "inkling-2-mini": "thinkingmachines/Inkling-2-Mini",
    "inkling-2-small": "thinkingmachines/Inkling-2-Small",
    "inkling-small": "thinkingmachines/Inkling-Small"
@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "e6c9d59d168f3c1ab7923546ea0daac94208e89b",
-  "committed_at": "2026-12-01T17:12:15Z",
+  "commit": "a1165aa91f54daf24490ee7f7969a1eaed336d5e",
+  "committed_at": "2026-12-01T17:28:57Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -49545,10 +49545,18 @@
    "hy4-preview": "deprecated"
   },
   "thinkingmachines": {
+   "Qwen/Qwen3-8B": "deprecated",
+   "Qwen/Qwen3.5-35B-A3B-Base": "deprecated",
+   "Qwen/Qwen3.5-9B-Base": "deprecated",
    "Qwen/Qwen3.6-27B": "removed",
    "deepseek-ai/DeepSeek-V3.1": "removed",
    "inkling": "removed",
-   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": "removed"
+   "nvidia/NVIDIA-Nemotron-3-Nano-30B-A3B-BF16": "removed",
+   "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16": "deprecated",
+   "nvidia/NVIDIA-Nemotron-3-Ultra-550B-A55B-BF16:peft:262144": "deprecated",
+   "openai/gpt-oss-20b": "deprecated",
+   "thinkingmachines/Inkling": "deprecated",
+   "thinkingmachines/Inkling:peft:262144": "deprecated"
   },
   "upstage": {
    "solar-mini": "removed",
@@ -49605,5 +49613,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-01T17:16:30Z"
+ "updated_at": "2026-12-01T17:30:58Z"
 }
