@@ -1090,6 +1090,7 @@ note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 
 provider = "google"
 model = "gemini-2.5-pro"
 valid_from = "2026-10-22T20:20:18Z"
+valid_until = "2026-12-01T00:00:00Z"
 input = 1.25
 output = 10.0
 cache_read = 0.125
@@ -1097,7 +1098,7 @@ tiers = [{ above = 200000, input = 2.5, output = 15.0, cache_read = 0.25 }]
 tools = { web_search_prompt = 35.0 }
 replaces = { input = 1.25, output = 10.0, cache_read = 0.125, tools = { web_search = 35.0 } }
 source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro"
-note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 grounded prompts after 1,500 free requests a day; a grounded prompt is billed once however many queries it runs."
+note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 grounded prompts after 1,500 free requests a day; a grounded prompt is billed once however many queries it runs. Ends when requests to gemini-2.5-pro started routing to Gemini 3.8 Flash and being billed at its rates, on 2026-12-01."
 
 [[correction]]
 provider = "sakana"
