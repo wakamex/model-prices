@@ -781,6 +781,26 @@ Batch
         self.assertEqual(found[("gemini-3.8-flash", "tool:web_search")], 14)
         self.assertNotIn(("gemini-2.5-pro", "tool:web_search"), found)
 
+    def test_a_routed_google_model_is_compared_with_the_model_it_routes_to(self):
+        # Google's notice on 2026-12-01, above a table that still lists Gemini 2.5 Pro's own prices.
+        def section(heading, model, notice, price):
+            return (f"## {heading}\n\n*[`{model}`](/docs/models/{model})*\n\n{notice}\n\n"
+                    "{% table %}\n* Feature\n* Free Tier\n* Paid Tier, per 1M tokens in USD\n---\n"
+                    f"* Input price\n* Free of charge\n* ${price}\n{{% /table %}}\n\n")
+        page = (section("Gemini 2.5 Pro", "gemini-2.5-pro",
+                        "Effective December 1, 2026, all API\n  requests to `gemini-2.5-pro` will automatically "
+                        "route to\n  [Gemini 3.8 Flash (`gemini-3.8-flash`)](/docs/models/gemini-3.8-flash) and be\n"
+                        "  billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).", "1.25")
+                + section("Gemini 3.8 Flash", "gemini-3.8-flash", "", "0.75"))
+        def inputs(day):
+            return {entry.model: entry.value for entry in checks.parse_google(page, day) if entry.field == "input"}
+        self.assertEqual(inputs(datetime(2026, 11, 30, tzinfo=timezone.utc)),
+                         {"gemini-2.5-pro": 1.25, "gemini-3.8-flash": 0.75})
+        self.assertEqual(inputs(datetime(2026, 12, 1, tzinfo=timezone.utc)),
+                         {"gemini-2.5-pro": 0.75, "gemini-3.8-flash": 0.75})
+        with self.assertRaisesRegex(ValueError, "routing notice"):
+            checks.parse_google(page.replace("will automatically route to\n  [Gemini", "will automatically route to\n  Gemini ["), TODAY)
+
     def test_official_pages_match_effective_prices(self):
         # Perplexity's fixture lists Sonar's Agent API price, which applies from 2026-10-19,
         # and Google's is the page of 2026-11-04, so each is compared on its own date.

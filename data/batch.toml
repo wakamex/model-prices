@@ -52,3 +52,11 @@ valid_from_basis = "first observed"
 multiple = 0.8
 source = "https://docs.x.ai/developers/pricing#batch-api-pricing"
 note = "xAI's pricing page, observed 2026-10-22: 20% off standard rates for these models on all token types, cached tokens included; other models have no batch discount."
+
+[[batch]]
+provider = "google"
+models = '^gemini-2\.5-(pro|flash)$'
+valid_from = "2026-12-01T00:00:00Z"
+multiple = 0.5
+source = "https://ai.google.dev/gemini-api/docs/deprecations#gemini-2.5-pro-models"
+note = "From 2026-12-01 Google routes requests to gemini-2.5-pro to Gemini 3.8 Flash and to gemini-2.5-flash to Gemini 3.5 Flash-Lite, billed at those models' rates, whose Batch prices on Google's pricing page halve cached input as well."

@@ -1134,7 +1134,29 @@ def parse_google(text: str, today: datetime) -> list[Observed]:
                                       at=at.isoformat().replace("+00:00", "Z"), modality=modality)
                              for modality, value, above in _google_by_modality(row[-1], at)
                              for model in ids[heading])
+    # A deprecated model whose requests route to another from a date is billed at that model's
+    # token rates from then, as its section says, whatever its own table still lists. Its
+    # grounding fee is left out, as the notice does not say which model's applies.
+    for start, source, target in _google_routes(text):
+        if start <= today:
+            found = [entry for entry in found if entry.model != source] + [
+                replace(entry, model=source) for entry in found
+                if entry.model == target and not entry.field.startswith("tool:")]
     return [entry for entry in found if (entry.model, entry.mode) not in unpriced]
+
+
+def _google_routes(text: str) -> list[tuple[datetime, str, str]]:
+    """Each routing notice on Google's pricing page, as (start, model routed, model it routes
+    to): "Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically
+    route to [Gemini 3.8 Flash (`gemini-3.8-flash`)](...) and be billed at ... rates"."""
+    flat = re.sub(r"\s+", " ", text)
+    routes = re.findall(r"Effective " + _GOOGLE_DATE + r", all API requests to `([a-z0-9.-]+)` (?:will )?"
+                        r"automatically route to \[[^\]]*?`([a-z0-9.-]+)`[^\]]*\]\([^)]*\) and (?:be|are) "
+                        r"billed at", flat)
+    if len(routes) != flat.count("automatically route to"):
+        raise ValueError("google: a routing notice is worded in a way the reader does not know")
+    return [(datetime.strptime(start, "%B %d, %Y").replace(tzinfo=timezone.utc), source, target)
+            for start, source, target in routes]
 
 
 def _html_text(page: str) -> str:

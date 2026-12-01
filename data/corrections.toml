@@ -1063,6 +1063,7 @@ note = "Arcee's pricing page lists deepseek/deepseek-v4.1-flash at $0.22 input, 
 provider = "google"
 model = "gemini-2.5-flash"
 valid_from = "2026-10-22T20:20:18Z"
+valid_until = "2026-12-01T00:00:00Z"
 input = 0.3
 output = 2.5
 cache_read = 0.03
@@ -1070,7 +1071,7 @@ modalities = { text = { input = 0.3, output = 2.5, cache_read = 0.03 }, audio = 
 tools = { web_search_prompt = 35.0 }
 replaces = { input = 0.3, output = 2.5, cache_read = 0.03, tools = { web_search = 35.0 } }
 source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash"
-note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 grounded prompts after 1,500 free requests a day; a grounded prompt is billed once however many queries it runs."
+note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 grounded prompts after 1,500 free requests a day; a grounded prompt is billed once however many queries it runs. Ends when requests to gemini-2.5-flash started routing to Gemini 3.5 Flash-Lite and being billed at its rates, on 2026-12-01."
 
 [[correction]]
 provider = "google"
