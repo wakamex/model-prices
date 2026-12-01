@@ -19480,6 +19480,45 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-23T17:27:25Z"
+     },
+     {
+      "rates": {
+       "input": 1.5,
+       "modalities": {
+        "image": {
+         "input": 1.5
+        },
+        "text": {
+         "input": 1.5,
+         "output": 9.0
+        },
+        "video": {
+         "input": 1.5,
+         "output": 12.0
+        }
+       },
+       "output": 12.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash",
+       "valid_from": "2026-12-03T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "input": 1.5,
+       "modalities": {
+        "text": {
+         "input": 1.5,
+         "output": 9.0
+        },
+        "video": {
+         "output": 17.5
+        }
+       },
+       "output": 17.5,
+       "source": "https://github.com/sst/models.dev/commit/48586eb4973b",
+       "valid_from": "2026-11-23T17:27:25Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T00:00:00Z"
      }
     ]
    },
@@ -48842,5 +48881,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-01T00:25:45Z"
+ "updated_at": "2026-12-01T00:37:23Z"
 }

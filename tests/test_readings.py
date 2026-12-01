@@ -212,6 +212,25 @@ class PageBuildTests(unittest.TestCase):
             with mock.patch.object(compiler, "PAGES_FIRST", True):
                 self.assertEqual(compiler.build(copy), compiler.build(data, pages))
 
+    def test_a_price_a_page_announces_starts_on_its_date(self):
+        # Google's page announced Gemini 4 Argon's $4 input "starting December 1, 2026"; the first
+        # reading after midnight was at 00:07, which no longer has to date the change.
+        def line(at, *entries):
+            return {"reader": "google", "read_at": at, "run": "1"}, list(entries)
+        now, later = {"model": "gemini-4-argon", "field": "input", "value": 2.0}, "2026-12-01T00:00:00Z"
+        log = [line("2026-11-30T23:40:00Z", now, {**now, "value": 4.0, "at": later},
+                    # An announcement a later reading drops never takes effect.
+                    {**now, "value": 9.0, "at": "2026-12-05T00:00:00Z"}),
+               line("2026-12-01T00:07:00Z", {**now, "value": 4.0},
+                    # One the last reading still makes is an entry from its date.
+                    {**now, "value": 8.0, "at": "2027-01-01T00:00:00Z"})]
+        with mock.patch.object(readings, "readings", return_value=iter(log)):
+            entries = readings.page_entries(Path("unused"), Path(__file__).parent.parent / "data")
+        self.assertEqual([(entry["valid_from"], entry["rates"]["input"], entry.get("scheduled"))
+                          for entry in entries[("google", "gemini-4-argon")]],
+                         [("2026-11-30T23:40:00Z", 2.0, None), (later, 4.0, True),
+                          ("2027-01-01T00:00:00Z", 8.0, True)])
+
     def test_differences_are_listed_once_as_additions_or_changes(self):
         def timeline(*intervals):
             return [{"start": start, "rates": rates} for start, rates in intervals]

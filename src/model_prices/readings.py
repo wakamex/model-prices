@@ -126,7 +126,8 @@ def _plans(key: str) -> Callable[[Get, datetime], list[dict]]:
 # is. A reader not listed is at version 1.
 VERSIONS = {
     "openai": 2,  # OpenAI's Fast section also prices models.dev's fast mode.
-    "google": 3,  # A model whose requests route to another takes that model's prices from the notice's date.
+    "google": 4,  # A model whose requests route to another takes that model's prices from the notice's
+                  # date, announced before it.
     "alibaba": 2,  # Cache prices derived from input are rounded, as they were from 2026-11-12.
 }
 
@@ -344,27 +345,67 @@ PRICED_IN_DOLLARS = [provider for provider in SOURCES if provider not in YUAN_TO
 def page_entries(out: Path, data: Path) -> dict[tuple[str, str], list[dict]]:
     """For each provider and model a pricing page states token prices for, those prices over
     time: an entry whenever they change, with the time of the first reading that stated them,
-    the page as its source, and the rates as a models.dev entry gives them. A model a page
-    stops stating keeps the prices it last stated. A name aliases.toml maps to one of the
+    the page as its source, and the rates as a models.dev entry gives them. A price a page
+    announces for a later time, as Google's "$4.00 starting December 1, 2026", is an entry from
+    that time, marked scheduled, when the last reading before then still announced it. A model a
+    page stops stating keeps the prices it last stated. A name aliases.toml maps to one of the
     provider's own ids takes that id."""
     aliases = tomllib.loads((data / "aliases.toml").read_text())["models"]
     found: dict[tuple[str, str], list[dict]] = {}
-    for line, entries in readings(out):
-        reader = line["reader"]
-        if reader in PRICED_IN_DOLLARS:
-            stated = observe.stated_rates(reader, observed(line, entries), complete=False)
-            source = SOURCES[reader][0]
-        elif reader in observe.SOURCES:
-            stated = {entry["model"]: entry["value"] for entry in entries}
-            source = observe.SOURCE_PAGES[reader]
-        else:
-            continue
+    # Each reader's announced prices from its latest reading, by time and model.
+    pending: dict[str, list[tuple[str, dict[str, dict]]]] = {}
+
+    def add(reader: str, at: str, stated: dict[str, dict], source: str, scheduled: bool) -> None:
         for name, rates in stated.items():
             target = aliases.get(name, "").split("/", 1)
             model = target[1] if len(target) == 2 and target[0] == reader else name
             history = found.setdefault((reader, model), [])
             if not history or history[-1]["rates"] != rates:
-                history.append({"valid_from": line["read_at"], "source": source, "rates": rates})
+                history.append({"valid_from": at, "source": source, "rates": rates,
+                                **({"scheduled": True} if scheduled else {})})
+
+    for line, entries in readings(out):
+        reader = line["reader"]
+        if reader in PRICED_IN_DOLLARS:
+            items = observed(line, entries)
+            stated = observe.stated_rates(reader, items, complete=False)
+            source = SOURCES[reader][0]
+            announced = _announced(reader, items, line["read_at"])
+        elif reader in observe.SOURCES:
+            stated = {entry["model"]: entry["value"] for entry in entries}
+            source = observe.SOURCE_PAGES[reader]
+            announced = []
+        else:
+            continue
+        for at, prices in pending.pop(reader, []):
+            if at <= line["read_at"]:
+                add(reader, at, prices, source, True)
+        add(reader, line["read_at"], stated, source, False)
+        pending[reader] = announced
+    for reader, announced in pending.items():
+        for at, prices in announced:
+            add(reader, at, prices, SOURCES[reader][0], True)
+    return found
+
+
+def _announced(reader: str, items: list[Observed], read_at: str) -> list[tuple[str, dict[str, dict]]]:
+    """The rates a reading's page states from each later time it announces a price for, each
+    with the prices announced up to then in place of those they replace. An announced price
+    gives every long-context tier of its row, so it replaces the row's tiers, and a model's
+    one tool fee replaces another, as when a routed model takes its target's search fee."""
+    def row(item: Observed) -> tuple:
+        field = "tool" if item.field.startswith("tool:") else item.field
+        return item.model, field, item.mode, item.modality
+    current = [item for item in items if not item.at]
+    times = sorted({item.at for item in items if item.at and not item.period and item.at > read_at})
+    found = []
+    for at in times:
+        announced = [replace(item, at=None) for item in items if item.at == at and not item.period]
+        rows = {row(item) for item in announced}
+        current = [item for item in current if row(item) not in rows] + announced
+        prices = observe.stated_rates(reader, current, complete=False)
+        changed = {item.model for item in announced}
+        found.append((at, {model: rates for model, rates in prices.items() if model in changed}))
     return found
 
 

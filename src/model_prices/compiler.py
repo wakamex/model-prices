@@ -217,7 +217,7 @@ class _Inputs:
         if mode in modes:
             values, tiers = _in_stated_mode(values, tiers, modes[mode])
         # An observed entry names its page, and is dated by the run that first saw it; a
-        # scheduled one takes effect on the date a models.dev file announces.
+        # scheduled one takes effect on the date a models.dev file or a page announces.
         return Rates(
             provider=provider, model=model, valid_from=entry["valid_from"],
             source=entry.get("source") or f"{self.prices['source']}/commit/{entry['commit']}",
@@ -228,8 +228,8 @@ class _Inputs:
             regions=self.regions(provider, model, at, values.get("regions")),
             tools=(self.tools(provider, model, at, values.get("tools")) if rules
                    else _regions(values.get("tools"))),
-            valid_from_basis=("first observed" if "source" in entry else "scheduled"
-                              if entry.get("scheduled") else "models.dev commit"),
+            valid_from_basis=("scheduled" if entry.get("scheduled") else "first observed"
+                              if "source" in entry else "models.dev commit"),
         )
 
     def rates(self, provider: str, model: str, at: datetime, mode: str | None,

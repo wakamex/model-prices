@@ -965,12 +965,24 @@ note = "Google's pricing page prices text output at $9 and video output at $12, 
 provider = "google"
 model = "gemini-omni-1.1-flash"
 valid_from = "2026-10-10T20:14:52Z"
+valid_until = "2026-12-03T00:00:00Z"
 input = 1.5
 output = 17.5
 modalities = { text = { input = 1.5, output = 9.0 }, image = { input = 1.5 }, audio = { input = 1.5 }, video = { input = 1.5, output = 17.5 } }
 replaces = { input = 1.5, output = 17.5, modalities = {} }
 source = "https://ai.google.dev/gemini-api/docs/pricing"
 note = "Google's pricing page: input \"$1.50 (text / image / video / audio)\", output \"$9.00 (text) $17.50 (video)\", on 2026-10-30 and in the Wayback Machine copy of 2026-10-10T23:32Z (https://web.archive.org/web/20261010233216/https://ai.google.dev/gemini-api/docs/pricing), three hours after model-prices first read the model's price on that page, before models.dev listed it, so it applies from that first observation."
+
+[[correction]]
+provider = "google"
+model = "gemini-omni-1.1-flash"
+valid_from = "2026-12-03T00:00:00Z"
+input = 1.5
+output = 12.0
+modalities = { text = { input = 1.5, output = 9.0 }, image = { input = 1.5 }, video = { input = 1.5, output = 12.0 } }
+replaces = { input = 1.5, output = 17.5, modalities = { text = { input = 1.5, output = 9.0 }, video = { output = 17.5 } } }
+source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-omni-1.1-flash"
+note = "Google's pricing page, on 2026-12-01: \"Effective December 3, 2026, all API requests to `gemini-omni-1.1-flash` automatically route to `gemini-omni-1.2-flash` and are billed at `gemini-omni-1.2-flash` rates.\" From then this gives Gemini Omni 1.2 Flash's prices, as the correction for that model states them: text output $9, video output $12, and input $1.50 for text, image, and video."
 
 [[correction]]
 provider = "openai"

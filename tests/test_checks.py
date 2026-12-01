@@ -776,7 +776,7 @@ Batch
         # Google's grounding row names its unit: grounded prompts on Gemini 2.5, search
         # requests on Gemini 3 and later.
         found = {(item.model, item.field): item.value for item in
-                 checks.parse_google(PAGES["google"], TODAY) if item.field.startswith("tool:")}
+                 checks.parse_google(PAGES["google"], TODAY) if item.field.startswith("tool:") and not item.at}
         self.assertEqual(found[("gemini-2.5-pro", "tool:web_search_prompt")], 35)
         self.assertEqual(found[("gemini-3.8-flash", "tool:web_search")], 14)
         self.assertNotIn(("gemini-2.5-pro", "tool:web_search"), found)
@@ -793,11 +793,14 @@ Batch
                         "  billed at [Gemini 3.8 Flash rates](/docs/pricing#gemini-3.8-flash).", "1.25")
                 + section("Gemini 3.8 Flash", "gemini-3.8-flash", "", "0.75"))
         def inputs(day):
-            return {entry.model: entry.value for entry in checks.parse_google(page, day) if entry.field == "input"}
+            return {(entry.model, entry.at): entry.value for entry in checks.parse_google(page, day)
+                    if entry.field == "input"}
+        # Before its date, the routed price is announced from then.
         self.assertEqual(inputs(datetime(2026, 11, 30, tzinfo=timezone.utc)),
-                         {"gemini-2.5-pro": 1.25, "gemini-3.8-flash": 0.75})
+                         {("gemini-2.5-pro", None): 1.25, ("gemini-3.8-flash", None): 0.75,
+                          ("gemini-2.5-pro", "2026-12-01T00:00:00Z"): 0.75})
         self.assertEqual(inputs(datetime(2026, 12, 1, tzinfo=timezone.utc)),
-                         {"gemini-2.5-pro": 0.75, "gemini-3.8-flash": 0.75})
+                         {("gemini-2.5-pro", None): 0.75, ("gemini-3.8-flash", None): 0.75})
         with self.assertRaisesRegex(ValueError, "routing notice"):
             checks.parse_google(page.replace("will automatically route to\n  [Gemini", "will automatically route to\n  Gemini ["), TODAY)
 

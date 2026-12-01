@@ -1136,11 +1136,15 @@ def parse_google(text: str, today: datetime) -> list[Observed]:
                              for model in ids[heading])
     # A deprecated model whose requests route to another from a date is billed at that model's
     # rates from then, grounding included, as its section says, whatever its own table still
-    # lists.
+    # lists. Before the date, those rates are its announced prices from then.
     for start, source, target in _google_routes(text):
         if start <= today:
             found = [entry for entry in found if entry.model != source] + [
                 replace(entry, model=source) for entry in found if entry.model == target]
+        else:
+            when = start.isoformat().replace("+00:00", "Z")
+            found += [replace(entry, model=source, at=entry.at or when)
+                      for entry in parse_google(text, start) if entry.model == target]
     return [entry for entry in found if (entry.model, entry.mode) not in unpriced]
 
 
