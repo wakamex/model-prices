@@ -126,7 +126,7 @@ def _plans(key: str) -> Callable[[Get, datetime], list[dict]]:
 # is. A reader not listed is at version 1.
 VERSIONS = {
     "openai": 2,  # OpenAI's Fast section also prices models.dev's fast mode.
-    "google": 2,  # A Flex or Priority tab that prices output only per image is left out.
+    "google": 3,  # A model whose requests route to another takes that model's prices from the notice's date.
     "alibaba": 2,  # Cache prices derived from input are rounded, as they were from 2026-11-12.
 }
 
