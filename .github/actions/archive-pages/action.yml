@@ -34,6 +34,10 @@ runs:
         AWS_ACCESS_KEY_ID: ${{ inputs.r2-access-key-id }}
         AWS_SECRET_ACCESS_KEY: ${{ inputs.r2-secret-access-key }}
         AWS_DEFAULT_REGION: auto
+        # R2 can answer ServiceUnavailable for minutes, as on 2026-12-01, past the CLI's
+        # default two retries.
+        AWS_RETRY_MODE: adaptive
+        AWS_MAX_ATTEMPTS: "10"
         R2_ENDPOINT: ${{ inputs.r2-endpoint }}
       run: |
         [ -d "$RUNNER_TEMP/pages/blobs" ] || exit 0
