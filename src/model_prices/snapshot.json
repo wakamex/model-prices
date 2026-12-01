@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "16f75293e2153612536a858ac28486b34f434a96",
-  "committed_at": "2026-12-01T13:51:46Z",
+  "commit": "c7097f6fb792467126ec86cb4b87fae539e9acf4",
+  "committed_at": "2026-12-01T14:16:17Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -49068,6 +49068,8 @@
    "gpt-5.4-nano": "deprecated",
    "gpt-audio": "deprecated",
    "gpt-audio-mini": "deprecated",
+   "gpt-daybreak-blue-latest": "deprecated",
+   "gpt-daybreak-red-latest": "deprecated",
    "gpt-image-1.5": "deprecated",
    "gpt-image-2": "deprecated",
    "gpt-realtime": "deprecated",
@@ -49166,5 +49168,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-01T13:53:10Z"
+ "updated_at": "2026-12-01T14:18:20Z"
 }

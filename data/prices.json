@@ -17368,8 +17368,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "16f75293e2153612536a858ac28486b34f434a96",
- "source_committed_at": "2026-12-01T13:51:46Z",
+ "source_commit": "c7097f6fb792467126ec86cb4b87fae539e9acf4",
+ "source_committed_at": "2026-12-01T14:16:17Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17593,6 +17593,8 @@
    "gpt-5.4-nano": "deprecated",
    "gpt-audio": "deprecated",
    "gpt-audio-mini": "deprecated",
+   "gpt-daybreak-blue-latest": "deprecated",
+   "gpt-daybreak-red-latest": "deprecated",
    "gpt-image-1.5": "deprecated",
    "gpt-image-2": "deprecated",
    "gpt-realtime": "deprecated",
