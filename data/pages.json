@@ -2358,36 +2358,6 @@
      "scheduled": true,
      "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
      "valid_from": "2026-12-01T00:00:00Z"
-    },
-    {
-     "rates": {
-      "cache_read": 0.15,
-      "input": 1.5,
-      "modes": {
-       "batch": {
-        "cache_read": 0.075,
-        "input": 0.75,
-        "output": 3.75
-       },
-       "flex": {
-        "cache_read": 0.075,
-        "input": 0.75,
-        "output": 3.75
-       },
-       "priority": {
-        "cache_read": 0.27,
-        "input": 2.7,
-        "output": 13.5
-       }
-      },
-      "output": 7.5,
-      "tools": {
-       "web_search": 14.0
-      }
-     },
-     "scheduled": true,
-     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
-     "valid_from": "2027-01-01T00:00:00Z"
     }
    ],
    "gemini-2.5-pro-preview-tts": [
