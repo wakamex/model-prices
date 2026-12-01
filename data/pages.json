@@ -2935,6 +2935,35 @@
      },
      "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
      "valid_from": "2026-11-12T05:14:49Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.2,
+      "input": 4.0,
+      "modes": {
+       "batch": {
+        "cache_read": 0.1,
+        "input": 2.0,
+        "output": 10.0
+       },
+       "flex": {
+        "cache_read": 0.1,
+        "input": 2.0,
+        "output": 10.0
+       },
+       "priority": {
+        "cache_read": 0.36,
+        "input": 7.2,
+        "output": 36.0
+       }
+      },
+      "output": 20.0,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-01T00:07:17Z"
     }
    ],
    "gemini-4-carbon": [
@@ -2966,6 +2995,35 @@
      },
      "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
      "valid_from": "2026-11-12T05:14:49Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.2,
+      "input": 4.0,
+      "modes": {
+       "batch": {
+        "cache_read": 0.1,
+        "input": 2.0,
+        "output": 10.0
+       },
+       "flex": {
+        "cache_read": 0.1,
+        "input": 2.0,
+        "output": 10.0
+       },
+       "priority": {
+        "cache_read": 0.36,
+        "input": 7.2,
+        "output": 36.0
+       }
+      },
+      "output": 20.0,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-01T00:07:17Z"
     }
    ],
    "gemini-4-hydrogen": [
