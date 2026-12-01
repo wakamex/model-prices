@@ -4925,6 +4925,87 @@
      },
      "source": "https://developers.openai.com/api/docs/pricing.md",
      "valid_from": "2026-11-12T05:15:12Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.5,
+      "cache_write": 6.25,
+      "input": 5.0,
+      "modes": {
+       "batch": {
+        "cache_read": 0.25,
+        "cache_write": 3.125,
+        "input": 2.5,
+        "output": 15.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "input": 5.0,
+          "output": 22.5
+         }
+        ]
+       },
+       "fast": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       },
+       "flex": {
+        "cache_read": 0.25,
+        "cache_write": 3.125,
+        "input": 2.5,
+        "output": 15.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.5,
+          "cache_write": 6.25,
+          "input": 5.0,
+          "output": 22.5
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 60.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 2.0,
+          "cache_write": 25.0,
+          "input": 20.0,
+          "output": 90.0
+         }
+        ]
+       }
+      },
+      "output": 30.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 1.0,
+        "cache_write": 12.5,
+        "input": 10.0,
+        "output": 45.0
+       }
+      ]
+     },
+     "source": "https://developers.openai.com/api/docs/pricing.md",
+     "valid_from": "2026-12-01T11:11:42Z"
     }
    ],
    "gpt-5.6-terra": [
