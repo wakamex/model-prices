@@ -24,6 +24,21 @@ note = "\"Update on August 21, 2026: OpenAI dropped the API and credit pricing o
 
 [[correction]]
 provider = "openai"
+model = "gpt-5.6-sol"
+valid_from = "2026-12-01T11:11:42Z"
+input = 5.0
+output = 30.0
+cache_read = 0.5
+cache_write = 6.25
+tiers = [{ above = 272000, input = 10.0, output = 45.0, cache_read = 1.0, cache_write = 12.5 }]
+modes = { fast = { input = 10.0, output = 60.0, cache_read = 1.0, cache_write = 12.5, tiers = [{ above = 272000, input = 20.0, output = 90.0, cache_read = 2.0, cache_write = 25.0 }] }, priority = { input = 10.0, output = 60.0, cache_read = 1.0, cache_write = 12.5, tiers = [{ above = 272000, input = 20.0, output = 90.0, cache_read = 2.0, cache_write = 25.0 }] }, flex = { input = 2.5, output = 15.0, cache_read = 0.25, cache_write = 3.125, tiers = [{ above = 272000, input = 5.0, output = 22.5, cache_read = 0.5, cache_write = 6.25 }] } }
+tools = { web_search = 10 }
+replaces = { input = 4.0, output = 20.0, cache_read = 0.4, cache_write = 5.0, tools = { web_search = 10.0 } }
+source = "https://developers.openai.com/api/docs/pricing"
+note = "OpenAI's changelog, Aug 21: GPT-5.6 Sol's $4 input and $20 output are \"promotional pricing ... available at least through November 21, 2026\". OpenAI's pricing page lists the model at $5 input and $30 output again, the prices before the promotion, with its Standard, Batch, Flex, and Fast tables raised to match, from the reading of 2026-12-01T11:11:42Z; the reading of 10:11:40Z that day still showed $4 and $20, and the changelog names no end date, so the list price applies from the first reading that showed it."
+
+[[correction]]
+provider = "openai"
 model = "gpt-5.6"
 valid_from = "2026-08-21T00:00:00Z"
 valid_until = "2026-08-25T04:37:24Z"
