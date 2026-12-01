@@ -1135,13 +1135,12 @@ def parse_google(text: str, today: datetime) -> list[Observed]:
                              for modality, value, above in _google_by_modality(row[-1], at)
                              for model in ids[heading])
     # A deprecated model whose requests route to another from a date is billed at that model's
-    # token rates from then, as its section says, whatever its own table still lists. Its
-    # grounding fee is left out, as the notice does not say which model's applies.
+    # rates from then, grounding included, as its section says, whatever its own table still
+    # lists.
     for start, source, target in _google_routes(text):
         if start <= today:
             found = [entry for entry in found if entry.model != source] + [
-                replace(entry, model=source) for entry in found
-                if entry.model == target and not entry.field.startswith("tool:")]
+                replace(entry, model=source) for entry in found if entry.model == target]
     return [entry for entry in found if (entry.model, entry.mode) not in unpriced]
 
 

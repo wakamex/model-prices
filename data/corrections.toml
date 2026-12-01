@@ -1358,3 +1358,39 @@ modes = { fast = { input = 20.0, output = 100.0, cache_read = 2.0, cache_write =
 tools = { web_search = 10.0 }
 source = "https://web.archive.org/web/20261018110127/https://developers.openai.com/api/docs/pricing"
 note = "OpenAI's pricing page, archived 2026-09-30 and 2026-10-18, lists gpt-6-astra's Fast and Flex prices as before and Ultrafast at $60.00, $6.00, $75.00 and $300.00 in short context and $120.00, $12.00, $150.00 and $450.00 in long context. models.dev added Ultrafast on 2026-09-30 without its long-context prices, and recorded those and Flex's on 2026-10-19."
+
+[[correction]]
+provider = "google"
+model = "gemini-2.5-pro"
+valid_from = "2026-12-01T00:00:00Z"
+valid_until = "2027-01-01T00:00:00Z"
+input = 0.75
+output = 3.75
+cache_read = 0.075
+tools = { web_search = 14.0 }
+source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro"
+note = "From 2026-12-01 Google routes requests to gemini-2.5-pro to Gemini 3.8 Flash and bills them at Gemini 3.8 Flash's rates, as the notice atop the model's section of Google's pricing page and the deprecations page say. The grounding fee is taken to follow the routed model too: Gemini 3.8 Flash charges $14 per 1,000 search queries after 5,000 free a month, where gemini-2.5-pro's own table, not updated for its token prices either, still lists $35 per 1,000 grounded prompts. models.dev keeps a $35 search fee."
+
+[[correction]]
+provider = "google"
+model = "gemini-2.5-pro"
+valid_from = "2027-01-01T00:00:00Z"
+input = 1.5
+output = 7.5
+cache_read = 0.15
+tools = { web_search = 14.0 }
+replaces = { input = 1.5, output = 7.5, cache_read = 0.15, tools = { web_search = 35.0 } }
+source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-pro"
+note = "From 2026-12-01 Google routes requests to gemini-2.5-pro to Gemini 3.8 Flash and bills them at Gemini 3.8 Flash's rates, as the notice atop the model's section of Google's pricing page and the deprecations page say. The grounding fee is taken to follow the routed model too: Gemini 3.8 Flash charges $14 per 1,000 search queries after 5,000 free a month, where gemini-2.5-pro's own table, not updated for its token prices either, still lists $35 per 1,000 grounded prompts. models.dev keeps a $35 search fee."
+
+[[correction]]
+provider = "google"
+model = "gemini-2.5-flash"
+valid_from = "2026-12-01T00:00:00Z"
+input = 0.3
+output = 2.5
+cache_read = 0.03
+tools = { web_search = 14.0 }
+replaces = { input = 0.3, output = 2.5, cache_read = 0.03, tools = { web_search = 35.0 } }
+source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash"
+note = "From 2026-12-01 Google routes requests to gemini-2.5-flash to Gemini 3.5 Flash-Lite and bills them at Gemini 3.5 Flash-Lite's rates, as the notice atop the model's section of Google's pricing page and the deprecations page say. The grounding fee is taken to follow the routed model too: Gemini 3.5 Flash-Lite charges $14 per 1,000 search queries after 5,000 free a month, where gemini-2.5-flash's own table, not updated for its token prices either, still lists $35 per 1,000 grounded prompts. models.dev keeps a $35 search fee."
