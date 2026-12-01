@@ -1336,6 +1336,64 @@
      "valid_from": "2026-09-28T04:01:19Z"
     }
    ],
+   "qwen3.5-omni-flash": [
+    {
+     "commit": "3df33489edb1",
+     "rates": {
+      "input": 0.4,
+      "modalities": {
+       "audio": {
+        "input": 3.0,
+        "output": 11.9
+       },
+       "image": {
+        "input": 0.4
+       },
+       "text": {
+        "input": 0.4,
+        "output": 2.2
+       },
+       "video": {
+        "input": 0.4
+       }
+      },
+      "output": 2.2,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T18:05:26Z"
+    }
+   ],
+   "qwen3.5-omni-plus": [
+    {
+     "commit": "3df33489edb1",
+     "rates": {
+      "input": 1.4,
+      "modalities": {
+       "audio": {
+        "input": 11.0,
+        "output": 44.0
+       },
+       "image": {
+        "input": 1.4
+       },
+       "text": {
+        "input": 1.4,
+        "output": 8.3
+       },
+       "video": {
+        "input": 1.4
+       }
+      },
+      "output": 8.3,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-01T18:05:26Z"
+    }
+   ],
    "qwen3.5-plus": [
     {
      "commit": "85f5340eebf6",
@@ -17576,8 +17634,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "a1165aa91f54daf24490ee7f7969a1eaed336d5e",
- "source_committed_at": "2026-12-01T17:28:57Z",
+ "source_commit": "3df33489edb1f3b6e820fb155d24961953dd5ed4",
+ "source_committed_at": "2026-12-01T18:05:26Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

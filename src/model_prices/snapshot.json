@@ -120,8 +120,8 @@
   }
  ],
  "models_dev": {
-  "commit": "a1165aa91f54daf24490ee7f7969a1eaed336d5e",
-  "committed_at": "2026-12-01T17:28:57Z",
+  "commit": "3df33489edb1f3b6e820fb155d24961953dd5ed4",
+  "committed_at": "2026-12-01T18:05:26Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -4231,6 +4231,72 @@
        "source": "https://web.archive.org/web/20260402181911/https://www.alibabacloud.com/help/en/model-studio/model-pricing",
        "valid_from": "2026-04-02T18:19:11Z",
        "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
+   "qwen3.5-omni-flash": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.4,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 11.9
+        },
+        "image": {
+         "input": 0.4
+        },
+        "text": {
+         "input": 0.4,
+         "output": 2.2
+        },
+        "video": {
+         "input": 0.4
+        }
+       },
+       "output": 2.2,
+       "source": "https://github.com/sst/models.dev/commit/3df33489edb1",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-01T18:05:26Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
+   "qwen3.5-omni-plus": {
+    "standard": [
+     {
+      "rates": {
+       "input": 1.4,
+       "modalities": {
+        "audio": {
+         "input": 11.0,
+         "output": 44.0
+        },
+        "image": {
+         "input": 1.4
+        },
+        "text": {
+         "input": 1.4,
+         "output": 8.3
+        },
+        "video": {
+         "input": 1.4
+        }
+       },
+       "output": 8.3,
+       "source": "https://github.com/sst/models.dev/commit/3df33489edb1",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-01T18:05:26Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": null
      }
@@ -49613,5 +49679,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-01T17:30:58Z"
+ "updated_at": "2026-12-01T18:07:54Z"
 }
