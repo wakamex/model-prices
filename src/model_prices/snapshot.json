@@ -18611,6 +18611,53 @@
      }
     ]
    },
+   "gemini-4-live": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-02T17:28:10Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
+   "gemini-4-live-translate": {
+    "standard": [
+     {
+      "rates": {
+       "input": 3.5,
+       "output": 21.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-02T17:28:10Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
    "gemini-4-neon": {
     "batch": [
      {
@@ -49700,5 +49747,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-02T14:15:18Z"
+ "updated_at": "2026-12-02T17:28:35Z"
 }
