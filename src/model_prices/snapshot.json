@@ -49138,6 +49138,21 @@
      }
     ]
    },
+   "glm-5.4": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.26,
+       "input": 1.4,
+       "output": 4.4,
+       "source": "https://docs.z.ai/guides/overview/pricing.md",
+       "valid_from": "2026-12-02T04:21:14Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
    "glm-5v-turbo": {
     "standard": [
      {
@@ -49675,5 +49690,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-02T00:20:06Z"
+ "updated_at": "2026-12-02T04:21:44Z"
 }

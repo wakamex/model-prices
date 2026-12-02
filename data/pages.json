@@ -7170,6 +7170,17 @@
      "source": "https://docs.z.ai/guides/overview/pricing.md",
      "valid_from": "2026-11-12T05:15:12Z"
     }
+   ],
+   "glm-5.4": [
+    {
+     "rates": {
+      "cache_read": 0.26,
+      "input": 1.4,
+      "output": 4.4
+     },
+     "source": "https://docs.z.ai/guides/overview/pricing.md",
+     "valid_from": "2026-12-02T04:18:40Z"
+    }
    ]
   }
  }
