@@ -28,10 +28,6 @@
    "ministral-3-8b-instruct-2512": "ministral-8b-2512",
    "mistral-large-4": "mistral-large-latest"
   },
-  "moonshotai": {
-   "kimi-k2.7-code": "kimi-k2.7-code-highspeed",
-   "kimi-k3.1-pro": "kimi-k3.1-pro-highspeed"
-  },
   "openai": {
    "gpt-5.5-instant": "chat-latest",
    "gpt-5.6-cyber": "gpt-daybreak-red-latest",
@@ -17634,8 +17630,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "3df33489edb1f3b6e820fb155d24961953dd5ed4",
- "source_committed_at": "2026-12-01T18:05:26Z",
+ "source_commit": "18c7fa20afb05debdcc7ea39febea4df70be66a6",
+ "source_committed_at": "2026-12-02T00:18:52Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
