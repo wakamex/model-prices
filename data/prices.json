@@ -6498,6 +6498,35 @@
      "valid_from": "2026-11-12T18:23:38Z"
     }
    ],
+   "gemini-4-live": [
+    {
+     "commit": "a52a4d07ed9f",
+     "rates": {
+      "input": 0.75,
+      "modalities": {
+       "audio": {
+        "input": 3.0,
+        "output": 12.0
+       },
+       "image": {
+        "input": 1.0
+       },
+       "text": {
+        "input": 0.75,
+        "output": 4.5
+       },
+       "video": {
+        "input": 1.0
+       }
+      },
+      "output": 4.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-03T20:51:46Z"
+    }
+   ],
    "gemini-4-neon": [
     {
      "commit": "af07617a53ad",
@@ -6844,6 +6873,23 @@
       "output": 17.5
      },
      "valid_from": "2026-11-23T17:27:25Z"
+    },
+    {
+     "commit": "32e0bd35c55c",
+     "rates": {
+      "input": 1.5,
+      "modalities": {
+       "text": {
+        "input": 1.5,
+        "output": 9.0
+       },
+       "video": {
+        "output": 12.0
+       }
+      },
+      "output": 12.0
+     },
+     "valid_from": "2026-12-03T20:52:00Z"
     }
    ],
    "gemini-omni-1.2-flash": [
@@ -7632,6 +7678,20 @@
       }
      },
      "valid_from": "2026-11-24T17:09:08Z"
+    }
+   ],
+   "MiniMax-M4": [
+    {
+     "commit": "1da6250c78f3",
+     "rates": {
+      "cache_read": 0.05,
+      "input": 0.8,
+      "output": 3.1,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-03T20:52:06Z"
     }
    ]
   },
@@ -11159,6 +11219,28 @@
       }
      },
      "valid_from": "2026-11-23T17:19:52Z"
+    },
+    {
+     "commit": "17c2663f77f6",
+     "rates": {
+      "cache_read": 2.0,
+      "cache_write": 25.0,
+      "input": 20.0,
+      "output": 100.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 4.0,
+        "cache_write": 50.0,
+        "input": 40.0,
+        "output": 150.0
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-03T20:51:53Z"
     }
    ],
    "gpt-6-luna": [
@@ -13683,6 +13765,17 @@
       "output": 0.6
      },
      "valid_from": "2026-11-24T17:43:38Z"
+    }
+   ],
+   "minimax-m4": [
+    {
+     "commit": "12c84fedbe7d",
+     "rates": {
+      "cache_read": 0.05,
+      "input": 0.8,
+      "output": 3.1
+     },
+     "valid_from": "2026-12-03T20:52:13Z"
     }
    ],
    "step-5-preview": [
@@ -16709,6 +16802,16 @@
      },
      "valid_from": "2026-04-02T16:12:23Z"
     }
+   ],
+   "glm-ocr": [
+    {
+     "commit": "bfe7ca4c106a",
+     "rates": {
+      "input": 0.03,
+      "output": 0.03
+     },
+     "valid_from": "2026-12-03T20:52:25Z"
+    }
    ]
   }
  },
@@ -17653,8 +17756,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "c11ddc775dc7dfeca610ca62db0a525d219c7294",
- "source_committed_at": "2026-12-02T18:28:52Z",
+ "source_commit": "bfe7ca4c106af11da07539011f6cfc03266d54fc",
+ "source_committed_at": "2026-12-03T20:52:25Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17662,9 +17765,12 @@
   },
   "alibaba": {
    "qvq-max": "removed",
+   "qwen-flash": "deprecated",
+   "qwen-max": "deprecated",
    "qwen-mt-turbo": "removed",
    "qwen-omni-turbo": "removed",
    "qwen-omni-turbo-realtime": "removed",
+   "qwen-plus": "deprecated",
    "qwen-turbo": "removed",
    "qwen-vl-max": "removed",
    "qwen-vl-plus": "removed",
@@ -17679,17 +17785,25 @@
    "qwen3-235b-a22b": "removed",
    "qwen3-32b": "removed",
    "qwen3-8b": "removed",
+   "qwen3-asr-flash": "deprecated",
    "qwen3-coder-30b-a3b-instruct": "removed",
    "qwen3-coder-480b-a35b-instruct": "removed",
+   "qwen3-coder-flash": "deprecated",
    "qwen3-coder-plus": "removed",
    "qwen3-livetranslate-flash-realtime": "removed",
    "qwen3-max": "removed",
    "qwen3-next-80b-a3b-instruct": "removed",
    "qwen3-next-80b-a3b-thinking": "removed",
+   "qwen3-omni-flash": "deprecated",
    "qwen3-omni-flash-realtime": "removed",
    "qwen3-vl-235b-a22b": "removed",
    "qwen3-vl-30b-a3b": "deprecated",
+   "qwen3-vl-plus": "deprecated",
+   "qwen3.5-122b-a10b": "deprecated",
+   "qwen3.5-27b": "deprecated",
+   "qwen3.5-35b-a3b": "deprecated",
    "qwen3.5-397b-a17b": "deprecated",
+   "qwen3.5-flash": "deprecated",
    "qwen3.5-plus": "deprecated",
    "qwen3.6-max-preview": "removed",
    "qwq-plus": "removed"
@@ -17769,6 +17883,7 @@
    "gemini-3.1-pro": "removed",
    "gemini-3.5-flash": "deprecated",
    "gemini-3.7-flash": "deprecated",
+   "gemini-4-argon": "deprecated",
    "gemini-embedding-001": "deprecated",
    "gemini-live-2.5-flash": "removed",
    "gemini-live-2.5-flash-preview-native-audio": "removed",

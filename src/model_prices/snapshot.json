@@ -116,8 +116,8 @@
   }
  ],
  "models_dev": {
-  "commit": "c11ddc775dc7dfeca610ca62db0a525d219c7294",
-  "committed_at": "2026-12-02T18:28:52Z",
+  "commit": "bfe7ca4c106af11da07539011f6cfc03266d54fc",
+  "committed_at": "2026-12-03T20:52:25Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -18641,6 +18641,35 @@
        "valid_from_basis": "first observed"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://github.com/sst/models.dev/commit/a52a4d07ed9f",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-03T20:51:46Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T20:51:46Z"
      }
     ]
    },
@@ -19670,6 +19699,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-03T00:00:00Z"
+     },
+     {
+      "rates": {
+       "input": 1.5,
+       "modalities": {
+        "text": {
+         "input": 1.5,
+         "output": 9.0
+        },
+        "video": {
+         "output": 12.0
+        }
+       },
+       "output": 12.0,
+       "source": "https://github.com/sst/models.dev/commit/32e0bd35c55c",
+       "valid_from": "2026-12-03T20:52:00Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T20:52:00Z"
      }
     ]
    },
@@ -21186,6 +21234,20 @@
        "valid_from_basis": "first observed"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.8,
+       "output": 3.1,
+       "source": "https://github.com/sst/models.dev/commit/1da6250c78f3",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-03T20:52:06Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T20:52:06Z"
      }
     ]
    }
@@ -35248,6 +35310,32 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-23T17:19:52Z"
+     },
+     {
+      "rates": {
+       "cache_read": 1.0,
+       "cache_write": 12.5,
+       "cache_write_1h_multiple": 2.5,
+       "input": 10.0,
+       "output": 50.0,
+       "source": "https://github.com/sst/models.dev/commit/17c2663f77f6",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 2.0,
+         "cache_write": 25.0,
+         "input": 20.0,
+         "output": 75.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-03T20:51:53Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T20:51:53Z"
      }
     ],
     "standard": [
@@ -35321,6 +35409,32 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-23T17:19:52Z"
+     },
+     {
+      "rates": {
+       "cache_read": 2.0,
+       "cache_write": 25.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 20.0,
+       "output": 100.0,
+       "source": "https://github.com/sst/models.dev/commit/17c2663f77f6",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 4.0,
+         "cache_write": 50.0,
+         "input": 40.0,
+         "output": 150.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-03T20:51:53Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-03T20:51:53Z"
      }
     ]
    },
@@ -44779,6 +44893,22 @@
      }
     ]
    },
+   "minimax-m4": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "cache_write_1h_multiple": 2.0,
+       "input": 0.8,
+       "output": 3.1,
+       "source": "https://github.com/sst/models.dev/commit/12c84fedbe7d",
+       "valid_from": "2026-12-03T20:52:13Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "step-5-preview": {
     "standard": [
      {
@@ -49272,6 +49402,20 @@
       "start": null
      }
     ]
+   },
+   "glm-ocr": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.03,
+       "output": 0.03,
+       "source": "https://github.com/sst/models.dev/commit/bfe7ca4c106a",
+       "valid_from": "2026-12-03T20:52:25Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
    }
   }
  },
@@ -49473,9 +49617,12 @@
   },
   "alibaba": {
    "qvq-max": "removed",
+   "qwen-flash": "deprecated",
+   "qwen-max": "deprecated",
    "qwen-mt-turbo": "removed",
    "qwen-omni-turbo": "removed",
    "qwen-omni-turbo-realtime": "removed",
+   "qwen-plus": "deprecated",
    "qwen-turbo": "removed",
    "qwen-vl-max": "removed",
    "qwen-vl-plus": "removed",
@@ -49490,17 +49637,25 @@
    "qwen3-235b-a22b": "removed",
    "qwen3-32b": "removed",
    "qwen3-8b": "removed",
+   "qwen3-asr-flash": "deprecated",
    "qwen3-coder-30b-a3b-instruct": "removed",
    "qwen3-coder-480b-a35b-instruct": "removed",
+   "qwen3-coder-flash": "deprecated",
    "qwen3-coder-plus": "removed",
    "qwen3-livetranslate-flash-realtime": "removed",
    "qwen3-max": "removed",
    "qwen3-next-80b-a3b-instruct": "removed",
    "qwen3-next-80b-a3b-thinking": "removed",
+   "qwen3-omni-flash": "deprecated",
    "qwen3-omni-flash-realtime": "removed",
    "qwen3-vl-235b-a22b": "removed",
    "qwen3-vl-30b-a3b": "deprecated",
+   "qwen3-vl-plus": "deprecated",
+   "qwen3.5-122b-a10b": "deprecated",
+   "qwen3.5-27b": "deprecated",
+   "qwen3.5-35b-a3b": "deprecated",
    "qwen3.5-397b-a17b": "deprecated",
+   "qwen3.5-flash": "deprecated",
    "qwen3.5-plus": "deprecated",
    "qwen3.6-max-preview": "removed",
    "qwq-plus": "removed"
@@ -49579,6 +49734,7 @@
    "gemini-3.1-pro": "removed",
    "gemini-3.5-flash": "deprecated",
    "gemini-3.7-flash": "deprecated",
+   "gemini-4-argon": "deprecated",
    "gemini-embedding-001": "deprecated",
    "gemini-live-2.5-flash": "removed",
    "gemini-live-2.5-flash-preview-native-audio": "removed",
@@ -49792,5 +49948,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-03T12:41:32Z"
+ "updated_at": "2026-12-03T20:53:21Z"
 }
