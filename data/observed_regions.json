@@ -517,6 +517,16 @@
      "valid_from": "2026-10-31T17:02:48Z"
     }
    ],
+   "gpt-live-1.1": [
+    {
+     "regions": {
+      "eu": 1.1,
+      "us": 1.1
+     },
+     "source": "https://developers.openai.com/api/docs/guides/data-residency.md",
+     "valid_from": "2026-12-03T07:18:17Z"
+    }
+   ],
    "gpt-live-transcribe": [
     {
      "regions": {
