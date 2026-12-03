@@ -803,6 +803,17 @@ Batch
                          {("gemini-2.5-pro", None): 0.75, ("gemini-3.8-flash", None): 0.75})
         with self.assertRaisesRegex(ValueError, "routing notice"):
             checks.parse_google(page.replace("will automatically route to\n  [Gemini", "will automatically route to\n  Gemini ["), TODAY)
+        # Since 2026-12-03 a caution box names the routed model and its target, and the section
+        # confirms the date; one that gives another date fails.
+        retired = ("Effective December 15, 2026, it will no longer be available to select in Google AI "
+                   "Studio. API requests to `gemini-4-argon` will automatically route to [Gemini 4 Carbon "
+                   "(`gemini-4-carbon`)](/docs/models/gemini-4-carbon) at [Gemini 4 Carbon rates]"
+                   "(/docs/pricing#gemini-4-carbon). Starting December 15, 2026, requests automatically "
+                   "route to [Gemini 4 Carbon](/docs/pricing#gemini-4-carbon).")
+        self.assertEqual(checks._google_routes(retired),
+                         [(datetime(2026, 12, 15, tzinfo=timezone.utc), "gemini-4-argon", "gemini-4-carbon")])
+        with self.assertRaisesRegex(ValueError, "routing notice"):
+            checks._google_routes(retired.replace("Starting December 15", "Starting December 16"))
 
     def test_official_pages_match_effective_prices(self):
         # Perplexity's fixture lists Sonar's Agent API price, which applies from 2026-10-19,

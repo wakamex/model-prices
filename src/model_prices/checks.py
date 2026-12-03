@@ -1150,16 +1150,27 @@ def parse_google(text: str, today: datetime) -> list[Observed]:
 
 def _google_routes(text: str) -> list[tuple[datetime, str, str]]:
     """Each routing notice on Google's pricing page, as (start, model routed, model it routes
-    to): "Effective December 1, 2026, all API requests to `gemini-2.5-pro` will automatically
-    route to [Gemini 3.8 Flash (`gemini-3.8-flash`)](...) and be billed at ... rates"."""
+    to), in either wording Google uses: "Effective December 1, 2026, all API requests to
+    `gemini-2.5-pro` will automatically route to [Gemini 3.8 Flash (`gemini-3.8-flash`)](...)
+    and be billed at ... rates", or, since 2026-12-03, a notice that "Effective December 15,
+    2026, it will no longer be available to select in Google AI Studio. API requests to
+    `gemini-4-argon` will automatically route to [...(`gemini-4-carbon`)](...) at [... rates]",
+    whose section also says "Starting December 15, 2026, requests automatically route to" the
+    same model. Any other wording, or a section that gives another date or model, fails."""
     flat = re.sub(r"\s+", " ", text)
+    target = r"\[[^\]]*?`([a-z0-9.-]+)`[^\]]*\]\([^)]*\)"
     routes = re.findall(r"Effective " + _GOOGLE_DATE + r", all API requests to `([a-z0-9.-]+)` (?:will )?"
-                        r"automatically route to \[[^\]]*?`([a-z0-9.-]+)`[^\]]*\]\([^)]*\) and (?:be|are) "
-                        r"billed at", flat)
-    if len(routes) != flat.count("automatically route to"):
+                        r"automatically route to " + target + r" and (?:be|are) billed at", flat)
+    retired = re.findall(r"Effective " + _GOOGLE_DATE + r", it will no longer be available to select in "
+                         r"Google AI Studio\. API requests to `([a-z0-9.-]+)` will automatically route to "
+                         + target + r" at \[[^\]]+ rates\]", flat)
+    confirmed = re.findall(r"Starting " + _GOOGLE_DATE + r", requests automatically route to "
+                           r"\[[^\]]+\]\(/docs/pricing#([a-z0-9.-]+)\)", flat)
+    if (len(routes) + len(retired) + len(confirmed) != flat.count("automatically route to")
+            or sorted(confirmed) != sorted((start, to) for start, _, to in retired)):
         raise ValueError("google: a routing notice is worded in a way the reader does not know")
-    return [(datetime.strptime(start, "%B %d, %Y").replace(tzinfo=timezone.utc), source, target)
-            for start, source, target in routes]
+    return [(datetime.strptime(start, "%B %d, %Y").replace(tzinfo=timezone.utc), source, to)
+            for start, source, to in routes + retired]
 
 
 def _html_text(page: str) -> str:
