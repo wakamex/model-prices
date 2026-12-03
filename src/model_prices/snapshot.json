@@ -21173,6 +21173,21 @@
       "start": "2026-11-24T17:09:08Z"
      }
     ]
+   },
+   "MiniMax-M4": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.8,
+       "output": 3.1,
+       "source": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
+       "valid_from": "2026-12-03T12:40:53Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
    }
   },
   "mistral": {
@@ -49777,5 +49792,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-03T05:36:10Z"
+ "updated_at": "2026-12-03T12:41:32Z"
 }

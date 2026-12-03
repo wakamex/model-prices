@@ -2274,6 +2274,17 @@
      "source": "https://web.archive.org/web/20260609185057/https://platform.minimax.io/docs/guides/pricing-paygo.md",
      "valid_from": "2026-06-09T18:50:57Z"
     }
+   ],
+   "MiniMax-M4": [
+    {
+     "rates": {
+      "cache_read": 0.05,
+      "input": 0.8,
+      "output": 3.1
+     },
+     "source": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
+     "valid_from": "2026-12-03T12:40:53Z"
+    }
    ]
   },
   "mistral": {
