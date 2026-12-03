@@ -71,8 +71,7 @@
    "cogview-4": "cogview-4-250304",
    "glm-4.5": "glm-4.5-x",
    "glm-4.5-air": "glm-4.5-airx",
-   "glm-4.6v-flash": "glm-4.6v-flashx",
-   "glm-5.3-flash": "glm-5.3-flashx"
+   "glm-4.6v-flash": "glm-4.6v-flashx"
   }
  },
  "held": {},
@@ -451,6 +450,26 @@
       "output": 4.8
      },
      "valid_from": "2025-10-14T17:34:46Z"
+    }
+   ],
+   "qwen-audio-3.1-asr-flash": [
+    {
+     "commit": "7529e810ed67",
+     "rates": {
+      "input": 0.15,
+      "output": 0.47
+     },
+     "valid_from": "2026-12-03T20:52:31Z"
+    }
+   ],
+   "qwen-audio-3.1-tts-flash": [
+    {
+     "commit": "ee1e6f2507ad",
+     "rates": {
+      "input": 0.23,
+      "output": 1.87
+     },
+     "valid_from": "2026-12-03T20:57:16Z"
     }
    ],
    "qwen-flash": [
@@ -5240,7 +5259,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "a7b0dff3be15",
+     "commit": "fc2d9a50e6b6",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -6966,6 +6985,54 @@
       }
      },
      "valid_from": "2026-11-24T17:21:52Z"
+    },
+    {
+     "commit": "fc2d9a50e6b6",
+     "rates": {
+      "cache_read": 0.2,
+      "input": 2.0,
+      "modes": {
+       "flex": {
+        "cache_read": 0.2,
+        "input": 1.0,
+        "output": 6.0,
+        "tiers": [
+         {
+          "above": 200000,
+          "cache_read": 0.4,
+          "input": 2.0,
+          "output": 9.0
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 0.36,
+        "input": 3.6,
+        "output": 21.6,
+        "tiers": [
+         {
+          "above": 200000,
+          "cache_read": 0.72,
+          "input": 7.2,
+          "output": 32.4
+         }
+        ]
+       }
+      },
+      "output": 12.0,
+      "tiers": [
+       {
+        "above": 200000,
+        "cache_read": 0.4,
+        "input": 4.0,
+        "output": 18.0
+       }
+      ],
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-03T20:57:10Z"
     }
    ],
    "gemini-robotics-er-1.6-preview": [
@@ -13522,6 +13589,58 @@
      "valid_from": "2026-11-24T17:43:38Z"
     }
    ],
+   "glm-5.3-flashx": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "cache_read": 0.075,
+      "input": 0.37,
+      "output": 1.25
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
+    }
+   ],
+   "glm-5.4": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "cache_read": 0.26,
+      "input": 1.4,
+      "output": 4.4
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
+    }
+   ],
+   "hy-mt3-lite": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "input": 0.044,
+      "output": 0.177
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
+    }
+   ],
+   "hy-mt3-plus": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "input": 0.074,
+      "output": 0.295
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
+    }
+   ],
+   "hy-mt3-pro": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "input": 0.074,
+      "output": 0.295
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
+    }
+   ],
    "hy3": [
     {
      "commit": "66c66c03080c",
@@ -13776,6 +13895,17 @@
       "output": 3.1
      },
      "valid_from": "2026-12-03T20:52:13Z"
+    }
+   ],
+   "step-5": [
+    {
+     "commit": "2b3c47d33017",
+     "rates": {
+      "cache_read": 0.09888,
+      "input": 0.98883,
+      "output": 2.66985
+     },
+     "valid_from": "2026-12-03T20:57:05Z"
     }
    ],
    "step-5-preview": [
@@ -14822,6 +14952,17 @@
       "output": 0.41563
      },
      "valid_from": "2026-09-17T00:17:18Z"
+    }
+   ],
+   "glm-5-4-261123": [
+    {
+     "commit": "51ec7ce644df",
+     "rates": {
+      "cache_read": 0.29952,
+      "input": 1.19808,
+      "output": 4.19328
+     },
+     "valid_from": "2026-12-03T20:56:52Z"
     }
    ],
    "kimi-k3-1-pro-261024": [
@@ -17756,8 +17897,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "bfe7ca4c106af11da07539011f6cfc03266d54fc",
- "source_committed_at": "2026-12-03T20:52:25Z",
+ "source_commit": "2684ecaacc25c0c47a4d0272353056b5c0b3c097",
+ "source_committed_at": "2026-12-03T20:59:03Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17998,6 +18139,7 @@
    "gpt-image-1.5": "removed",
    "gpt-image-2": "deprecated",
    "gpt-realtime": "deprecated",
+   "gpt-realtime-2": "deprecated",
    "gpt-realtime-mini": "deprecated",
    "o1": "removed",
    "o1-mini": "removed",
