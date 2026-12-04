@@ -59,5 +59,18 @@ class StateTests(unittest.TestCase):
         self.assertNotIn("page_watch_started", state)
 
 
+    def test_a_command_gets_only_the_time_the_run_has_left(self):
+        # The unit kills a run after 120 seconds, which two slow 60-second calls exceeded.
+        with mock.patch.object(watch, "deadline", watch.time.monotonic() + 5), \
+                mock.patch.object(watch.subprocess, "run") as run:
+            watch._run("gh", "run", "list")
+        self.assertLessEqual(run.call_args.kwargs["timeout"], 5)
+        with mock.patch.object(watch, "deadline", watch.time.monotonic() - 1), \
+                mock.patch.object(watch.subprocess, "run") as run:
+            with self.assertRaises(watch.subprocess.TimeoutExpired):
+                watch._run("gh", "run", "list")
+        run.assert_not_called()
+
+
 if __name__ == "__main__":
     unittest.main()

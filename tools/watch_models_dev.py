@@ -59,8 +59,18 @@ WATCHED = {*TRACKED_PROVIDERS, *LAB_PROVIDERS}
 UNREACHABLE_LIMIT = 10
 
 
+# The run's end, which main sets inside the unit's 120-second start timeout, so a slow network
+# ends a run as a counted timeout before systemd kills it.
+RUN_SECONDS = 100
+deadline: float | None = None
+
+
 def _run(*command: str) -> str:
-    return subprocess.run(command, check=True, capture_output=True, text=True, timeout=60).stdout
+    """A command's output, given at most 60 seconds and no more than the run has left."""
+    left = 60.0 if deadline is None else min(60.0, deadline - time.monotonic())
+    if left <= 0:
+        raise subprocess.TimeoutExpired(command, 0)
+    return subprocess.run(command, check=True, capture_output=True, text=True, timeout=left).stdout
 
 
 def head() -> str:
@@ -118,6 +128,8 @@ def report_failure(state: dict) -> None:
 
 
 def main() -> int:
+    global deadline
+    deadline = time.monotonic() + RUN_SECONDS
     state = load()
     try:
         check(state)
