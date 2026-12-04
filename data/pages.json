@@ -913,6 +913,14 @@
      },
      "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
      "valid_from": "2026-12-04T03:48:17Z"
+    },
+    {
+     "rates": {
+      "input": 0.06,
+      "output": 0.36
+     },
+     "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+     "valid_from": "2026-12-04T04:48:13Z"
     }
    ],
    "qwen4-max": [

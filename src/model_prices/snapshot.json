@@ -6046,6 +6046,16 @@
        "valid_from_basis": "first observed"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "input": 0.06,
+       "output": 0.36,
+       "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+       "valid_from": "2026-12-04T04:51:15Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-04T04:51:15Z"
      }
     ]
    },
@@ -50198,5 +50208,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-04T03:51:37Z"
+ "updated_at": "2026-12-04T04:51:54Z"
 }
