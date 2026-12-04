@@ -1113,6 +1113,16 @@
      "valid_from": "2026-09-09T19:28:20Z"
     }
    ],
+   "qwen4-35b-a3b": [
+    {
+     "rates": {
+      "input": 0.06,
+      "output": 0.48
+     },
+     "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+     "valid_from": "2026-12-04T03:51:12Z"
+    }
+   ],
    "qwen4-max": [
     {
      "rates": {

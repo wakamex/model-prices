@@ -6035,6 +6035,20 @@
      }
     ]
    },
+   "qwen4-35b-a3b": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.06,
+       "output": 0.48,
+       "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+       "valid_from": "2026-12-04T03:51:12Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
    "qwen4-max": {
     "standard": [
      {
@@ -50184,5 +50198,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-03T21:00:24Z"
+ "updated_at": "2026-12-04T03:51:37Z"
 }
