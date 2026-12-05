@@ -89,9 +89,19 @@ def read_google(page: str) -> Prices:
     # Ultra's tiers are named by their usage, 5x and 20x that of AI Pro.
     ultra = re.findall(r"\| Google AI Ultra \|(?: [^|$]+ \|){0,6} Starting at: \| \$[0-9.]+ \| / month \| "
                        r"\$([0-9.]+) \| / month: 5x [^|$]+ \| \$([0-9.]+) \| / month: 20x [^|$]+ \|", text)
+    # Since 2026-12-05 the plan comparison's header names each tier with its price, such as
+    # "| Google AI | Ultra 5x | $99.99/mo |".
+    # A tier shown at a second price, such as a struck-out original one, fails.
+    tiers = {"Plus": "plus", "Pro": "pro", "Ultra 5x": "ultra_100", "Ultra 20x": "ultra_200"}
+    header = []
+    for name, cells in re.findall(r"\| Google AI \| (Plus|Pro|Ultra 5x|Ultra 20x) ((?:\| [^|]*\$[^|]* )+)(?=\|)", text):
+        price = re.fullmatch(r"\| \$([0-9.]+)/mo ", cells)
+        if price is None:
+            raise ValueError(f"google: Google AI {name} is listed as {cells.strip()}")
+        header.append((("google", tiers[name]), float(price.group(1))))
     return found | _collect("google", [pair for low, high in ultra for pair in
                                        ((("google", "ultra_100"), float(low)),
-                                        (("google", "ultra_200"), float(high)))])
+                                        (("google", "ultra_200"), float(high)))] + header)
 
 
 def read_zai_team(page: str) -> Prices:

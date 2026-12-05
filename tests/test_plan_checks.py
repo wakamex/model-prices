@@ -64,7 +64,7 @@ class PlanCheckTests(unittest.TestCase):
             # A plan listed at a second price.
             "cursor": PAGES["cursor"] + "<p>Plus</p><p>$</p><p>9</p><p>/month</p><p>Get Plus</p>",
             # A struck-out original price before the plan's price.
-            "google": PAGES["google"].replace("$4.99", "<s>$9.99</s> $4.99", 1),
+            "google": PAGES["google"].replace("$4.99/mo", "<s>$9.99/mo</s> $4.99/mo", 1),
             # A price shown beside the plan's other than the labelled new-user price.
             "alibaba-token": PAGES["alibaba-token"].replace("Limited-time new-user price", "Sale price", 1),
             # A feed without the expected field, which must not stop the other pages.
