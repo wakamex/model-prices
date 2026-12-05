@@ -1248,6 +1248,17 @@
      "valid_from": "2026-10-08T18:20:37Z"
     }
    ],
+   "dola-seed-2-1-turbo-260628": [
+    {
+     "rates": {
+      "cache_read": 0.1,
+      "input": 0.5,
+      "output": 2.5
+     },
+     "source": "https://docs.byteplus.com/en/docs/ModelArk/1544106",
+     "valid_from": "2026-12-05T15:37:55Z"
+    }
+   ],
    "seed-1-6-250915": [
     {
      "rates": {

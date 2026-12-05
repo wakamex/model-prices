@@ -507,6 +507,24 @@
      "valid_from": "2026-10-31T17:02:48Z"
     }
    ],
+   "gpt-image-2.6-flare": [
+    {
+     "regions": {
+      "us": 1.1
+     },
+     "source": "https://developers.openai.com/api/docs/guides/data-residency.md",
+     "valid_from": "2026-12-05T15:37:55Z"
+    }
+   ],
+   "gpt-image-2.6-sunburst": [
+    {
+     "regions": {
+      "us": 1.1
+     },
+     "source": "https://developers.openai.com/api/docs/guides/data-residency.md",
+     "valid_from": "2026-12-05T15:37:55Z"
+    }
+   ],
    "gpt-live-1": [
     {
      "regions": {
