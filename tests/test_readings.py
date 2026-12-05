@@ -259,25 +259,33 @@ class PageBuildTests(unittest.TestCase):
 
     def test_a_page_price_models_dev_prices_differently_is_listed_by_the_run_that_first_publishes_it(self):
         # Mistral's page cut Voxtral Small's output to $0.3 on 2026-11-27, with models.dev at $0.4.
-        recorded = {"mistral": {"voxtral-small-2507": [
-            {"valid_from": "2026-10-07T14:52:40Z", "commit": "a", "rates": {"input": 0.1, "output": 0.4}}]}}
+        def built(*intervals):
+            return {"prices": {"mistral": {"voxtral-small-2507": {"standard": [
+                {"start": start, "rates": rates} for start, rates in intervals]}}}}
+        without = built((None, {"input": 0.1, "output": 0.4}))
         first = self.page("2026-11-12T05:15:05Z", {"output": 0.4})
         cut = self.page("2026-11-27T18:22:27Z", {"output": 0.3})
         key = ("mistral", "voxtral-small-2507")
-        self.assertEqual(readings.conflicts({key: [first, cut]}, {key: [first]}, recorded), [
-            "mistral/voxtral-small-2507 output from 2026-11-27T18:22:27Z: page $0.3, models.dev $0.4"])
-        # The next run's earlier copy has it, so that run lists nothing.
-        self.assertEqual(readings.conflicts({key: [first, cut]}, {key: [first, cut]}, recorded), [])
-        # A later change to another price lists only that price, and a price models.dev lacks,
-        # or a rounded copy of its own, is no conflict.
-        later = self.page("2026-11-28T00:00:00Z", {"output": 0.3, "input": 0.1, "cache_read": 0.01})
-        self.assertEqual(readings.conflicts({key: [first, cut, later]}, {key: [first, cut]}, recorded), [])
-        recorded[key[0]][key[1]].append({"valid_from": "2026-11-20T00:00:00Z", "commit": "b",
-                                          "rates": {"input": 0.125, "output": 0.4}})
-        rounded = self.page("2026-11-28T00:00:00Z", {"output": 0.3, "input": 0.13})
-        self.assertEqual(readings.conflicts({key: [first, cut, rounded]}, {key: [first, cut]}, recorded), [])
-        # A model models.dev does not list is an addition.
-        self.assertEqual(readings.conflicts({("mistral", "new"): [cut]}, {}, recorded), [])
+        self.assertEqual(readings.conflicts({key: [first, cut]}, {key: [first]}, without), [
+            "mistral/voxtral-small-2507 from 2026-11-27T18:22:27Z: output $0.3 (without the page $0.4)"])
+        # The next run's earlier copy has it, so that run lists nothing; nor does a run that
+        # rewrites the earlier entries' source or dates, as a new page URL or a re-read does.
+        self.assertEqual(readings.conflicts({key: [first, cut]}, {key: [first, cut]}, without), [])
+        moved = [{**entry, "source": "https://elsewhere"} for entry in (first, cut)]
+        self.assertEqual(readings.conflicts({key: moved}, {key: [first, cut]}, without), [])
+        # A price the published build lacks, or a rounded copy of its own, is no conflict, and a
+        # correction already giving the page's price leaves nothing to report.
+        later = self.page("2026-11-28T00:00:00Z", {"output": 0.3, "input": 0.13, "cache_read": 0.01})
+        rounded = built((None, {"input": 0.125, "output": 0.4}))
+        self.assertEqual(readings.conflicts({key: [first, later]}, {key: [first]}, rounded), [
+            "mistral/voxtral-small-2507 from 2026-11-28T00:00:00Z: output $0.3 (without the page $0.4)"])
+        corrected = built((None, {"input": 0.1, "output": 0.4}), ("2026-11-27T18:22:27Z", {"input": 0.1, "output": 0.3}))
+        self.assertEqual(readings.conflicts({key: [first, cut]}, {key: [first]}, corrected), [])
+        # A mode's price is compared with that mode's.
+        flex = {"prices": {"mistral": {"voxtral-small-2507": {
+            "standard": [{"start": None, "rates": {"output": 0.4}}], "flex": [{"start": None, "rates": {"output": 0.2}}]}}}}
+        self.assertEqual(readings.conflicts({key: [self.page("2026-11-28T00:00:00Z", {"modes": {"flex": {"output": 0.15}}})]}, {}, flex),
+                         ["mistral/voxtral-small-2507 from 2026-11-28T00:00:00Z: modes.flex.output $0.15 (without the page $0.2)"])
 
     def test_an_impossible_price_fails_the_build_and_an_unlikely_one_is_reported(self):
         pages = {("anthropic", "claude-opus-5-5"): [

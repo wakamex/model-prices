@@ -511,31 +511,36 @@ def unlikely(pages: dict[tuple[str, str], list[dict]]) -> list[str]:
 
 
 def conflicts(pages: dict[tuple[str, str], list[dict]], earlier: dict[tuple[str, str], list[dict]],
-              recorded: dict) -> list[str]:
-    """The page prices `pages` gives that `earlier`, the page entries the last build read, did
-    not, where models.dev's entry in effect at the time, from `recorded`, prices the same field
-    differently. The build publishes the page's price, so each is listed by the one run that
-    first publishes it, for an agent to confirm it or correct it."""
+              without: dict) -> list[str]:
+    """The page prices `pages` gives that `earlier`, the page entries the last build read, never
+    stated for that model, where `without`, the snapshot built without the pages (models.dev's
+    history with the corrections and parsed tables), prices the same field differently at the
+    time. The build publishes the page's price, so each new value is listed by the one run that
+    first publishes it, for an agent to confirm it or correct it; a page's URL changing, or its
+    readings being read again, states no new value and lists nothing."""
     from model_prices.checks import _matches
     found = []
     for (provider, model), entries in sorted(pages.items()):
-        listed = recorded.get(provider, {}).get(model, [])
-        stated: dict[str, float] = {}
+        prices: dict[str, list[str]] = {}
+        seen = {item for entry in earlier.get((provider, model), []) for item in _prices(entry["rates"]).items()}
+        modes = without["prices"].get(provider, {}).get(model, {})
         for entry in entries:
-            prices = _prices(entry["rates"])
-            if listed and entry not in earlier.get((provider, model), []):
-                at = _parse_time(entry["valid_from"])
-                base = next((item for item in reversed(listed) if _parse_time(item["valid_from"]) <= at),
-                            listed[0])
-                theirs = _prices(base["rates"])
-                for path, price in sorted(prices.items()):
-                    # A price the page shows rounded from models.dev's, as $0.13 for $0.125,
-                    # is the same price.
-                    if (stated.get(path) != price and path in theirs
-                            and not _matches(theirs[path], price, 1e-9)):
-                        found.append(f"{provider}/{model} {path} from {entry['valid_from']}: "
-                                     f"page ${price:g}, models.dev ${theirs[path]:g}")
-            stated = prices
+            for path, price in sorted(_prices(entry["rates"]).items()):
+                if (path, price) in seen:
+                    continue
+                seen.add((path, price))
+                mode, field = (path.split(".", 2)[1:] if path.startswith("modes.") else ("standard", path))
+                published = _prices(_at(modes.get(mode, []), entry["valid_from"]) or {}).get(field)
+                # A price the page shows rounded from the published one, as $0.13 for $0.125,
+                # is the same price, and one the published build lacks is an addition.
+                if isinstance(published, (int, float)) and not _matches(published, price, 1e-9):
+                    prices.setdefault(entry["valid_from"], []).append(
+                        f"{path} ${price:g} (without the page ${published:g})")
+        # One line per model and time, so a price change across every mode and tier stays one
+        # line: its first prices, then how many more.
+        for at, listed in prices.items():
+            shown = "; ".join(listed[:4]) + (f"; and {len(listed) - 4} more" if len(listed) > 4 else "")
+            found.append(f"{provider}/{model} from {at}: {shown}")
     return found
 
 
