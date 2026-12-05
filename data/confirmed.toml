@@ -1,0 +1,7 @@
+# Unlikely page prices an agent confirmed on the provider's page, which a page-first build
+# would otherwise hold: a value more than 3 times or under a third of the one before, to or from
+# $0, or outside the plausible range, as `readings.unlikely` flags them. An agent adds an entry
+# only when confident the page states the value: the same value wherever the page gives it,
+# ideally with the provider's announcement; when unsure, it leaves the value held and asks.
+# Each entry names the provider, model, the price's path as the readings give it (such as
+# "input", "modes.flex.cache_read" or "tiers.272000.output"), the value, its source and a note.

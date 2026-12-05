@@ -946,6 +946,9 @@ def main(argv: list[str] | None = None) -> int:
     reading.add_argument("--archive", type=Path,
                          help="Page archive to read, with fetches.jsonl and blobs/ (record only)")
     reading.add_argument("--run", help="Workflow run to compare (changed only)")
+    reading.add_argument("--earlier", type=Path,
+                         help="The pages.json the last build read, whose unconfirmed unlikely new "
+                              "values are held (pages only)")
     args = parser.parse_args(argv)
 
     if args.command == "readings":
@@ -992,7 +995,10 @@ def main(argv: list[str] | None = None) -> int:
                       "correction for any the page states wrongly.")
             return 1 if found else 0
         if args.action == "pages":
-            print(f"wrote the page prices of {readings.write_pages(args.directory, Path('data'))} models")
+            count, held = readings.write_pages(args.directory, Path("data"), args.earlier)
+            print(f"wrote the page prices of {count} models")
+            for line in held:
+                print(f"held      {line}; confirm it in data/confirmed.toml, or fix the reader")
             return 0
         if args.action == "changed":
             if args.run is None:

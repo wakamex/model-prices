@@ -409,14 +409,40 @@ def _announced(reader: str, items: list[Observed], read_at: str) -> list[tuple[s
     return found
 
 
-def write_pages(out: Path, data: Path) -> int:
+def write_pages(out: Path, data: Path, earlier: Path | None = None) -> tuple[int, list[str]]:
     """Write the page entries of the readings in `out` to data/pages.json, where the compiler
-    reads them; return how many models they price."""
+    reads them; return how many models they price, and the models held. Given `earlier`, the
+    copy the last build read, a model whose readings state an unlikely value that copy never
+    stated, and that data/confirmed.toml does not confirm, keeps its entries from that copy, so
+    a misread price, such as a per-thousand price read as per million, is not published; it
+    stays held until an agent confirms the value or fixes the reader."""
+    found = page_entries(out, data)
+    held = []
+    if earlier is not None:
+        before = _by_model(json.loads(earlier.read_text()))
+        confirmed_path = data / "confirmed.toml"
+        confirmed = {(item["provider"], item["model"], item["price"], float(item["value"]))
+                     for item in (tomllib.loads(confirmed_path.read_text()).get("value", [])
+                                  if confirmed_path.exists() else [])}
+        for provider, model, path, price, at, reasons in _unlikely(found):
+            stated = {item for entry in before.get((provider, model), []) for item in _prices(entry["rates"]).items()}
+            if (path, price) in stated or (provider, model, path, price) in confirmed:
+                continue
+            held.append(f"{provider}/{model} {path} ${price:g} from {at}: {reasons}")
+            if (provider, model) in before:
+                found[(provider, model)] = before[(provider, model)]
+            else:
+                found.pop((provider, model), None)
     pages: dict[str, dict[str, list[dict]]] = {}
-    for (provider, model), entries in sorted(page_entries(out, data).items()):
+    for (provider, model), entries in sorted(found.items()):
         pages.setdefault(provider, {})[model] = entries
     (data / "pages.json").write_text(json.dumps({"providers": pages}, indent=1, sort_keys=True) + "\n")
-    return sum(len(models) for models in pages.values())
+    return sum(len(models) for models in pages.values()), held
+
+
+def _by_model(pages: dict) -> dict[tuple[str, str], list[dict]]:
+    return {(provider, model): entries for provider, models in pages["providers"].items()
+            for model, entries in models.items()}
 
 
 @dataclass(frozen=True)
@@ -484,6 +510,12 @@ def _prices(rates: dict, path: str = "") -> dict[str, float]:
 def unlikely(pages: dict[tuple[str, str], list[dict]]) -> list[str]:
     """Page prices that are possible but unlikely, each where a page first stated it: one
     outside the bounds, or one that changed by more than JUMP times, or to or from $0."""
+    return [f"{provider}/{model} {path} ${price:g} from {at}: {reasons}"
+            for provider, model, path, price, at, reasons in _unlikely(pages)]
+
+
+def _unlikely(pages: dict[tuple[str, str], list[dict]]) -> list[tuple[str, str, str, float, str, str]]:
+    """Each unlikely page price as (provider, model, price's path, price, time, reasons)."""
     found = []
     for (provider, model), entries in sorted(pages.items()):
         before: dict[str, float] = {}
@@ -504,8 +536,7 @@ def unlikely(pages: dict[tuple[str, str], list[dict]]) -> list[str]:
                 elif old and (price > old * JUMP or price < old / JUMP):
                     reasons.append(f"{price / old:.3g} times ${old:g}")
                 if reasons:
-                    found.append(f"{provider}/{model} {path} ${price:g} from {entry['valid_from']}: "
-                                 + ", ".join(reasons))
+                    found.append((provider, model, path, price, entry["valid_from"], ", ".join(reasons)))
             before |= prices
     return found
 

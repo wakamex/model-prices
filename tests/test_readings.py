@@ -287,6 +287,32 @@ class PageBuildTests(unittest.TestCase):
         self.assertEqual(readings.conflicts({key: [self.page("2026-11-28T00:00:00Z", {"modes": {"flex": {"output": 0.15}}})]}, {}, flex),
                          ["mistral/voxtral-small-2507 from 2026-11-28T00:00:00Z: modes.flex.output $0.15 (without the page $0.2)"])
 
+    def test_an_unlikely_new_page_value_is_held_until_an_agent_confirms_it(self):
+        # A per-thousand row read as per million would publish a price 1,000 times too low.
+        key = ("anthropic", "claude-opus-5-5")
+        first = self.page("2026-11-12T06:00:00Z", {"input": 4.0, "output": 20.0})
+        misread = self.page("2026-11-13T06:00:00Z", {"input": 0.004, "output": 20.0})
+        with tempfile.TemporaryDirectory() as directory:
+            data, earlier = Path(directory), Path(directory) / "before.json"
+            earlier.write_text(json.dumps({"providers": {"anthropic": {"claude-opus-5-5": [first]}}}))
+            with mock.patch.object(readings, "page_entries", return_value={key: [first, misread]}):
+                count, held = readings.write_pages(Path("unused"), data, earlier)
+                written = json.loads((data / "pages.json").read_text())["providers"]["anthropic"]["claude-opus-5-5"]
+                self.assertEqual((count, written), (1, [first]))
+                self.assertEqual(held, ["anthropic/claude-opus-5-5 input $0.004 from 2026-11-13T06:00:00Z: "
+                                        "outside $0.01 to $1000, 0.001 times $4"])
+                # Once confirmed, the value is published; without an earlier copy nothing is held.
+                (data / "confirmed.toml").write_text(
+                    '[[value]]\nprovider = "anthropic"\nmodel = "claude-opus-5-5"\nprice = "input"\n'
+                    'value = 0.004\nsource = "https://example.com"\nnote = "test"\n')
+                self.assertEqual(readings.write_pages(Path("unused"), data, earlier)[1], [])
+                (data / "confirmed.toml").unlink()
+                self.assertEqual(readings.write_pages(Path("unused"), data)[1], [])
+            # A value the earlier copy already stated is not held again.
+            earlier.write_text(json.dumps({"providers": {"anthropic": {"claude-opus-5-5": [first, misread]}}}))
+            with mock.patch.object(readings, "page_entries", return_value={key: [first, misread]}):
+                self.assertEqual(readings.write_pages(Path("unused"), data, earlier)[1], [])
+
     def test_an_impossible_price_fails_the_build_and_an_unlikely_one_is_reported(self):
         pages = {("anthropic", "claude-opus-5-5"): [
             self.page("2026-11-12T06:00:00Z", {"input": 4.0, "output": 20.0}),
