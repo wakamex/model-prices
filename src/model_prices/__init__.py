@@ -983,12 +983,13 @@ def main(argv: list[str] | None = None) -> int:
                         for provider, models in json.loads(path.read_text())["providers"].items()
                         for model, entries in models.items()}
             found = readings.conflicts(by_model(Path("data/pages.json")), by_model(args.directory),
-                                       json.loads(Path("data/prices.json").read_text())["providers"])
+                                       readings.compiler.build(Path("data"), {}))
             for line in found:
                 print(f"conflict  {line}")
             if found:
-                print("This run published these page prices, which models.dev prices differently. "
-                      "Confirm each on its page, and write a correction for any the page states wrongly.")
+                print("This run published these page prices, which models.dev's history with the "
+                      "corrections prices differently. Confirm each on its page, and write a "
+                      "correction for any the page states wrongly.")
             return 1 if found else 0
         if args.action == "pages":
             print(f"wrote the page prices of {readings.write_pages(args.directory, Path('data'))} models")
