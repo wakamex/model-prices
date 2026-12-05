@@ -291,10 +291,11 @@ def _merged(base: dict[str, Any], stated: dict[str, Any]) -> dict[str, Any]:
     merged = dict(base)
     for key, value in stated.items():
         if key == "tiers":
+            # A page that states tiers states all of them, so a threshold it moved or dropped
+            # leaves the entry's old tier out; a tier it keeps keeps the entry's other fields.
             tiers = {tier["above"]: tier for tier in base.get("tiers", [])}
-            for tier in value:
-                tiers[tier["above"]] = {**tiers.get(tier["above"], {}), **tier}
-            merged["tiers"] = [tiers[above] for above in sorted(tiers)]
+            merged["tiers"] = sorted((_merged(tiers.get(tier["above"], {}), tier) for tier in value),
+                                     key=lambda tier: tier["above"])
         elif key == "tools":
             merged[key] = {**base.get(key, {}), **value}
         elif key in {"modes", "modalities"}:
@@ -304,7 +305,8 @@ def _merged(base: dict[str, Any], stated: dict[str, Any]) -> dict[str, Any]:
             # A page may show a price rounded, as OpenAI shows $0.125 as $0.13, so a page price
             # that the entry's rounds to keeps the entry's.
             from model_prices.checks import _matches
-            kept = (isinstance(value, float) and isinstance(base.get(key), float)
+            number = lambda item: isinstance(item, (int, float)) and not isinstance(item, bool)
+            kept = (key != "above" and number(value) and number(base.get(key))
                     and _matches(base[key], value, 1e-9))
             merged[key] = base[key] if kept else value
     return merged
@@ -330,6 +332,8 @@ def _with_pages(entries: list[dict], pages: list[dict]) -> list[dict]:
         # A change announced for after the page was last read, such as the end of a
         # launch price, is the page's own next price, which no reading has yet stated.
         if base is not None and base.get("scheduled") and at > last:
+            # The page's own prices are left out, as a price set before the change, such as a
+            # cache price at the old input price, may not hold after it.
             merged.append(base)
             continue
         dated = page if _parse_time(page["valid_from"]) == at else base

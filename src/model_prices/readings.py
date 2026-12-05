@@ -515,9 +515,14 @@ def _differences(built: dict, published: dict, start: str) -> list[str]:
     come to differ, or differ in another way, with the fields that differ, marked as adding
     prices the published build lacks or changing those it has."""
     lines = []
-    for provider, models in sorted(built["prices"].items()):
+    # Every provider, model and mode either build has, so one the pages' build drops is listed.
+    for provider in sorted({*built["prices"], *published["prices"]}):
+        models = {model: {**published["prices"].get(provider, {}).get(model, {}),
+                          **built["prices"].get(provider, {}).get(model, {})}
+                  for model in {*built["prices"].get(provider, {}), *published["prices"].get(provider, {})}}
         for model, modes in sorted(models.items()):
-            for mode, timeline in sorted(modes.items()):
+            for mode in sorted(modes):
+                timeline = built["prices"].get(provider, {}).get(model, {}).get(mode, [])
                 before = published["prices"].get(provider, {}).get(model, {}).get(mode, [])
                 times = sorted({start} | {interval["start"] for interval in (*timeline, *before)
                                           if interval["start"] and interval["start"] > start})

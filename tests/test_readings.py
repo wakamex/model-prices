@@ -189,6 +189,16 @@ class PageBuildTests(unittest.TestCase):
         self.assertEqual(rates["cache_read"], readings._at(timeline, "2026-11-01T00:00:00Z")["cache_read"])
 
 
+    def test_a_page_that_moves_a_tier_replaces_it_and_keeps_rounded_whole_prices(self):
+        base = {"input": 0.996, "output": 4.0, "tiers": [{"above": 128000, "input": 2.0, "output": 8.0}]}
+        merged = compiler._merged(base, {"input": 1, "tiers": [{"above": 200000, "input": 2.0}]})
+        # The old 128K tier is gone; the new one has only the fields the page states.
+        self.assertEqual(merged["tiers"], [{"above": 200000, "input": 2.0}])
+        # A whole-number page price that models.dev's rounds to keeps models.dev's.
+        self.assertEqual(merged["input"], 0.996)
+        kept = compiler._merged(base, {"tiers": [{"above": 128000, "input": 2.0}]})
+        self.assertEqual(kept["tiers"], [{"above": 128000, "input": 2.0, "output": 8.0}])
+
     def test_a_page_listing_a_model_before_models_dev_keeps_its_unstated_fields(self):
         # OpenAI's page listed GPT-6.2 Sol eight minutes before models.dev, whose entry gives
         # the web search fee the page's prices table does not.
@@ -242,6 +252,10 @@ class PageBuildTests(unittest.TestCase):
         self.assertEqual(readings._differences(built, published, "2026-11-12T00:00:00Z"), [
             "changes  p/m standard from 2026-11-14T00:00:00Z: input 1.0 -> 2.0",
             "adds     p/m thinking from 2026-11-12T00:00:00Z: output none -> 3.0"])
+        # A mode the pages' build drops is listed.
+        published["prices"]["p"]["m"]["fast"] = timeline((None, {"output": 9.0}))
+        self.assertIn("changes  p/m fast from 2026-11-12T00:00:00Z: output 9.0 -> none",
+                      readings._differences(built, published, "2026-11-12T00:00:00Z"))
 
     def test_an_impossible_price_fails_the_build_and_an_unlikely_one_is_reported(self):
         pages = {("anthropic", "claude-opus-5-5"): [
