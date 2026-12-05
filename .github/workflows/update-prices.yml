@@ -57,7 +57,10 @@ jobs:
           cp data/pages.json "$RUNNER_TEMP/pages-before.json"
           if git fetch --quiet origin data; then
             git worktree add --quiet --detach "$RUNNER_TEMP/readings" FETCH_HEAD
-            uv --no-config run --locked model-prices readings pages "$RUNNER_TEMP/readings"
+            # A model whose page states an unlikely new value no agent has confirmed keeps its
+            # earlier entries, and the run fails below after publishing everything else.
+            uv --no-config run --locked model-prices readings pages "$RUNNER_TEMP/readings" \
+              --earlier "$RUNNER_TEMP/pages-before.json" | tee "$RUNNER_TEMP/pages.log"
             git add data/pages.json
           fi
           # The page is the source for observed prices, so a change needs no other check.
@@ -169,6 +172,9 @@ jobs:
           # this run alone, after publishing it, for an agent to confirm or correct.
           conflicts=0
           uv --no-config run --locked model-prices readings conflicts "$RUNNER_TEMP/pages-before.json" || conflicts=1
+          if grep '^held ' "$RUNNER_TEMP/pages.log" 2>/dev/null; then
+            conflicts=1
+          fi
           if [ -n "$HELD" ]; then
             echo "Held after failing the official check:$HELD"
             exit 1
