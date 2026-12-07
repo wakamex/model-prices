@@ -21,6 +21,9 @@
    "muse-spark-1.2": "muse-spark-1.2-contributor",
    "muse-spark-1.3": "muse-spark-1.3-contributor"
   },
+  "minimax": {
+   "MiniMax-H3": "MiniMax-H3-MG"
+  },
   "mistral": {
    "codestral-embed-2505": "codestral-embed",
    "ministral-3-14b-instruct-2512": "ministral-14b-2512",
@@ -17993,8 +17996,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "e1479c2cb1530ba6061f43806fac0527706663d8",
- "source_committed_at": "2026-12-07T12:32:56Z",
+ "source_commit": "5711413aca204a266c66387e9fe8f3677a6a3470",
+ "source_committed_at": "2026-12-07T17:41:18Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
