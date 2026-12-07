@@ -429,12 +429,14 @@ def _alibaba_cache_section(page: str, title: str) -> tuple[str, str]:
     regions with <Tab title=...> in Markdown and #### headings in converted HTML."""
     if re.match(r"\s*<(!doctype|html)", page, re.I):
         page = _markdown(page)
-    section = re.search(rf"^## {title}\b(.*?)(?=^## |\Z)", page, re.M | re.S)
+    # Since 2026-12-07 the headings capitalize Cache, and Explicit Cache's billing is "How
+    # billing works".
+    section = re.search(rf"^## {title}\b(.*?)(?=^## |\Z)", page, re.M | re.S | re.I)
     tab = section and re.search(r'### Supported models.*?(?:<Tab title="Singapore">(.*?)</Tab>'
                                 r'|^#### Singapore\n(.*?)(?=^#{3,4} |\Z))',
                                 section.group(1), re.S | re.M)
-    billing = section and re.search(r"^### Billing(.*?)(?=^### |\Z)", section.group(1),
-                                    re.M | re.S)
+    billing = section and re.search(r"^### (?:Billing|How billing works)(.*?)(?=^### |\Z)",
+                                    section.group(1), re.M | re.S)
     if not tab or not billing:
         raise ValueError(f"alibaba: no {title} models or billing in {ALIBABA_CACHE}; "
                          "the page format changed")
@@ -451,17 +453,21 @@ def parse_alibaba_cache(page: str) -> tuple[set[str], set[str]]:
     """
     implicit, implicit_billing = _alibaba_cache_section(page, "Implicit cache")
     explicit, explicit_billing = _alibaba_cache_section(page, "Explicit cache")
-    others = re.search(r"For models other than (.*?): The unit price of `cached_token` is "
-                       r"<strong>20%</strong> of the `input_token` unit price", implicit_billing)
-    # Exceptions are a sentence, "The explicit cache hit price for ... is not 10%", or a
-    # bullet per group of models whose hit or creation price is "not 10%" or "not 125%".
+    others = re.search(r"(?:For models|Models) other than (.*?): [Tt]he unit price of `cached_token` "
+                       r"is <strong>20%</strong> of the (?:`input_token` unit price|unit price of "
+                       r"`input_token`)", implicit_billing)
+    # Exceptions are a sentence, "The explicit cache hit price for ... is not 10%", a bullet
+    # per group of models whose hit or creation price is "not 10%" or "not 125%", or, since
+    # 2026-12-07, every bullet nested under an "Exceptions" bullet, whatever its rule.
+    nested = re.search(r"^- <strong>Exceptions</strong>:[^\n]*\n((?:\n|  [^\n]*\n)*)", explicit_billing + "\n", re.M)
     exceptions = [names for names in re.findall(
         r"The explicit cache hit price for (.*?) is not 10%", explicit_billing)] + [
         names for names, rule in re.findall(r"^\s*- ([^:\n]+): (.*)$", explicit_billing, re.M)
-        if re.search(r"not (?:10|125)%", rule)]
-    if (not others or not exceptions or "billed at 125% of the standard input token price"
-            not in explicit_billing or "Billed at 10% of the standard input token price"
-            not in explicit_billing):
+        if re.search(r"not (?:10|125)%", rule)] + (
+        re.findall(r"^\s+- ([^:\n]+):", nested.group(1), re.M) if nested else [])
+    if (not others or not exceptions
+            or not re.search(r"billed at 125% of the standard input (?:token|unit) price", explicit_billing)
+            or not re.search(r"Billed at 10% of the standard input (?:token|unit) price", explicit_billing)):
         raise ValueError(f"alibaba: cache billing rules changed in {ALIBABA_CACHE}")
     excluded = set(re.findall(_ALIBABA_ID, others.group(1) + " " + " ".join(exceptions)))
     return (set(re.findall(_ALIBABA_ID, implicit)) - excluded,
@@ -517,6 +523,14 @@ def parse_alibaba(text: str, today: datetime, get: Callable[[str], str]) -> list
                                  f"{len(titles)} columns; the page format changed")
             # A model's id can link to its page, as "[kimi-k3.1-pro](/help/...)".
             model = re.sub(r"^\[([^]]+)\]\(.*", r"\1", row[0].split()[0])
+            # Since 2026-12-07 a model can also have a Global row in the Singapore tab, priced
+            # apart; models.dev's Alibaba is the International deployment.
+            if "Service Deployment Scope" in titles:
+                scope = row[titles.index("Service Deployment Scope")]
+                if scope == "Global":
+                    continue
+                if scope != "International":
+                    raise ValueError(f"alibaba: {model} has a {scope!r} deployment row; the page format changed")
             above = _alibaba_tier(row[tiers]) if tiers is not None else None
             prices = {("input", None): row[inputs[0]],
                       ("output", None): next((row[index] for index in outputs
