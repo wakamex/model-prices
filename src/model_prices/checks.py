@@ -666,8 +666,9 @@ def parse_arcee(text: str, today: datetime) -> list[Observed]:
 
 
 def parse_thinkingmachines(text: str, today: datetime) -> list[Observed]:
-    """Read Tinker's sampling prices: prefill is input, with its cached price, and sample is
-    output. A struck-out list price is followed by the discounted price charged."""
+    """Read Tinker's sampling prices for Thinking Machines' own models: prefill is input, with
+    its cached price, and sample is output. A struck-out list price is followed by the
+    discounted price charged."""
     found = []
     for _, header, rows in _markdown_tables(text):
         if "Tinker ID" not in header or "Sample" not in header:
@@ -675,6 +676,9 @@ def parse_thinkingmachines(text: str, today: datetime) -> list[Observed]:
         prefill = next(title for title in header if title.startswith("Prefill"))
         for row in rows:
             model = row[header.index("Tinker ID")]
+            # Tinker also serves other labs' models, which model-prices does not track.
+            if not model.startswith("thinkingmachines/"):
+                continue
             cell = re.sub(r"~~[^~]*~~", "", row[header.index(prefill)]).replace("\\$", "$")
             cached = re.search(r"\$([0-9.]+) \(cached\)", cell)
             uncached = re.search(r"\$([0-9.]+)(?! \(cached\))", cell)
@@ -1812,7 +1816,7 @@ def compare_tools(provider: str, page: str, today: datetime, listed: set[str]) -
 # read excerpts.
 MINIMUM_MODELS = {"alibaba": 28, "amazon-bedrock": 5, "anthropic": 10, "arcee": 3, "google": 17,
                   "inception": 3, "meta": 3, "mistral": 12, "moonshotai": 3, "openai": 22,
-                  "sakana": 2, "stepfun-ai": 5, "thinkingmachines": 19,
+                  "sakana": 2, "stepfun-ai": 5, "thinkingmachines": 3,
                   "upstage": 2, "volcengine": 8, "xai": 4, "zai": 8}
 
 

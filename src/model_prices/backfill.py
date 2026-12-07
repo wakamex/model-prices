@@ -48,7 +48,11 @@ TRACKED_PROVIDERS = (
 
 # Providers tracked only for some models: Amazon Bedrock hosts many labs' models, and is
 # tracked for Amazon's own Nova models, which it sells.
-TRACKED_MODELS = {"amazon-bedrock": re.compile(r"(^|\.)amazon\.nova-")}
+# Providers that also sell other labs' models track only their own: Amazon's Nova models on
+# Bedrock, and Thinking Machines' Inkling models on Tinker, which also serves Qwen, Kimi, GLM
+# and DeepSeek models.
+TRACKED_MODELS = {"amazon-bedrock": re.compile(r"(^|\.)amazon\.nova-"),
+                  "thinkingmachines": re.compile(r"^thinkingmachines/")}
 # Models billed other than per token, which models.dev records at $0 per token: Google's
 # Lyria music models cost a fixed price per generated song.
 UNPRICED_MODELS = {"google": re.compile(r"^lyria-")}
