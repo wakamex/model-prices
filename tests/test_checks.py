@@ -330,6 +330,25 @@ class CheckTests(unittest.TestCase):
                                   "alibaba/deepseek-v4.1-flash", "anthropic/claude-opus-5-5"})
         self.assertEqual(checks.compare_rules(rules, {"openai"}, today), [])
 
+    def test_alibaba_pages_of_2026_12_07_read_as_before(self):
+        # The cache page capitalizes Cache, renames Explicit Cache's billing, words its rules in
+        # unit prices, and nests its exceptions under an Exceptions bullet; the pricing page adds
+        # a Global row, priced apart, beside a model's International one in the Singapore tab.
+        cache = (FIXTURES / "alibaba-cache-2026-12-07.md").read_text()
+        implicit, explicit = checks.parse_alibaba_cache(cache)
+        self.assertIn("qwen-plus", implicit)
+        # Models whose cache prices only the console gives, such as Qwen4 Max, or whose writes
+        # cost 100% or 200%, such as Kimi K3, are left out.
+        self.assertFalse({"qwen4-max", "qwen4-35b-a3b", "kimi-k3", "kimi-k3.1-pro"} & (implicit | explicit))
+        page = (FIXTURES / "alibaba-qwen4-max-2026-12-07.md").read_text()
+        found = {(item.model, item.field): item.value for item in
+                 checks.parse_alibaba(page, datetime(2026, 12, 7, tzinfo=timezone.utc), lambda url: cache)}
+        self.assertEqual((found["qwen4-max", "input"], found["qwen4-max", "output"]), (1.5, 4.5))
+        self.assertNotIn(("qwen4-max", "cache_read"), found)
+        with self.assertRaisesRegex(ValueError, "deployment row"):
+            checks.parse_alibaba(page.replace(">Global<", ">Regional<", 1).replace("Global", "Regional", 1),
+                                 TODAY, lambda url: cache)
+
     def test_alibaba_limited_time_discount_is_the_price_charged(self):
         # The fixture lists qwen3.7-plus at "List price $1.6 (Limited-time 20% off)".
         night = "List price \\$1.6 (Limited-time night 60% off), daytime 20% off"
