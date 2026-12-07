@@ -578,28 +578,28 @@
    "id": "lite",
    "name": "MiMo Token Plan Lite",
    "provider": "xiaomi",
-   "source": "https://platform.xiaomimimo.com/token-plan",
+   "source": "https://mimo.mi.com/platform/token-plan",
    "usd_per_month": 6
   },
   {
    "id": "standard",
    "name": "MiMo Token Plan Standard",
    "provider": "xiaomi",
-   "source": "https://platform.xiaomimimo.com/token-plan",
+   "source": "https://mimo.mi.com/platform/token-plan",
    "usd_per_month": 16
   },
   {
    "id": "pro",
    "name": "MiMo Token Plan Pro",
    "provider": "xiaomi",
-   "source": "https://platform.xiaomimimo.com/token-plan",
+   "source": "https://mimo.mi.com/platform/token-plan",
    "usd_per_month": 50
   },
   {
    "id": "max",
    "name": "MiMo Token Plan Max",
    "provider": "xiaomi",
-   "source": "https://platform.xiaomimimo.com/token-plan",
+   "source": "https://mimo.mi.com/platform/token-plan",
    "usd_per_month": 100
   },
   {
@@ -50506,5 +50506,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-07T12:54:13Z"
+ "updated_at": "2026-12-07T16:33:56Z"
 }

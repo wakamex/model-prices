@@ -469,28 +469,28 @@ provider = "xiaomi"
 id = "lite"
 name = "MiMo Token Plan Lite"
 usd_per_month = 6
-source = "https://platform.xiaomimimo.com/token-plan"
+source = "https://mimo.mi.com/platform/token-plan"
 
 [[plan]]
 provider = "xiaomi"
 id = "standard"
 name = "MiMo Token Plan Standard"
 usd_per_month = 16
-source = "https://platform.xiaomimimo.com/token-plan"
+source = "https://mimo.mi.com/platform/token-plan"
 
 [[plan]]
 provider = "xiaomi"
 id = "pro"
 name = "MiMo Token Plan Pro"
 usd_per_month = 50
-source = "https://platform.xiaomimimo.com/token-plan"
+source = "https://mimo.mi.com/platform/token-plan"
 
 [[plan]]
 provider = "xiaomi"
 id = "max"
 name = "MiMo Token Plan Max"
 usd_per_month = 100
-source = "https://platform.xiaomimimo.com/token-plan"
+source = "https://mimo.mi.com/platform/token-plan"
 
 [[plan]]
 provider = "stepfun-ai"

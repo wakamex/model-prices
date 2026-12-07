@@ -265,7 +265,7 @@ PLAN_PAGES: dict[str, tuple[str, bytes | None, Callable[[str], Prices], tuple[tu
     "alibaba-token": ("https://docs.modelstudio.console.alibabacloud.com/en/model-studio/"
                       "token-plan-personal-overview.md", None, read_alibaba_token,
                       _plans("alibaba", "token_lite", "token_essential", "token_standard", "token_pro")),
-    "xiaomi": ("https://platform.xiaomimimo.com/api/v1/openTokenPlan/list", None, read_xiaomi,
+    "xiaomi": ("https://mimo.mi.com/platform/api/v1/openTokenPlan/list", None, read_xiaomi,
                _plans("xiaomi", "lite", "standard", "pro", "max")),
     "stepfun-ai": ("https://platform.stepfun.ai/api/step.openapi.devcenter.Dashboard/ListStepPlans",
                    b"{}", read_stepfun, _plans("stepfun-ai", "mini", "plus", "pro", "max")),
