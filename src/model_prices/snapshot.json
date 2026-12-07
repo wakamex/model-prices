@@ -45550,8 +45550,8 @@
        "cache_read": 0.02,
        "input": 0.1,
        "output": 0.5,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45562,7 +45562,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -45584,8 +45584,8 @@
        "cache_read": 0.02,
        "input": 0.1,
        "output": 0.5,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45596,7 +45596,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -45693,8 +45693,8 @@
        "cache_read": 0.1,
        "input": 0.5,
        "output": 3.5,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45705,7 +45705,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -45727,8 +45727,8 @@
        "cache_read": 0.1,
        "input": 0.5,
        "output": 3.5,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45739,7 +45739,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -45776,8 +45776,8 @@
        "cache_read": 0.035,
        "input": 0.35,
        "output": 1.4,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45788,7 +45788,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -45870,8 +45870,8 @@
        "cache_read": 0.8,
        "input": 4.0,
        "output": 15.0,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -45882,7 +45882,7 @@
        "valid_from": "2026-11-24T17:25:25Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -46356,8 +46356,8 @@
        "cache_read": 0.12,
        "input": 0.6,
        "output": 1.4,
-       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/",
-       "valid_from": "2026-12-07T20:43:34Z",
+       "source": "https://x.com/tinkerapi/status/2130037581538898271",
+       "valid_from": "2026-12-07T20:31:48Z",
        "valid_from_basis": "documented"
       },
       "recorded": {
@@ -46368,7 +46368,7 @@
        "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
-      "start": "2026-12-07T20:43:34Z"
+      "start": "2026-12-07T20:31:48Z"
      }
     ]
    },
@@ -50642,5 +50642,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-07T20:53:20Z"
+ "updated_at": "2026-12-07T20:56:12Z"
 }

@@ -1439,76 +1439,76 @@ note = "Alibaba's pricing page, on 2026-12-07, gives qwen4-max in its Singapore 
 [[correction]]
 provider = "thinkingmachines"
 model = "Qwen/Qwen3.8-27B"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.5
 output = 3.5
 cache_read = 0.1
 replaces = { input = 0.6975, output = 5.595, cache_read = 0.1395 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.8-27B at $0.5 prefill, $0.1 cached prefill and $3.5 sample per million tokens, down from $0.6975, $0.1395 and $5.595, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.8-27B at $0.5 prefill, $0.1 cached prefill and $3.5 sample per million tokens, down from $0.6975, $0.1395 and $5.595. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "Qwen/Qwen3.8-27B:peft:262144"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.5
 output = 3.5
 cache_read = 0.1
 replaces = { input = 0.6975, output = 5.595, cache_read = 0.1395 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.8-27B:peft:262144 at $0.5 prefill, $0.1 cached prefill and $3.5 sample per million tokens, down from $0.6975, $0.1395 and $5.595, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.8-27B:peft:262144 at $0.5 prefill, $0.1 cached prefill and $3.5 sample per million tokens, down from $0.6975, $0.1395 and $5.595. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "Qwen/Qwen3.5-4B"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.1
 output = 0.5
 cache_read = 0.02
 replaces = { input = 0.33, output = 1.005, cache_read = 0.066 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.5-4B at $0.1 prefill, $0.02 cached prefill and $0.5 sample per million tokens, down from $0.33, $0.066 and $1.005, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.5-4B at $0.1 prefill, $0.02 cached prefill and $0.5 sample per million tokens, down from $0.33, $0.066 and $1.005. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "Qwen/Qwen3.5-4B:peft:262144"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.1
 output = 0.5
 cache_read = 0.02
 replaces = { input = 0.33, output = 1.005, cache_read = 0.066 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.5-4B:peft:262144 at $0.1 prefill, $0.02 cached prefill and $0.5 sample per million tokens, down from $0.33, $0.066 and $1.005, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list Qwen/Qwen3.5-4B:peft:262144 at $0.1 prefill, $0.02 cached prefill and $0.5 sample per million tokens, down from $0.33, $0.066 and $1.005. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "moonshotai/Kimi-K3.1-Pro:peft:262144"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 4.0
 output = 15.0
 cache_read = 0.8
 replaces = { input = 6.0, output = 25.0, cache_read = 1.2 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list moonshotai/Kimi-K3.1-Pro:peft:262144 at $4 prefill, $0.8 cached prefill and $15 sample per million tokens, down from $6, $1.2 and $25, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list moonshotai/Kimi-K3.1-Pro:peft:262144 at $4 prefill, $0.8 cached prefill and $15 sample per million tokens, down from $6, $1.2 and $25. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "zai-org/GLM-5.3-Flash:peft:262144"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.6
 output = 1.4
 cache_read = 0.12
 replaces = { input = 0.84, output = 2.11, cache_read = 0.168 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list zai-org/GLM-5.3-Flash:peft:262144 at $0.6 prefill, $0.12 cached prefill and $1.4 sample per million tokens, down from $0.84, $0.168 and $2.11, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list zai-org/GLM-5.3-Flash:peft:262144 at $0.6 prefill, $0.12 cached prefill and $1.4 sample per million tokens, down from $0.84, $0.168 and $2.11. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
 
 [[correction]]
 provider = "thinkingmachines"
 model = "deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144"
-valid_from = "2026-12-07T20:43:34Z"
+valid_from = "2026-12-07T20:31:48Z"
 input = 0.35
 output = 1.4
 cache_read = 0.035
 replaces = { input = 0.6, output = 3.6, cache_read = 0.12 }
-source = "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/"
-note = "Tinker's models and pricing page, and its models.json, list deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144 at $0.35 prefill, $0.035 cached prefill and $1.4 sample per million tokens, down from $0.6, $0.12 and $3.6, from the reading of 2026-12-07T20:43:34Z; the reading of 19:58:33Z that day still showed the earlier prices, and models.json marks no temporary discount."
+source = "https://x.com/tinkerapi/status/2130037581538898271"
+note = "Tinker's models and pricing page, and its models.json, list deepseek-ai/DeepSeek-V4.1-Flash-1017:peft:262144 at $0.35 prefill, $0.035 cached prefill and $1.4 sample per million tokens, down from $0.6, $0.12 and $3.6. Tinker announced the cut on X at 2026-12-07T20:31:48Z: \"we're cutting inference and training prices on several of our models\"; the pricing page read the earlier prices at 19:58:33Z and the new ones at 20:43:34Z, and models.json marks no temporary discount."
