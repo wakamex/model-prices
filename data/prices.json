@@ -264,6 +264,18 @@
       }
      },
      "valid_from": "2026-11-24T17:38:39Z"
+    },
+    {
+     "commit": "fdf30a905c02",
+     "rates": {
+      "cache_read": 0.006,
+      "input": 0.283,
+      "output": 1.131,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-07T12:31:43Z"
     }
    ],
    "glm-5.1": [
@@ -1974,6 +1986,19 @@
       }
      },
      "valid_from": "2026-11-24T17:43:21Z"
+    },
+    {
+     "commit": "fdf30a905c02",
+     "rates": {
+      "cache_read": 0.071,
+      "cache_write": 1.767,
+      "input": 1.413,
+      "output": 4.24,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-07T12:31:43Z"
     }
    ],
    "qwq-plus": [
@@ -17968,8 +17993,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "04b699498d150d1ad62206f0b20d994878b7e29a",
- "source_committed_at": "2026-12-05T17:18:01Z",
+ "source_commit": "e1479c2cb1530ba6061f43806fac0527706663d8",
+ "source_committed_at": "2026-12-07T12:32:56Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
