@@ -349,6 +349,11 @@ class CheckTests(unittest.TestCase):
             checks.parse_alibaba(page.replace(">Global<", ">Regional<", 1).replace("Global", "Regional", 1),
                                  TODAY, lambda url: cache)
 
+    def test_volcengine_columns_written_with_full_width_parentheses_read_as_before(self):
+        # Since 2026-12-07 Volcengine writes "输入<br>（非音频）" for "输入(非音频)".
+        self.assertEqual(checks._ark_cell("**输入<br>（非音频）**"), "输入(非音频)")
+        self.assertEqual(checks._ark_cell("缓存命中 （音频）"), "缓存命中(音频)")
+
     def test_alibaba_limited_time_discount_is_the_price_charged(self):
         # The fixture lists qwen3.7-plus at "List price $1.6 (Limited-time 20% off)".
         night = "List price \\$1.6 (Limited-time night 60% off), daytime 20% off"

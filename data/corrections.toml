@@ -1422,3 +1422,16 @@ tools = { web_search = 14.0 }
 replaces = { input = 0.3, output = 2.5, cache_read = 0.03, tools = { web_search = 35.0 } }
 source = "https://ai.google.dev/gemini-api/docs/pricing#gemini-2.5-flash"
 note = "From 2026-12-01 Google routes requests to gemini-2.5-flash to Gemini 3.5 Flash-Lite and bills them at Gemini 3.5 Flash-Lite's rates, as the notice atop the model's section of Google's pricing page and the deprecations page say. The grounding fee is taken to follow the routed model too: Gemini 3.5 Flash-Lite charges $14 per 1,000 search queries after 5,000 free a month, where gemini-2.5-flash's own table, not updated for its token prices either, still lists $35 per 1,000 grounded prompts. models.dev keeps a $35 search fee."
+
+[[correction]]
+provider = "alibaba"
+model = "qwen4-max"
+valid_from = "2026-12-07T12:31:43Z"
+input = 1.5
+output = 4.5
+cache_read = 0.075
+cache_write = 1.875
+tools = { web_search = 10.0 }
+replaces = { input = 1.413, output = 4.24, cache_read = 0.071, cache_write = 1.767, tools = { web_search = 10.0 } }
+source = "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing"
+note = "Alibaba's pricing page, on 2026-12-07, gives qwen4-max in its Singapore tab an International row at $1.5 input and $4.5 output and a Global row at $1.413 and $4.24. models.dev's Alibaba provider is the International deployment, but its automated sync of 2026-12-07 (https://github.com/sst/models.dev/commit/fdf30a905c02) recorded the Global row's prices, so from that commit this keeps the International prices and the cache prices models.dev recorded before."

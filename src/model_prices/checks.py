@@ -1404,6 +1404,8 @@ def _ark_cell(cell: str) -> str:
     units, which BytePlus writes in English and Volcengine in Chinese, such as "元/M token"
     or, before November 2026, "元/百万token"."""
     text = re.sub(r"\*\*|<br>", " ", cell.replace("\\", ""))
+    # Since 2026-12-07 Volcengine writes "输入<br>（非音频）" for "输入(非音频)".
+    text = re.sub(r"\s*（\s*", "(", text).replace("）", ")")
     text = re.sub(r"\((?:USD|K tokens)[^)]*\)|元/(?:百万token|M token)\S*|输入长度：(?:千|K) token", "", text)
     return " ".join(text.split())
 
