@@ -467,6 +467,7 @@ note = "Mistral's changelog for 2026-10-06 announced Mistral Large 4 with \"Laun
 provider = "mistral"
 model = "mistral-large-4"
 valid_from = "2026-10-29T20:36:59Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.7
 output = 2.1
 cache_read = 0.07
@@ -476,14 +477,39 @@ note = "Mistral's pricing page lists Mistral Large 4 at $0.7 input, $0.07 cached
 
 [[correction]]
 provider = "mistral"
+model = "mistral-large-4"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.7
+output = 2.1
+cache_read = 0.07
+regions = { eu = 1.1 }
+replaces = { input = 1.36, output = 4.18 }
+source = "https://mistral.ai/pricing/api"
+note = "Mistral's pricing page lists Mistral Large 4 at $0.7 input, $0.07 cached input, and $2.1 output per 1M tokens on 2026-10-29, with no sale label and no changelog entry. The 2026-10-29T06:32Z check passed with the $1.36/$0.14/$4.18 list price, so the new price applies from its first observation, when the page was read again for mistral-large-4-0 as well. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
+
+[[correction]]
+provider = "mistral"
 model = "mistral-embed"
 valid_from = "2026-10-22T16:10:04Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.1
 output = 0.0
 cache_read = 0.01
 replaces = { input = 0.1, output = 0.0 }
 source = "https://mistral.ai/pricing/api"
 note = "Mistral's pricing page lists Mistral Embed's cached input at $0.01, beside $0.10 input, on 2026-10-22; models.dev lists no cache price, so cached input would cost the input price. The 2026-10-22T06:42Z check passed without that cell, so it applies from the next run, which first read it."
+
+[[correction]]
+provider = "mistral"
+model = "mistral-embed"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.1
+output = 0.0
+cache_read = 0.01
+regions = { eu = 1.1 }
+replaces = { input = 0.1, output = 0.0 }
+source = "https://mistral.ai/pricing/api"
+note = "Mistral's pricing page lists Mistral Embed's cached input at $0.01, beside $0.10 input, on 2026-10-22; models.dev lists no cache price, so cached input would cost the input price. The 2026-10-22T06:42Z check passed without that cell, so it applies from the next run, which first read it. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
 
 [[correction]]
 provider = "alibaba"
@@ -716,6 +742,7 @@ note = "Singapore tab, on 2026-10-04: $1.3 input, $7.8 output per 1M tokens; abo
 provider = "mistral"
 model = "ministral-8b-latest"
 valid_from = "2026-10-07T00:00:00Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.15
 output = 0.15
 cache_read = 0.015
@@ -725,8 +752,21 @@ note = "Ministral 3 8B, whose docs page lists ministral-8b-latest among its API 
 
 [[correction]]
 provider = "mistral"
+model = "ministral-8b-latest"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.15
+output = 0.15
+cache_read = 0.015
+regions = { eu = 1.1 }
+replaces = { input = 0.1, output = 0.1 }
+source = "https://mistral.ai/pricing/api"
+note = "Ministral 3 8B, whose docs page lists ministral-8b-latest among its API names, at $0.15 input, $0.015 cached input, and $0.15 output per 1M tokens, observed 2026-10-07. models.dev lists $0.1/$0.1. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
+
+[[correction]]
+provider = "mistral"
 model = "ministral-3b-latest"
 valid_from = "2026-10-07T00:00:00Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.1
 output = 0.1
 cache_read = 0.01
@@ -736,14 +776,39 @@ note = "Ministral 3 3B, whose docs page lists ministral-3b-latest among its API 
 
 [[correction]]
 provider = "mistral"
+model = "ministral-3b-latest"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.1
+output = 0.1
+cache_read = 0.01
+regions = { eu = 1.1 }
+replaces = { input = 0.04, output = 0.04 }
+source = "https://mistral.ai/pricing/api"
+note = "Ministral 3 3B, whose docs page lists ministral-3b-latest among its API names, at $0.1 input, $0.01 cached input, and $0.1 output per 1M tokens, observed 2026-10-07. models.dev lists $0.04/$0.04. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
+
+[[correction]]
+provider = "mistral"
 model = "mistral-large-latest"
 valid_from = "2026-11-12T16:51:17Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.7
 output = 2.1
 cache_read = 0.07
 replaces = { input = 0.5, output = 1.5, cache_read = 0.05 }
 source = "https://docs.mistral.ai/models/mistral-large-4-0"
 note = "Mistral Large 4's docs page lists mistral-large-latest among its API names from the run that fetched Mistral's pricing page at 2026-11-12T16:51:17Z; the 15:15Z run did not, and Mistral's changelog does not mention the move. Its pricing page lists Mistral Large 4 at $0.7 input, $0.07 cached input, and $2.1 output per 1M tokens. models.dev lists the earlier $0.5/$0.05/$1.5."
+
+[[correction]]
+provider = "mistral"
+model = "mistral-large-latest"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.7
+output = 2.1
+cache_read = 0.07
+regions = { eu = 1.1 }
+replaces = { input = 0.5, output = 1.5, cache_read = 0.05 }
+source = "https://docs.mistral.ai/models/mistral-large-4-0"
+note = "Mistral Large 4's docs page lists mistral-large-latest among its API names from the run that fetched Mistral's pricing page at 2026-11-12T16:51:17Z; the 15:15Z run did not, and Mistral's changelog does not mention the move. Its pricing page lists Mistral Large 4 at $0.7 input, $0.07 cached input, and $2.1 output per 1M tokens. models.dev lists the earlier $0.5/$0.05/$1.5. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
 
 [[correction]]
 provider = "minimax"
@@ -894,12 +959,30 @@ note = "Inception's models table lists Mercury Decide at $0.02 input (50% off th
 provider = "mistral"
 model = "codestral-embed"
 valid_from = "2026-10-20T03:20:56Z"
+valid_until = "2026-12-08T17:15:51Z"
 input = 0.15
 output = 0.0
 cache_read = 0.015
 replaces = { input = 0.15, output = 0.0 }
 source = "https://mistral.ai/pricing/api"
 note = "Codestral Embed, whose docs page lists codestral-embed and codestral-embed-2505 among its API names, at $0.15 input and $0.015 cached input per 1M tokens, observed 2026-10-27. models.dev lists no cache price, which would charge cached tokens at the input price. Applies from models.dev's first record."
+
+# Prices by modality that models.dev lacks. models.dev's schema 2 files give image and video
+# generation models a text output price equal to the generated image's or video's, so a
+# token passed without a modality is priced as these models mostly produce; the text and
+# thinking output price is Google's own.
+
+[[correction]]
+provider = "mistral"
+model = "codestral-embed"
+valid_from = "2026-12-08T17:15:51Z"
+input = 0.15
+output = 0.0
+cache_read = 0.015
+regions = { eu = 1.1 }
+replaces = { input = 0.15, output = 0.0 }
+source = "https://mistral.ai/pricing/api"
+note = "Codestral Embed, whose docs page lists codestral-embed and codestral-embed-2505 among its API names, at $0.15 input and $0.015 cached input per 1M tokens, observed 2026-10-27. models.dev lists no cache price, which would charge cached tokens at the input price. Applies from models.dev's first record. From models.dev's commit of 2026-12-08 (https://github.com/sst/models.dev/commit/843f4072e), which records Mistral's 1.1x price for inference in the EU region, this also states that factor."
 
 # Prices by modality that models.dev lacks. models.dev's schema 2 files give image and video
 # generation models a text output price equal to the generated image's or video's, so a
