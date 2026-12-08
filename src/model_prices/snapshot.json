@@ -26153,6 +26153,35 @@
      }
     ]
    },
+   "muse-ember-1.1": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.002,
+       "input": 0.07,
+       "output": 0.35,
+       "source": "https://dev.meta.ai/models/muse-spark/",
+       "valid_from": "2026-12-08T16:41:53Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.002,
+       "input": 0.07,
+       "output": 0.35,
+       "source": "https://dev.meta.ai/models/muse-spark/",
+       "tools": {
+        "web_search": 2.5
+       },
+       "valid_from": "2026-12-08T16:41:53Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-08-04T01:45:26Z"
+     }
+    ]
+   },
    "muse-spark-1.1": {
     "standard": [
      {
@@ -60824,5 +60853,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-08T16:36:26Z"
+ "updated_at": "2026-12-08T16:42:47Z"
 }
