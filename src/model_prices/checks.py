@@ -1554,7 +1554,7 @@ SOURCES: dict[str, tuple[str, Callable[[str, datetime], list[Observed]]]] = {
         "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
         parse_thinkingmachines),
     "sakana": ("https://console.sakana.ai/pricing", parse_sakana),
-    "xiaomi": ("https://mimo.mi.com/static/docs/price/pay-as-you-go.md", parse_xiaomi),
+    "xiaomi": ("https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md", parse_xiaomi),
     "upstage": ("https://www.upstage.ai/pricing", parse_upstage),
     "stepfun-ai": ("https://platform.stepfun.ai/docs/en/guides/pricing/details.md", parse_stepfun),
     "volcengine": ("https://www.volcengine.com/api/doc/getDocDetail?LibraryID=82379"
