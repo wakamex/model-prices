@@ -231,6 +231,18 @@
       }
      },
      "valid_from": "2026-11-24T17:38:39Z"
+    },
+    {
+     "commit": "e5af8ef3cf14",
+     "rates": {
+      "cache_read": 0.127,
+      "input": 1.272,
+      "output": 3.816,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-08T12:33:01Z"
     }
    ],
    "deepseek-v4.1-flash": [
@@ -403,6 +415,18 @@
       }
      },
      "valid_from": "2026-11-24T17:43:21Z"
+    },
+    {
+     "commit": "e5af8ef3cf14",
+     "rates": {
+      "cache_read": 0.184,
+      "input": 1.837,
+      "output": 9.611,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-08T12:33:01Z"
     }
    ],
    "kimi-k3.1-pro-prime": [
@@ -1817,6 +1841,30 @@
       }
      },
      "valid_from": "2026-10-23T05:56:10Z"
+    },
+    {
+     "commit": "e5af8ef3cf14",
+     "rates": {
+      "cache_read": 0.056,
+      "cache_read_explicit": 0.028,
+      "cache_write": 0.344,
+      "input": 0.276,
+      "output": 1.101,
+      "tiers": [
+       {
+        "above": 256000,
+        "cache_read": 0.166,
+        "cache_read_explicit": 0.083,
+        "cache_write": 1.032,
+        "input": 0.826,
+        "output": 3.301
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-08T12:33:01Z"
     }
    ],
    "qwen3.7-text-embedding": [
@@ -1898,6 +1946,19 @@
       }
      },
      "valid_from": "2026-09-02T18:53:25Z"
+    },
+    {
+     "commit": "e5af8ef3cf14",
+     "rates": {
+      "cache_read": 0.014,
+      "cache_write": 0.177,
+      "input": 0.113,
+      "output": 0.382,
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-08T12:33:01Z"
     }
    ],
    "qwen3.8-max": [
@@ -17660,8 +17721,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "12c5496b3e6796e945f132262c00b1bde7660d53",
- "source_committed_at": "2026-12-08T06:07:25Z",
+ "source_commit": "6c283113b1fac4c492eeee0cacfa5a61b0f3d1a8",
+ "source_committed_at": "2026-12-08T12:34:20Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
