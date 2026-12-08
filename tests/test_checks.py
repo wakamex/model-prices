@@ -182,6 +182,14 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(found[("qwen-flash", "input", None)], 0.05)
         self.assertEqual(found[("qwen-flash", "output", 256_000)], 2)
         self.assertEqual(found[("qwen3.7-plus", "input", None)], 0.32)
+        # Since 2026-12-09 the label reads "(limited-time 20% discount)", and the tier column
+        # "Number of input tokens per request".
+        reworded = page.replace("(20% off for a limited time)", "(limited-time 20% discount)").replace(
+            "Input token range per request", "Number of input tokens per request")
+        found = {(item.model, item.field, item.above): item.value
+                 for item in checks.parse_alibaba(reworded, TODAY, PAGES.__getitem__)}
+        self.assertEqual(found[("qwen3.7-plus", "input", None)], 0.32)
+        self.assertEqual(found[("qwen-flash", "output", 256_000)], 2)
         # A model Alibaba resells, such as Kimi K3.1 Pro, is not read.
         self.assertNotIn(("kimi-k3.1-pro", "input", None), found)
         self.assertNotIn(("deepseek-flash", "input", None), found)

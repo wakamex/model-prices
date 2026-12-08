@@ -513,7 +513,9 @@ def parse_alibaba(text: str, today: datetime, get: Callable[[str], str]) -> list
         if len(inputs) != 1 or not outputs or (len(outputs) > 1 and not all(
                 "thinking mode" in detail[index].lower() for index in outputs)):
             continue
-        tiers = next((titles.index(title) for title in ("Input tokens per request", "Input token range per request")
+        # Since 2026-12-09 some tables title it "Number of input tokens per request".
+        tiers = next((titles.index(title) for title in ("Input tokens per request", "Input token range per request",
+                                                        "Number of input tokens per request")
                       if title in titles), None)
         for row in rows:
             # Qwen Flash's older models leave out the thinking "Pattern" cell.
@@ -546,11 +548,13 @@ def parse_alibaba(text: str, today: datetime, get: Callable[[str], str]) -> list
                 value = None if "Busy hours" in cell or "Off-peak" in cell else _price(cell)
                 # A list price "(20% off for a limited time)" is charged at the discount; a
                 # night and daytime discount depends on the hour and is not modeled.
-                discount = re.search(r"Limited-time (\d+)% off|(\d+)% off for a limited time", cell)
+                # Since 2026-12-09 also "(limited-time 20% discount)".
+                discount = re.search(r"Limited-time (\d+)% off|(\d+)% off for a limited time"
+                                     r"|[Ll]imited-time (\d+)% discount", cell)
                 if "night" in cell.lower():
                     value = None
                 elif value is not None and discount:
-                    value = round(value * (100 - int(discount.group(1) or discount.group(2))) / 100, 6)
+                    value = round(value * (100 - int(next(filter(None, discount.groups())))) / 100, 6)
                 if value is not None:
                     found.append(Observed("alibaba", model, field, value, above=above,
                                           mode=mode))
