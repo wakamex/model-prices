@@ -24,6 +24,7 @@ import urllib.parse
 import urllib.request
 from zoneinfo import ZoneInfo
 
+from model_prices.backfill import TRACKED_MODELS
 from model_prices import (_data, _ids, _parse_time, _period, _schedule, archive, genai_prices, rates,
                           resolve)
 
@@ -523,6 +524,9 @@ def parse_alibaba(text: str, today: datetime, get: Callable[[str], str]) -> list
                                  f"{len(titles)} columns; the page format changed")
             # A model's id can link to its page, as "[kimi-k3.1-pro](/help/...)".
             model = re.sub(r"^\[([^]]+)\]\(.*", r"\1", row[0].split()[0])
+            # Alibaba also resells other labs' models, which model-prices does not track.
+            if not TRACKED_MODELS["alibaba"].search(model):
+                continue
             # Since 2026-12-07 a model can also have a Global row in the Singapore tab, priced
             # apart; models.dev's Alibaba is the International deployment.
             if "Service Deployment Scope" in titles:

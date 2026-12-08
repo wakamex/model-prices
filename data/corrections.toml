@@ -316,18 +316,6 @@ note = "Alibaba's pricing page (Singapore tab) lists qwen3.7-plus at \"List pric
 
 [[correction]]
 provider = "alibaba"
-model = "deepseek-v4-flash-0731"
-valid_from = "2026-08-16T16:00:00Z"
-input = 0.44
-output = 1.32
-cache_read = 0.088
-tools = { web_search = 10 }
-replaces = { input = 0.2, output = 0.4 }
-source = "https://www.alibabacloud.com/help/en/model-studio/model-pricing"
-note = "Singapore tab, on 2026-10-08: \"DeepSeek-V4-Flash-0731 has been adjusted to peak/off-peak pricing since 2026-08-17 00:00\", busy hours $0.44 input and $1.32 output, idle hours $0.22 and $0.66. The time is Beijing time, as the page's peak hours are, which is 2026-08-16T16:00Z. These are the busy-hour prices; schedules.toml halves them in idle hours. Implicit cache hits cost 20% of input (https://www.alibabacloud.com/help/en/model-studio/context-cache). models.dev lists $0.2/$0.4."
-
-[[correction]]
-provider = "alibaba"
 model = "qwen-max"
 valid_from = "2026-10-09T18:18:19Z"
 input = 1.6
@@ -1435,15 +1423,3 @@ tools = { web_search = 10.0 }
 replaces = { input = 1.413, output = 4.24, cache_read = 0.071, cache_write = 1.767, tools = { web_search = 10.0 } }
 source = "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing"
 note = "Alibaba's pricing page, on 2026-12-07, gives qwen4-max in its Singapore tab an International row at $1.5 input and $4.5 output and a Global row at $1.413 and $4.24. models.dev's Alibaba provider is the International deployment, but its automated sync of 2026-12-07 (https://github.com/sst/models.dev/commit/fdf30a905c02) recorded the Global row's prices, so from that commit this keeps the International prices and the cache prices models.dev recorded before."
-
-[[correction]]
-provider = "alibaba"
-model = "kimi-k3.1-pro"
-valid_from = "2026-12-08T12:33:01Z"
-input = 2.0
-output = 10.0
-cache_read = 0.2
-tools = { web_search = 10.0 }
-replaces = { input = 1.837, output = 9.611, cache_read = 0.184, tools = { web_search = 10.0 } }
-source = "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing"
-note = "Alibaba's pricing page, on 2026-12-08, gives kimi-k3.1-pro an International row at $2 input, $0.2 cache hit and $10 output, and Global rows at $1.837, $0.184 and $9.611. model-prices publishes Alibaba's International deployment scope; models.dev's automated sync of 2026-12-08 (https://github.com/sst/models.dev/commit/e5af8ef3c) recorded the Global prices, so from that commit this keeps the International ones."

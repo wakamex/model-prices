@@ -182,7 +182,8 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(found[("qwen-flash", "input", None)], 0.05)
         self.assertEqual(found[("qwen-flash", "output", 256_000)], 2)
         self.assertEqual(found[("qwen3.7-plus", "input", None)], 0.32)
-        self.assertEqual(found[("kimi-k3.1-pro", "input", None)], 2)
+        # A model Alibaba resells, such as Kimi K3.1 Pro, is not read.
+        self.assertNotIn(("kimi-k3.1-pro", "input", None), found)
         self.assertNotIn(("deepseek-flash", "input", None), found)
         short = page.replace("<td>\\$0.47</td>", "").replace("<td>0<Token≤1M</td>", "")
         with self.assertRaisesRegex(ValueError, "4 cells|5 cells"):
@@ -302,13 +303,8 @@ class CheckTests(unittest.TestCase):
                 "not": {"holiday": {"equals": "CN"}},
                 "any": [{"all": [{"utc_hours": {"gte": "01:00"}}, {"utc_hours": {"lt": "04:00"}}]},
                         {"all": [{"utc_hours": {"gte": "06:00"}}, {"utc_hours": {"lt": "10:00"}}]}]}
-        idle = {"when": {"utc_hours": {"gte": "14:00"}}, "factor": {"text": 0.5}}
         rules = {
             "deepseek": {"deepseek-v4-pro": {"multipliers": [{"when": peak, "factor": 2}]}},
-            "alibaba": {"deepseek-v4-flash-0731": {"multipliers": [idle]},
-                        "deepseek-v4-pro-0813": {"multipliers": [idle]},
-                        "deepseek-v4.1-flash": {"multipliers": [idle]},
-                        "deepseek-v4.1-flash-1017": {"multipliers": [idle]}},
             "anthropic": {"claude-opus-5-5": {"input": 4, "cache_write": {"1h": 8, "5m": 5}}},
         }
         today = datetime(2026, 10, 29, tzinfo=timezone.utc)
@@ -317,17 +313,12 @@ class CheckTests(unittest.TestCase):
         self.assertEqual({r.status for r in results}, {"ok"})
         self.assertIn(("anthropic/claude-opus-5-5", "rule:cache_write_1h"),
                       {(r.model, r.field) for r in results})
-        # A changed factor, a condition the comparison cannot read, a dropped rule, and a
-        # different one-hour write price each fail.
+        # A changed factor and a different one-hour write price each fail.
         rules["deepseek"]["deepseek-v4-pro"]["multipliers"][0]["factor"] = 3
-        rules["alibaba"]["deepseek-v4-pro-0813"]["multipliers"][0] = {
-            "when": {"utc_days": {"in": ["sat"]}}, "factor": 0.5}
-        del rules["alibaba"]["deepseek-v4.1-flash"]
         rules["anthropic"]["claude-opus-5-5"]["cache_write"]["1h"] = 10
         failed = {r.model for r in checks.compare_rules(rules, None, today)
                   if r.status == "mismatch"}
-        self.assertEqual(failed, {"deepseek/deepseek-v4-pro", "alibaba/deepseek-v4-pro-0813",
-                                  "alibaba/deepseek-v4.1-flash", "anthropic/claude-opus-5-5"})
+        self.assertEqual(failed, {"deepseek/deepseek-v4-pro", "anthropic/claude-opus-5-5"})
         self.assertEqual(checks.compare_rules(rules, {"openai"}, today), [])
 
     def test_alibaba_pages_of_2026_12_07_read_as_before(self):
@@ -619,13 +610,11 @@ class CheckTests(unittest.TestCase):
         results = checks.run(["arcee"], pages=PAGES, today=TODAY)
         self.assertIn("arcee/moonshotai/kimi-k3", {r.model for r in results if r.status == "ok"})
 
-    def test_resold_models_are_not_compared_with_their_lab(self):
+    def test_resold_models_are_not_compared(self):
+        # Alibaba resells DeepSeek, GLM and Kimi models, which model-prices does not track: its
+        # page's rows for them are read neither as Alibaba's prices nor as their labs'.
         results = checks.run(["alibaba"], pages=PAGES, today=TODAY)
-        resold = [r for r in results if r.model.endswith("deepseek-v4-pro")]
-
-        # Alibaba's DeepSeek price is compared only with Alibaba's own id, never DeepSeek's.
-        self.assertTrue(resold)
-        self.assertEqual({r.model for r in resold} - {"deepseek-v4-pro"}, {"alibaba/deepseek-v4-pro"})
+        self.assertFalse([r for r in results if "deepseek" in r.model or "glm" in r.model or "kimi" in r.model])
 
     def test_google_section_pricing_several_models_prices_each(self):
         google = _prices("google")
