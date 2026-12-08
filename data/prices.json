@@ -7570,6 +7570,18 @@
       "output": 0.9
      },
      "valid_from": "2026-10-07T14:52:28Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.03,
+      "input": 0.3,
+      "output": 0.9,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "codestral-embed": [
@@ -7589,6 +7601,18 @@
       "output": 0.0
      },
      "valid_from": "2026-11-23T17:35:48Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.0,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "codestral-latest": [
@@ -7608,6 +7632,18 @@
       "output": 0.9
      },
      "valid_from": "2026-09-29T00:37:26Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.03,
+      "input": 0.3,
+      "output": 0.9,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "deepseek-v4-1-flash-1017": [
@@ -7619,6 +7655,18 @@
       "output": 1.2
      },
      "valid_from": "2026-10-28T20:02:04Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.007,
+      "input": 0.3,
+      "output": 1.2,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "devstral-2512": [
@@ -7745,6 +7793,18 @@
       "output": 7.5
      },
      "valid_from": "2026-11-23T17:35:48Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.15,
+      "input": 1.5,
+      "output": 7.5,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "magistral-small": [
@@ -7766,6 +7826,18 @@
       "output": 0.2
      },
      "valid_from": "2026-10-07T14:52:55Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.02,
+      "input": 0.2,
+      "output": 0.2,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "ministral-14b-latest": [
@@ -7777,6 +7849,18 @@
       "output": 0.2
      },
      "valid_from": "2026-11-23T17:35:48Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.02,
+      "input": 0.2,
+      "output": 0.2,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "ministral-3b-2512": [
@@ -7788,6 +7872,18 @@
       "output": 0.1
      },
      "valid_from": "2026-10-07T14:53:15Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.1,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "ministral-3b-latest": [
@@ -7807,6 +7903,18 @@
       "output": 0.1
      },
      "valid_from": "2026-10-20T03:20:56Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.1,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "ministral-8b-2512": [
@@ -7818,6 +7926,18 @@
       "output": 0.15
      },
      "valid_from": "2026-10-07T14:52:46Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.15,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "ministral-8b-latest": [
@@ -7837,6 +7957,18 @@
       "output": 0.15
      },
      "valid_from": "2026-10-20T03:20:56Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.15,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-embed": [
@@ -7856,6 +7988,18 @@
       "output": 0.0
      },
      "valid_from": "2026-11-23T17:35:48Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.0,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-large-2411": [
@@ -7885,6 +8029,18 @@
       "output": 1.5
      },
      "valid_from": "2026-09-29T00:37:26Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.05,
+      "input": 0.5,
+      "output": 1.5,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-large-4": [
@@ -7914,6 +8070,18 @@
       "output": 2.1
      },
      "valid_from": "2026-10-30T02:24:56Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.07,
+      "input": 0.7,
+      "output": 2.1,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-large-4-0-8": [
@@ -7961,6 +8129,18 @@
       "output": 2.1
      },
      "valid_from": "2026-11-13T06:05:52Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.07,
+      "input": 0.7,
+      "output": 2.1,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-medium-2505": [
@@ -8000,6 +8180,18 @@
       "output": 7.5
      },
      "valid_from": "2026-09-29T00:37:26Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.15,
+      "input": 1.5,
+      "output": 7.5,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-medium-latest": [
@@ -8043,6 +8235,18 @@
       "output": 7.5
      },
      "valid_from": "2026-09-29T00:37:26Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.15,
+      "input": 1.5,
+      "output": 7.5,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "mistral-moderation-2603": [
@@ -8197,6 +8401,17 @@
       "output": 0.3
      },
      "valid_from": "2026-11-29T17:05:33Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "input": 0.1,
+      "output": 0.3,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "voxtral-small-latest": [
@@ -8223,6 +8438,17 @@
       "output": 0.3
      },
      "valid_from": "2026-11-29T17:05:33Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "input": 0.1,
+      "output": 0.3,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "zai-glm-5-2": [
@@ -8245,6 +8471,18 @@
       "output": 4.4
      },
      "valid_from": "2026-09-18T01:49:37Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.14,
+      "input": 1.4,
+      "output": 4.4,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ],
    "zai-glm-5-3-flash": [
@@ -8267,6 +8505,18 @@
       "output": 4.4
      },
      "valid_from": "2026-12-02T18:28:52Z"
+    },
+    {
+     "commit": "843f4072ee3e",
+     "rates": {
+      "cache_read": 0.14,
+      "input": 1.4,
+      "output": 4.4,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-08T17:15:51Z"
     }
    ]
   },
@@ -17302,8 +17552,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "daea94217d838d4b2f20512911bf22570fdd8db6",
- "source_committed_at": "2026-12-08T17:13:55Z",
+ "source_commit": "3031fc732d821c96aef668d2246086a0cb4f4784",
+ "source_committed_at": "2026-12-08T17:17:34Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
