@@ -118,8 +118,8 @@
   }
  ],
  "models_dev": {
-  "commit": "12c5496b3e6796e945f132262c00b1bde7660d53",
-  "committed_at": "2026-12-08T06:07:25Z",
+  "commit": "6c283113b1fac4c492eeee0cacfa5a61b0f3d1a8",
+  "committed_at": "2026-12-08T12:34:20Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -870,6 +870,20 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-24T17:38:39Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.127,
+       "input": 1.272,
+       "output": 3.816,
+       "source": "https://github.com/sst/models.dev/commit/e5af8ef3cf14",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T12:33:01Z"
      }
     ]
    },
@@ -1092,6 +1106,31 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.184,
+       "input": 1.837,
+       "output": 9.611,
+       "source": "https://github.com/sst/models.dev/commit/e5af8ef3cf14",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T12:33:01Z"
      }
     ]
    },
@@ -7122,6 +7161,32 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:45Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.064,
+       "cache_read_explicit": 0.032,
+       "cache_write": 0.4,
+       "input": 0.32,
+       "output": 1.28,
+       "source": "https://github.com/sst/models.dev/commit/e5af8ef3cf14",
+       "tiers": [
+        {
+         "above": 256000,
+         "cache_read": 0.192,
+         "cache_read_explicit": 0.096,
+         "cache_write": 1.2,
+         "input": 0.96,
+         "output": 3.84
+        }
+       ],
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T12:33:01Z"
      }
     ],
     "thinking": [
@@ -7404,6 +7469,32 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:45Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.064,
+       "cache_read_explicit": 0.032,
+       "cache_write": 0.4,
+       "input": 0.32,
+       "output": 1.28,
+       "source": "https://github.com/sst/models.dev/commit/e5af8ef3cf14",
+       "tiers": [
+        {
+         "above": 256000,
+         "cache_read": 0.192,
+         "cache_read_explicit": 0.096,
+         "cache_write": 1.2,
+         "input": 0.96,
+         "output": 3.84
+        }
+       ],
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T12:33:01Z"
      }
     ]
    },
@@ -7758,6 +7849,21 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:45Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.014,
+       "cache_write": 0.177,
+       "input": 0.15,
+       "output": 0.47,
+       "source": "https://github.com/sst/models.dev/commit/e5af8ef3cf14",
+       "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-08T12:33:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T12:33:01Z"
      }
     ]
    },
@@ -61263,5 +61369,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-08T06:08:26Z"
+ "updated_at": "2026-12-08T12:56:45Z"
 }
