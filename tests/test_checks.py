@@ -353,6 +353,7 @@ class CheckTests(unittest.TestCase):
         # Since 2026-12-07 Volcengine writes "输入<br>（非音频）" for "输入(非音频)".
         self.assertEqual(checks._ark_cell("**输入<br>（非音频）**"), "输入(非音频)")
         self.assertEqual(checks._ark_cell("缓存命中 （音频）"), "缓存命中(音频)")
+        self.assertEqual(checks._ark_cell("<br>输入<br><br><br><br>非音频<br><br><br><br>元/M token<br> "), "输入(非音频)")
 
     def test_alibaba_limited_time_discount_is_the_price_charged(self):
         # The fixture lists qwen3.7-plus at "List price $1.6 (Limited-time 20% off)".
@@ -787,6 +788,11 @@ Batch
             "    - Web search tool fee per 1,000 calls:\n\n"
             "      - China (Beijing), US (Virginia) regions: \\$0.573411.\n"
             "      - Singapore region: \\$12.00.\n")), {"web_search": {12.0}})
+        # Since 2026-12-08 each row names its deployment scope; the International one is read.
+        self.assertEqual(checks.tool_prices("alibaba", (
+            "<tr><td>agent、agent\\_max、web\\_search</td><td>Beijing<br />Global deployment scope: "
+            "Singapore, Virginia</td><td>\\$0.573411</td></tr><tr><td>agent、agent\\_max、web\\_search</td>"
+            "<td>International deployment scope: Singapore</td><td>\\$10.00</td></tr>")), {"web_search": {10.0}})
         # Since 2026-11-30 a table row gives each region's price.
         self.assertEqual(checks.tool_prices("alibaba", (
             "<tr><td>agent、agent\\_max、web\\_search</td><td>Beijing, Virginia</td><td>\\$0.573411</td></tr>"

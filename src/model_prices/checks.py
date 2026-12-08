@@ -1408,10 +1408,11 @@ def _ark_cell(cell: str) -> str:
     units, which BytePlus writes in English and Volcengine in Chinese, such as "元/M token"
     or, before November 2026, "元/百万token"."""
     text = re.sub(r"\*\*|<br>", " ", cell.replace("\\", ""))
-    # Since 2026-12-07 Volcengine writes "输入<br>（非音频）" for "输入(非音频)".
+    # Since 2026-12-07 Volcengine writes "输入<br>（非音频）" for "输入(非音频)", and since
+    # 2026-12-08 "输入 非音频".
     text = re.sub(r"\s*（\s*", "(", text).replace("）", ")")
     text = re.sub(r"\((?:USD|K tokens)[^)]*\)|元/(?:百万token|M token)\S*|输入长度：(?:千|K) token", "", text)
-    return " ".join(text.split())
+    return re.sub(r"^(输入|缓存命中) (非音频|音频)$", r"\1(\2)", " ".join(text.split()))
 
 
 def ark_rows(markdown: str, heading: str, provider: str,
@@ -1780,9 +1781,12 @@ def tool_prices(provider: str, page: str) -> dict[str, set[float]]:
         # Served as HTML or as Markdown, which lists each region as a bullet. The agent policy
         # states its fee per call; a limited-time agent_max policy, while offered, states its
         # web search tool's fee. Since 2026-11-27 the bullets start with the region's name, and
-        # since 2026-11-30 a table gives each region's price per 1,000 calls in one row.
+        # since 2026-11-30 a table gives each region's price per 1,000 calls in one row; the
+        # International deployment scope's is model-prices' basis for Alibaba.
         "alibaba": [("web_search", r"(?:Fee per 1,000 calls for the web search tool|The fee per 1,000 calls is as follows|The fee for every 1,000 calls is|Web search tool fee per 1,000 calls):\s*(?:- )?(?:For the )?China[^$]*\$[0-9.]+\.?\s*(?:- )?(?:For the )?Singapore region: \$([0-9]+(?:\.[0-9]+)?)"
-                                  r"|agent、agent\\?_max、web\\?_search\s+Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s")],
+                                  r"|agent、agent\\?_max、web\\?_search\s+Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s"
+                                  # Since 2026-12-08 each row names its deployment scope.
+                                  r"|agent、agent\\?_max、web\\?_search\s+International deployment scope: Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s")],
     }[provider]
     found = {}
     for tool, pattern in patterns:
