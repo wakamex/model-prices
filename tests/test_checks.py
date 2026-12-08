@@ -346,6 +346,17 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(checks._ark_cell("缓存命中 （音频）"), "缓存命中(音频)")
         self.assertEqual(checks._ark_cell("<br>输入<br><br><br><br>非音频<br><br><br><br>元/M token<br> "), "输入(非音频)")
 
+    def test_meta_grid_titled_without_a_trailing_unit_is_read(self):
+        # Muse Ember's grid on 2026-12-08: "Mtok cached input" before input and output.
+        index = '<a href="/models/muse-ember/">Muse Ember</a>'
+        page = ("<p>Models and pricing</p><table><tr><th>Model</th><th>Context window</th><th>Mtok cached input</th>"
+                "<th>Mtok input</th><th>Mtok output</th></tr><tr><td>muse-ember-1.1</td><td>1M</td>"
+                "<td>$0.002</td><td>$0.07</td><td>$0.35</td></tr></table>")
+        found = {(item.model, item.field): item.value
+                 for item in checks.parse_meta(index, TODAY, lambda url: page)}
+        self.assertEqual(found, {("muse-ember-1.1", "cache_read"): 0.002, ("muse-ember-1.1", "input"): 0.07,
+                                 ("muse-ember-1.1", "output"): 0.35})
+
     def test_alibaba_limited_time_discount_is_the_price_charged(self):
         # The fixture lists qwen3.7-plus at "List price $1.6 (Limited-time 20% off)".
         night = "List price \\$1.6 (Limited-time night 60% off), daytime 20% off"

@@ -861,6 +861,8 @@ META_SITE = "https://dev.meta.ai"
 # The Muse pages title each price column one of two ways, in an order that varies by page.
 _META_COLUMNS = {"Input (Mtok)": "input", "Mtok input": "input",
                  "Cached input (Mtok)": "cache_read", "Mtok cached input (Mtok)": "cache_read",
+                 # Since 2026-12-08 Muse Ember's grid writes it without the trailing "(Mtok)".
+                 "Mtok cached input": "cache_read",
                  "Output (Mtok)": "output", "Mtok output": "output"}
 
 
@@ -883,8 +885,9 @@ def parse_meta(text: str, today: datetime, get: Callable[[str], str]) -> list[Ob
         if sorted(fields) != ["cache_read", "input", "output"]:
             raise ValueError(f"meta: the pricing grid on {path} has columns it does not read; "
                              "the page format changed")
+        # A row may leave out the description, as Muse Ember's does since 2026-12-08.
         for model, description, *prices in re.findall(
-                r"\| (muse-[a-z0-9.-]+) \| ([^|]+) \| [^|]+ \| \$([0-9.]+) \| \$([0-9.]+) \| \$([0-9.]+)",
+                r"\| (muse-[a-z0-9.-]+) \|(?: ([^|$]+) \|)? [^|$]+ \| \$([0-9.]+) \| \$([0-9.]+) \| \$([0-9.]+)",
                 page):
             tier = re.fullmatch(r"([<>])([0-9]+)k context", description.strip())
             above = int(tier.group(2)) * 1000 if tier and tier.group(1) == ">" else None
