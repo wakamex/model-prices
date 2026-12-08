@@ -6643,6 +6643,28 @@
      "valid_from": "2026-11-15T22:57:01Z"
     }
    ],
+   "gemini-nano-banana-3": [
+    {
+     "commit": "daea94217d83",
+     "rates": {
+      "input": 1.5,
+      "modalities": {
+       "image": {
+        "output": 30.0
+       },
+       "text": {
+        "input": 1.5,
+        "output": 7.5
+       }
+      },
+      "output": 30.0,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-08T17:13:55Z"
+    }
+   ],
    "gemini-omni-1.1-flash": [
     {
      "commit": "5af55ed252ab",
@@ -17280,8 +17302,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "abc31afef63874f63de9f4e2e961578af87be5d5",
- "source_committed_at": "2026-12-08T15:14:12Z",
+ "source_commit": "daea94217d838d4b2f20512911bf22570fdd8db6",
+ "source_committed_at": "2026-12-08T17:13:55Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

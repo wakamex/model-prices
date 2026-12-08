@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "abc31afef63874f63de9f4e2e961578af87be5d5",
-  "committed_at": "2026-12-08T15:14:12Z",
+  "commit": "daea94217d838d4b2f20512911bf22570fdd8db6",
+  "committed_at": "2026-12-08T17:13:55Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -24778,6 +24778,55 @@
        "valid_from_basis": "first observed"
       },
       "start": "2025-07-07T00:00:00Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "image": {
+         "input": 0.75,
+         "output": 15.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 3.75
+        },
+        "video": {
+         "input": 0.75
+        }
+       },
+       "output": 15.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-08T16:51:20Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-08T16:51:20Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "image": {
+         "input": 0.75,
+         "output": 15.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 3.75
+        },
+        "video": {
+         "input": 0.75
+        }
+       },
+       "output": 15.0,
+       "source": "https://github.com/sst/models.dev/commit/daea94217d83",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-08T17:13:55Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T17:13:55Z"
      }
     ],
     "standard": [
@@ -24803,6 +24852,55 @@
        "valid_from_basis": "first observed"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "input": 1.5,
+       "modalities": {
+        "image": {
+         "input": 1.5,
+         "output": 30.0
+        },
+        "text": {
+         "input": 1.5,
+         "output": 7.5
+        },
+        "video": {
+         "input": 1.5
+        }
+       },
+       "output": 30.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-08T16:51:20Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-08T16:51:20Z"
+     },
+     {
+      "rates": {
+       "input": 1.5,
+       "modalities": {
+        "image": {
+         "input": 1.5,
+         "output": 30.0
+        },
+        "text": {
+         "input": 1.5,
+         "output": 7.5
+        },
+        "video": {
+         "input": 1.5
+        }
+       },
+       "output": 30.0,
+       "source": "https://github.com/sst/models.dev/commit/daea94217d83",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-08T17:13:55Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T17:13:55Z"
      }
     ]
    },
@@ -60923,5 +61021,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-08T16:51:47Z"
+ "updated_at": "2026-12-08T17:15:32Z"
 }
