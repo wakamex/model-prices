@@ -128,7 +128,8 @@ VERSIONS = {
     "openai": 2,  # OpenAI's Fast section also prices models.dev's fast mode.
     "google": 4,  # A model whose requests route to another takes that model's prices from the notice's
                   # date, announced before it.
-    "alibaba": 2,  # Cache prices derived from input are rounded, as they were from 2026-11-12.
+    "alibaba": 3,  # The tier column "Number of input tokens per request" and the discount label
+                   # "(limited-time 20% discount)" are read, since 2026-12-09.
 }
 
 READERS: dict[str, Reader] = {
@@ -368,7 +369,13 @@ def page_entries(out: Path, data: Path) -> dict[tuple[str, str], list[dict]]:
         reader = line["reader"]
         if reader in PRICED_IN_DOLLARS:
             items = observed(line, entries)
-            stated = observe.stated_rates(reader, items, complete=False)
+            # A reading the current rules cannot price, such as one a reader made before a fix
+            # that gave one model two prices, is left out like a failed reading until it is
+            # read again.
+            try:
+                stated = observe.stated_rates(reader, items, complete=False)
+            except ValueError:
+                continue
             source = SOURCES[reader][0]
             announced = _announced(reader, items, line["read_at"])
         elif reader in observe.SOURCES:

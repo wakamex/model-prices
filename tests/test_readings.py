@@ -222,6 +222,19 @@ class PageBuildTests(unittest.TestCase):
             with mock.patch.object(compiler, "PAGES_FIRST", True):
                 self.assertEqual(compiler.build(copy), compiler.build(data, pages))
 
+    def test_a_reading_that_gives_a_model_two_prices_is_left_out(self):
+        # Alibaba's reader read four tiers as four base prices before it knew a renamed tier column.
+        def line(at, *entries):
+            return {"reader": "alibaba", "read_at": at, "run": "1"}, list(entries)
+        good = {"model": "qwen3-coder-flash", "field": "input", "value": 0.3}
+        log = [line("2026-12-08T00:00:00Z", good),
+               line("2026-12-09T00:00:00Z", good, {**good, "value": 0.5})]
+        with mock.patch.object(readings, "readings", return_value=iter(log)):
+            entries = readings.page_entries(Path("unused"), Path(__file__).parent.parent / "data")
+        self.assertEqual([(entry["valid_from"], entry["rates"]["input"])
+                          for entry in entries[("alibaba", "qwen3-coder-flash")]],
+                         [("2026-12-08T00:00:00Z", 0.3)])
+
     def test_a_price_a_page_announces_starts_on_its_date(self):
         # Google's page announced Gemini 4 Argon's $4 input "starting December 1, 2026"; the first
         # reading after midnight was at 00:07, which no longer has to date the change.
