@@ -3726,6 +3726,17 @@
      "valid_from": "2026-11-12T05:14:54Z"
     }
    ],
+   "muse-ember-1.1": [
+    {
+     "rates": {
+      "cache_read": 0.002,
+      "input": 0.07,
+      "output": 0.35
+     },
+     "source": "https://dev.meta.ai/models/muse-spark/",
+     "valid_from": "2026-12-08T16:42:08Z"
+    }
+   ],
    "muse-spark-1.2": [
     {
      "rates": {
@@ -7047,7 +7058,7 @@
       "input": 0.14,
       "output": 0.28
      },
-     "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+     "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
      "valid_from": "2026-11-12T05:15:10Z"
     }
    ],
@@ -7058,7 +7069,7 @@
       "input": 0.435,
       "output": 0.87
      },
-     "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+     "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
      "valid_from": "2026-11-12T05:15:10Z"
     }
    ],
@@ -7069,7 +7080,7 @@
       "input": 4.35,
       "output": 8.7
      },
-     "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+     "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
      "valid_from": "2026-11-12T05:15:10Z"
     }
    ]

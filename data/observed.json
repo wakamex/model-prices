@@ -2121,6 +2121,48 @@
      "valid_from": "2026-10-23T01:31:14Z"
     }
    ],
+   "gemini-nano-banana-3": [
+    {
+     "rates": {
+      "input": 1.5,
+      "modalities": {
+       "image": {
+        "input": 1.5,
+        "output": 30.0
+       },
+       "text": {
+        "input": 1.5,
+        "output": 7.5
+       },
+       "video": {
+        "input": 1.5
+       }
+      },
+      "modes": {
+       "batch": {
+        "input": 0.75,
+        "modalities": {
+         "image": {
+          "input": 0.75,
+          "output": 15.0
+         },
+         "text": {
+          "input": 0.75,
+          "output": 3.75
+         },
+         "video": {
+          "input": 0.75
+         }
+        },
+        "output": 15.0
+       }
+      },
+      "output": 30.0
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-08T16:51:10Z"
+    }
+   ],
    "gemini-omni-1.1-flash": [
     {
      "rates": {

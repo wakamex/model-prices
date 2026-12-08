@@ -24750,6 +24750,62 @@
      }
     ]
    },
+   "gemini-nano-banana-3": {
+    "batch": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "image": {
+         "input": 0.75,
+         "output": 15.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 3.75
+        },
+        "video": {
+         "input": 0.75
+        }
+       },
+       "output": 15.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-08T16:51:10Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-07-07T00:00:00Z"
+     }
+    ],
+    "standard": [
+     {
+      "rates": {
+       "input": 1.5,
+       "modalities": {
+        "image": {
+         "input": 1.5,
+         "output": 30.0
+        },
+        "text": {
+         "input": 1.5,
+         "output": 7.5
+        },
+        "video": {
+         "input": 1.5
+        }
+       },
+       "output": 30.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-08T16:51:10Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     }
+    ]
+   },
    "gemini-omni-1.1-flash": {
     "standard": [
      {
@@ -26179,6 +26235,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-08-04T01:45:26Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.002,
+       "input": 0.07,
+       "output": 0.35,
+       "source": "https://dev.meta.ai/models/muse-spark/",
+       "tools": {
+        "web_search": 2.5
+       },
+       "valid_from": "2026-12-08T16:42:08Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-08T16:42:08Z"
      }
     ]
    },
@@ -59524,7 +59594,7 @@
        "cache_read": 0.0028,
        "input": 0.14,
        "output": 0.28,
-       "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+       "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
        "tools": {
         "web_search": 5.0
        },
@@ -59556,7 +59626,7 @@
        "cache_read": 0.0036,
        "input": 0.435,
        "output": 0.87,
-       "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+       "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
        "tools": {
         "web_search": 5.0
        },
@@ -59588,7 +59658,7 @@
        "cache_read": 0.036,
        "input": 4.35,
        "output": 8.7,
-       "source": "https://mimo.mi.com/static/docs/price/pay-as-you-go.md",
+       "source": "https://mimo.mi.com/docs/en-US/price/pay-as-you-go.md",
        "tools": {
         "web_search": 5.0
        },
@@ -60853,5 +60923,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-08T16:42:47Z"
+ "updated_at": "2026-12-08T16:51:47Z"
 }
