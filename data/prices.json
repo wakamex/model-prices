@@ -14161,6 +14161,17 @@
      "valid_from": "2025-07-27T23:38:05Z"
     }
    ],
+   "solar-mini-4-5": [
+    {
+     "commit": "0dcd4840951b",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.4
+     },
+     "valid_from": "2026-12-08T06:06:44Z"
+    }
+   ],
    "solar-mini4": [
     {
      "commit": "f6d281973903",
@@ -14644,6 +14655,23 @@
       ]
      },
      "valid_from": "2026-09-02T18:53:25Z"
+    },
+    {
+     "commit": "12c5496b3e67",
+     "rates": {
+      "cache_read": 0.02375,
+      "input": 0.11875,
+      "output": 0.29687,
+      "tiers": [
+       {
+        "above": 32768,
+        "cache_read": 0.02375,
+        "input": 0.17812,
+        "output": 0.8906
+       }
+      ]
+     },
+     "valid_from": "2026-12-08T06:07:25Z"
     }
    ],
    "doubao-seed-evolving": [
@@ -17632,8 +17660,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "8562deb2311c27382a0008f26b8b569c233b94e9",
- "source_committed_at": "2026-12-08T05:21:21Z",
+ "source_commit": "12c5496b3e6796e945f132262c00b1bde7660d53",
+ "source_committed_at": "2026-12-08T06:07:25Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

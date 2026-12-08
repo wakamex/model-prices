@@ -118,8 +118,8 @@
   }
  ],
  "models_dev": {
-  "commit": "8562deb2311c27382a0008f26b8b569c233b94e9",
-  "committed_at": "2026-12-08T05:21:21Z",
+  "commit": "12c5496b3e6796e945f132262c00b1bde7660d53",
+  "committed_at": "2026-12-08T06:07:25Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -56201,6 +56201,21 @@
      }
     ]
    },
+   "solar-mini-4-5": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.01,
+       "input": 0.1,
+       "output": 0.4,
+       "source": "https://github.com/sst/models.dev/commit/0dcd4840951b",
+       "valid_from": "2026-12-08T06:06:44Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "solar-mini-4.5": {
     "standard": [
      {
@@ -56969,6 +56984,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.02375,
+       "input": 0.11875,
+       "output": 0.29687,
+       "source": "https://github.com/sst/models.dev/commit/12c5496b3e67",
+       "tiers": [
+        {
+         "above": 32768,
+         "cache_read": 0.02375,
+         "input": 0.17812,
+         "output": 0.8906
+        }
+       ],
+       "valid_from": "2026-12-08T06:07:25Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-08T06:07:25Z"
      }
     ]
    },
@@ -61229,5 +61263,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-08T05:23:10Z"
+ "updated_at": "2026-12-08T06:08:26Z"
 }
