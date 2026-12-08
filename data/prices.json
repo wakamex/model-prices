@@ -135,6 +135,16 @@
      "valid_from": "2026-11-30T17:37:38Z"
     }
    ],
+   "decision-model": [
+    {
+     "commit": "8562deb2311c",
+     "rates": {
+      "input": 0.042,
+      "output": 0.0
+     },
+     "valid_from": "2026-12-08T05:21:21Z"
+    }
+   ],
    "deepseek-v4-flash-0731": [
     {
      "commit": "51f2c91c8b99",
@@ -17622,8 +17632,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "1f9cc20035b24fdd21b24cbd89c7db8b1204f860",
- "source_committed_at": "2026-12-07T21:04:18Z",
+ "source_commit": "8562deb2311c27382a0008f26b8b569c233b94e9",
+ "source_committed_at": "2026-12-08T05:21:21Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
