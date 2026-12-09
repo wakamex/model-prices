@@ -381,7 +381,7 @@
   },
   {
    "id": "pro",
-   "name": "Le Chat Pro",
+   "name": "Mistral Vibe Pro",
    "provider": "mistral",
    "source": "https://mistral.ai/pricing",
    "usd_per_month": 14.99
@@ -389,13 +389,15 @@
   {
    "id": "student",
    "name": "Le Chat Student",
+   "note": "Mistral's pricing page, read at 2026-12-09T04:30:40Z, offered students Mistral Pro for $5.99 a month; by the reading of 17:13:01Z that day it had renamed its plans Vibe and offered Vibe Education free to verified students for up to 12 months, so the student price ends at that first reading. Free plans are not listed.",
    "provider": "mistral",
    "source": "https://mistral.ai/pricing",
-   "usd_per_month": 5.99
+   "usd_per_month": 5.99,
+   "valid_until": "2026-12-09T17:13:01Z"
   },
   {
    "id": "team",
-   "name": "Le Chat Team",
+   "name": "Mistral Vibe Team",
    "provider": "mistral",
    "source": "https://mistral.ai/pricing",
    "usd_per_month": 24.99
@@ -61519,5 +61521,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-09T17:22:14Z"
+ "updated_at": "2026-12-09T17:23:29Z"
 }

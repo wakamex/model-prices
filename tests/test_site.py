@@ -37,9 +37,16 @@ def _cases(count: int, seed: int = 0) -> list[dict]:
                            if any((interval["rates"] or {}).get("regions")
                                   for intervals in timelines.values() for interval in intervals)}
                 for provider, listed in data["prices"].items()}
-    # Every model priced by modality or by region is drawn often enough to be tested.
-    models += [entry for entry in models if entry[1] in modal.get(entry[0], ())
+    tooled = {provider: {model for model, timelines in listed.items()
+                         if any((interval["rates"] or {}).get("tools")
+                                for intervals in timelines.values() for interval in intervals)}
+              for provider, listed in data["prices"].items()}
+    # Every model priced by modality, by region, or with tool fees is drawn often enough to be
+    # tested; tool fees are common, so their models are drawn less often than the others.
+    base = list(models)
+    models += [entry for entry in base if entry[1] in modal.get(entry[0], ())
                or entry[1] in regional.get(entry[0], ())] * 20
+    models += [entry for entry in base if entry[1] in tooled.get(entry[0], ())] * 3
     # A third of the cases fall inside a time-of-day schedule, for the models it covers.
     scheduled = []
     for schedule in data["schedules"]["schedule"]:

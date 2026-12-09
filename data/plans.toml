@@ -275,7 +275,7 @@ source = "https://devin.ai/pricing"
 [[plan]]
 provider = "mistral"
 id = "pro"
-name = "Le Chat Pro"
+name = "Mistral Vibe Pro"
 usd_per_month = 14.99
 source = "https://mistral.ai/pricing"
 
@@ -284,12 +284,14 @@ provider = "mistral"
 id = "student"
 name = "Le Chat Student"
 usd_per_month = 5.99
+valid_until = "2026-12-09T17:13:01Z"
 source = "https://mistral.ai/pricing"
+note = "Mistral's pricing page, read at 2026-12-09T04:30:40Z, offered students Mistral Pro for $5.99 a month; by the reading of 17:13:01Z that day it had renamed its plans Vibe and offered Vibe Education free to verified students for up to 12 months, so the student price ends at that first reading. Free plans are not listed."
 
 [[plan]]
 provider = "mistral"
 id = "team"
-name = "Le Chat Team"
+name = "Mistral Vibe Team"
 usd_per_month = 24.99
 source = "https://mistral.ai/pricing"
 
