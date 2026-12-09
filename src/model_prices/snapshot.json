@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "0ec997733ce776c1898a7eacb563ca350498930d",
-  "committed_at": "2026-12-09T03:32:03Z",
+  "commit": "8c2f18c5aa0246d9c9f1864b99a6089585bc06ca",
+  "committed_at": "2026-12-09T17:20:29Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -732,6 +732,20 @@
      }
     ]
    },
+   "qwen-audio-3.1-asr-flash-filetrans": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.15,
+       "output": 0.47,
+       "source": "https://github.com/sst/models.dev/commit/c3d3b0529603",
+       "valid_from": "2026-12-09T17:16:12Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "qwen-audio-3.1-tts-flash": {
     "standard": [
      {
@@ -740,6 +754,20 @@
        "output": 1.87,
        "source": "https://github.com/sst/models.dev/commit/ee1e6f2507ad",
        "valid_from": "2026-12-03T20:57:16Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
+   "qwen-audio-3.1-tts-next": {
+    "standard": [
+     {
+      "rates": {
+       "input": 0.93,
+       "output": 1.87,
+       "source": "https://github.com/sst/models.dev/commit/c3d3b0529603",
+       "valid_from": "2026-12-09T17:16:12Z",
        "valid_from_basis": "models.dev commit"
       },
       "start": null
@@ -61432,7 +61460,8 @@
   "tencent-tokenhub": {
    "hy3": "deprecated",
    "hy3-preview": "removed",
-   "hy4-preview": "deprecated"
+   "hy4-preview": "deprecated",
+   "step-5-preview": "deprecated"
   },
   "thinkingmachines": {
    "thinkingmachines/Inkling": "deprecated",
@@ -61490,5 +61519,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-09T03:33:35Z"
+ "updated_at": "2026-12-09T17:22:14Z"
 }

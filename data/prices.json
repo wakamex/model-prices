@@ -137,6 +137,16 @@
      "valid_from": "2026-12-03T20:52:31Z"
     }
    ],
+   "qwen-audio-3.1-asr-flash-filetrans": [
+    {
+     "commit": "c3d3b0529603",
+     "rates": {
+      "input": 0.15,
+      "output": 0.47
+     },
+     "valid_from": "2026-12-09T17:16:12Z"
+    }
+   ],
    "qwen-audio-3.1-tts-flash": [
     {
      "commit": "ee1e6f2507ad",
@@ -145,6 +155,16 @@
       "output": 1.87
      },
      "valid_from": "2026-12-03T20:57:16Z"
+    }
+   ],
+   "qwen-audio-3.1-tts-next": [
+    {
+     "commit": "c3d3b0529603",
+     "rates": {
+      "input": 0.93,
+      "output": 1.87
+     },
+     "valid_from": "2026-12-09T17:16:12Z"
     }
    ],
    "qwen-flash": [
@@ -17701,8 +17721,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "0ec997733ce776c1898a7eacb563ca350498930d",
- "source_committed_at": "2026-12-09T03:32:03Z",
+ "source_commit": "8c2f18c5aa0246d9c9f1864b99a6089585bc06ca",
+ "source_committed_at": "2026-12-09T17:20:29Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17976,7 +17996,8 @@
   "tencent-tokenhub": {
    "hy3": "deprecated",
    "hy3-preview": "removed",
-   "hy4-preview": "deprecated"
+   "hy4-preview": "deprecated",
+   "step-5-preview": "deprecated"
   },
   "thinkingmachines": {
    "thinkingmachines/Inkling": "deprecated",
