@@ -6037,7 +6037,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "dcd65405425a",
+     "commit": "163278c5c363",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -6076,7 +6076,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "dcd65405425a",
+     "commit": "163278c5c363",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -17701,8 +17701,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "3c7ba31b4a93cb2e750c0d3d6bbd14dbcedac9cb",
- "source_committed_at": "2026-12-09T01:49:07Z",
+ "source_commit": "0ec997733ce776c1898a7eacb563ca350498930d",
+ "source_committed_at": "2026-12-09T03:32:03Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

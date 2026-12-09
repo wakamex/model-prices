@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "3c7ba31b4a93cb2e750c0d3d6bbd14dbcedac9cb",
-  "committed_at": "2026-12-09T01:49:07Z",
+  "commit": "0ec997733ce776c1898a7eacb563ca350498930d",
+  "committed_at": "2026-12-09T03:32:03Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -61490,5 +61490,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-09T01:57:50Z"
+ "updated_at": "2026-12-09T03:33:35Z"
 }
