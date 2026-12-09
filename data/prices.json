@@ -7181,6 +7181,20 @@
      "valid_from": "2026-11-23T17:13:12Z"
     }
    ],
+   "muse-ember-1.1": [
+    {
+     "commit": "3c7ba31b4a93",
+     "rates": {
+      "cache_read": 0.002,
+      "input": 0.07,
+      "output": 0.35,
+      "tools": {
+       "web_search": 2.5
+      }
+     },
+     "valid_from": "2026-12-09T01:49:07Z"
+    }
+   ],
    "muse-spark-1.1": [
     {
      "commit": "c761662a50e1",
@@ -17687,8 +17701,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "a1d233023c76b961bd0fffcfb972c8368972eac2",
- "source_committed_at": "2026-12-08T17:25:25Z",
+ "source_commit": "3c7ba31b4a93cb2e750c0d3d6bbd14dbcedac9cb",
+ "source_committed_at": "2026-12-09T01:49:07Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
