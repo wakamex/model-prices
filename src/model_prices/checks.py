@@ -1690,6 +1690,10 @@ def compare(observed: Iterable[Observed], today: datetime,
         # prices it resells DeepSeek and Kimi models at, which are not DeepSeek's or Moonshot's.
         if resolved and resolved[0] != item.provider:
             resolved = None
+        # A row for a model the provider resells is not compared or counted.
+        own = TRACKED_MODELS.get(item.provider)
+        if not resolved and own and not own.search(item.model):
+            continue
         name = "/".join(resolved) if resolved else item.model
         effective = (rates(name, at=at, provider=item.provider, mode=item.mode)
                      if resolved else None)

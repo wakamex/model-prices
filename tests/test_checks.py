@@ -626,14 +626,16 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(found[("claude-haiku-5-5", "output", 100_000)], 2.5)
 
     def test_ids_with_a_slash_match_exactly(self):
-        results = checks.run(["arcee"], pages=PAGES, today=TODAY)
-        self.assertIn("arcee/moonshotai/kimi-k3", {r.model for r in results if r.status == "ok"})
+        results = checks.run(["thinkingmachines"], pages=PAGES, today=TODAY)
+        self.assertIn("thinkingmachines/thinkingmachines/Inkling", {r.model for r in results if r.status == "ok"})
 
     def test_resold_models_are_not_compared(self):
-        # Alibaba resells DeepSeek, GLM and Kimi models, which model-prices does not track: its
-        # page's rows for them are read neither as Alibaba's prices nor as their labs'.
-        results = checks.run(["alibaba"], pages=PAGES, today=TODAY)
+        # Alibaba and Arcee resell DeepSeek, GLM and Kimi models, which model-prices does not
+        # track: their pages' rows for them are read neither as the reseller's prices nor as
+        # their labs', and are not counted as untracked.
+        results = checks.run(["alibaba", "arcee"], pages=PAGES, today=TODAY)
         self.assertFalse([r for r in results if "deepseek" in r.model or "glm" in r.model or "kimi" in r.model])
+        self.assertIn("arcee/trinity-large-thinking", {r.model for r in results})
 
     def test_google_section_pricing_several_models_prices_each(self):
         google = _prices("google")

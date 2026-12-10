@@ -46,18 +46,18 @@ TRACKED_PROVIDERS = (
     "zai",
 )
 
-# Providers tracked only for some models: Amazon Bedrock hosts many labs' models, and is
-# tracked for Amazon's own Nova models, which it sells.
-# Providers that also sell other labs' models track only their own: Amazon's Nova models on
-# Bedrock, Alibaba's Qwen, QwQ, QVQ, embedding and decision models on Model Studio, which also
-# serves GLM, Kimi, DeepSeek and MindLab models, Thinking Machines' Inkling models on
-# Tinker, which also serves Qwen, Kimi, GLM and DeepSeek models, and Tencent's Hunyuan and
-# Kinfra models on TokenHub, which also serves DeepSeek, GLM, Kimi, MiMo, MiniMax and StepFun
-# models.
+# Providers that also sell other labs' models are tracked only for their own, which each
+# pattern names: Bedrock's Amazon Nova, Model Studio's Qwen and Alibaba models, Tinker's
+# Inkling, TokenHub's Hunyuan and Kinfra, and ByteDance's Doubao on Volcengine.
 TRACKED_MODELS = {"amazon-bedrock": re.compile(r"(^|\.)amazon\.nova-"),
                   "alibaba": re.compile(r"^(qwen|qwq-|qvq-|text-embedding-|decision-model$)"),
                   "thinkingmachines": re.compile(r"^thinkingmachines/"),
-                  "tencent-tokenhub": re.compile(r"^(hy|hunyuan-|kinfra-)")}
+                  "tencent-tokenhub": re.compile(r"^(hy|hunyuan-|kinfra-)"),
+                  "arcee": re.compile(r"^trinity-"),
+                  "mistral": re.compile(r"^(codestral|devstral|labs-|magistral|ministral|mistral|open-mi[sx]tral|pixtral|voxtral)"),
+                  "sarvam": re.compile(r"^sarvam-"),
+                  "sensenova": re.compile(r"^sensenova-"),
+                  "volcengine": re.compile(r"^doubao-", re.IGNORECASE)}
 # Models billed other than per token, which models.dev records at $0 per token: Google's
 # Lyria music models cost a fixed price per generated song.
 UNPRICED_MODELS = {"google": re.compile(r"^lyria-")}

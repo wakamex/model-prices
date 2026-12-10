@@ -32,9 +32,6 @@ MODEL_NAMES = [
     ("deepseek/deepseek-v4-flash-0731", None, ("deepseek", "deepseek-v4-flash")),
     ("grok-4-6-xhigh", None, ("xai", "grok-4.6")),
     ("opencode/deepseek-v4.1-flash", None, ("deepseek", "deepseek-flash")),
-    # A named provider that prices the exact name keeps it ahead of the alias.
-    ("deepseek-v4.1-flash", "sensenova", ("sensenova", "deepseek-v4.1-flash")),
-    ("sensenova/deepseek-v4.1-flash", None, ("sensenova", "deepseek-v4.1-flash")),
     # An alias within the named provider still wins: "inkling" is Inkling's renamed id.
     ("inkling", "thinkingmachines", ("thinkingmachines", "thinkingmachines/Inkling")),
     # SWE-2 Flash's family name is an alias, and its effort variants keep their own ids.
@@ -619,13 +616,27 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(entries[0]["rates"]["modalities"]["audio"],
                          {"input": 32.0, "output": 64.0, "cache_read": 0.4})
 
+    def test_a_named_provider_pricing_the_exact_name_keeps_it_ahead_of_the_alias(self):
+        # deepseek-v4.1-flash is an alias of DeepSeek's deepseek-flash.
+        snapshot = model_prices._data()
+        listed = snapshot["prices"]["sensenova"]
+        _use({**snapshot, "prices": {**snapshot["prices"], "sensenova": {
+            **listed, "deepseek-v4.1-flash": listed["sensenova-6.8-flash-lite"]}}})
+        for name, provider in (("deepseek-v4.1-flash", "sensenova"), ("sensenova/deepseek-v4.1-flash", None)):
+            self.assertEqual(model_prices.resolve(name, provider), ("sensenova", "deepseek-v4.1-flash"))
+        self.assertEqual(model_prices.resolve("deepseek-v4.1-flash"), ("deepseek", "deepseek-flash"))
+
     def test_a_peak_schedule_with_a_model_pattern_prices_only_those_models(self):
-        # Volcengine doubles DeepSeek V4.1 Flash on weekday Beijing working hours, and no other model.
+        snapshot = model_prices._data()
+        _use({**snapshot, "schedules": {**snapshot["schedules"], "schedule": [{
+            "provider": "volcengine", "models": "^doubao-seed-2-0-pro", "valid_from": "2026-11-12T00:00:00Z",
+            "peak_multiplier": 2.0, "peak_hours_utc": [["01:00", "04:00"], ["06:00", "10:00"]],
+            "weekdays_only": True}]}})
         peak = datetime(2026, 11, 25, 2, tzinfo=timezone.utc)
-        self.assertEqual(model_prices._period("volcengine", peak, "deepseek-v4-1-flash-261017"), ("peak", 2.0))
-        self.assertEqual(model_prices._period("volcengine", peak + timedelta(hours=3), "deepseek-v4-1-flash-261017"),
+        self.assertEqual(model_prices._period("volcengine", peak, "doubao-seed-2-0-pro-260215"), ("peak", 2.0))
+        self.assertEqual(model_prices._period("volcengine", peak + timedelta(hours=3), "doubao-seed-2-0-pro-260215"),
                          ("off_peak", 1.0))
-        self.assertIsNone(model_prices._period("volcengine", peak, "doubao-seed-2-0-pro-260215"))
+        self.assertIsNone(model_prices._period("volcengine", peak, "doubao-seed-2-0-lite-260428"))
 
     def test_tool_fees_carry_back_only_from_when_models_dev_filled_them_in(self):
         from model_prices.backfill import _with_first_tools

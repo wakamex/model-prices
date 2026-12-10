@@ -13925,130 +13925,6 @@
    }
   },
   "arcee": {
-   "deepseek/deepseek-v4-flash-latest": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.028,
-       "input": 0.14,
-       "output": 0.28,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek/deepseek-v4-pro": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.2,
-       "input": 1.74,
-       "output": 3.48,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek/deepseek-v4-pro-0813": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.044,
-       "input": 1.32,
-       "output": 3.96,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek/deepseek-v4.1-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.007,
-       "input": 0.22,
-       "output": 0.66,
-       "source": "https://github.com/sst/models.dev/commit/0aed167a234a",
-       "valid_from": "2026-10-21T05:57:06Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.007,
-       "input": 0.22,
-       "output": 1.2,
-       "source": "https://docs.arcee.ai/get-started/pricing",
-       "valid_from": "2026-11-01T19:51:43Z",
-       "valid_from_basis": "documented"
-      },
-      "recorded": {
-       "cache_read": 0.007,
-       "input": 0.22,
-       "output": 0.66,
-       "source": "https://github.com/sst/models.dev/commit/0aed167a234a",
-       "valid_from": "2026-10-21T05:57:06Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": "2026-11-01T19:51:43Z"
-     }
-    ]
-   },
-   "deepseek/deepseek-v4.1-flash-1017": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.006,
-       "input": 0.3,
-       "output": 1.2,
-       "source": "https://github.com/sst/models.dev/commit/0aed167a234a",
-       "valid_from": "2026-10-21T05:57:06Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "moonshotai/kimi-k3": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.3,
-       "input": 3.0,
-       "output": 15.0,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "thinkingmachines/inkling-small": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.1,
-       "input": 0.5,
-       "output": 1.2,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
    "trinity-large-thinking": {
     "standard": [
      {
@@ -14058,51 +13934,6 @@
        "output": 0.8,
        "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
        "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "zai-org/glm-5.2": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.26,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/ab6c64dc8917",
-       "valid_from": "2026-08-19T04:26:28Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "zai-org/glm-5.3": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.26,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/0aed167a234a",
-       "valid_from": "2026-10-21T05:57:06Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "zai-org/glm-5.3-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.03,
-       "input": 0.15,
-       "output": 0.5,
-       "source": "https://github.com/sst/models.dev/commit/0aed167a234a",
-       "valid_from": "2026-10-21T05:57:06Z",
        "valid_from_basis": "models.dev commit"
       },
       "start": null
@@ -27464,36 +27295,11 @@
        "cache_read": 0.007,
        "input": 0.3,
        "output": 1.2,
-       "source": "https://github.com/sst/models.dev/commit/e50cc7573288",
-       "valid_from": "2026-10-28T20:02:04Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": "2026-10-28T20:02:04Z"
-     },
-     {
-      "rates": {
-       "cache_read": 0.007,
-       "input": 0.3,
-       "output": 1.2,
        "source": "https://mistral.ai/pricing/api",
        "valid_from": "2026-11-12T05:15:05Z",
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:15:05Z"
-     },
-     {
-      "rates": {
-       "cache_read": 0.007,
-       "input": 0.3,
-       "output": 1.2,
-       "regions": {
-        "eu": 1.1
-       },
-       "source": "https://github.com/sst/models.dev/commit/843f4072ee3e",
-       "valid_from": "2026-12-08T17:15:51Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": "2026-12-08T17:15:51Z"
      }
     ]
    },
@@ -27585,21 +27391,6 @@
        "output": 0.3,
        "source": "https://github.com/sst/models.dev/commit/1295b9dd9ad3",
        "valid_from": "2025-07-10T15:01:02Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm-5-2": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/1b27f34285be",
-       "valid_from": "2026-10-07T14:52:24Z",
        "valid_from_basis": "models.dev commit"
       },
       "start": null
@@ -29073,94 +28864,6 @@
       "rates": {
        "input": 0.1,
        "output": 0.3,
-       "regions": {
-        "eu": 1.1
-       },
-       "source": "https://github.com/sst/models.dev/commit/843f4072ee3e",
-       "valid_from": "2026-12-08T17:15:51Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": "2026-12-08T17:15:51Z"
-     }
-    ]
-   },
-   "zai-glm-5-2": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "zai-glm-5-3": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/c314cc4074d4",
-       "valid_from": "2026-09-18T01:49:37Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
-       "regions": {
-        "eu": 1.1
-       },
-       "source": "https://github.com/sst/models.dev/commit/843f4072ee3e",
-       "valid_from": "2026-12-08T17:15:51Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": "2026-12-08T17:15:51Z"
-     }
-    ]
-   },
-   "zai-glm-5-3-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.03,
-       "input": 0.15,
-       "output": 0.5,
-       "source": "https://github.com/sst/models.dev/commit/4b4f5ec5eb72",
-       "valid_from": "2026-10-22T22:54:12Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "zai-glm-5-4": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
-       "source": "https://github.com/sst/models.dev/commit/c11ddc775dc7",
-       "valid_from": "2026-12-02T18:28:52Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.14,
-       "input": 1.4,
-       "output": 4.4,
        "regions": {
         "eu": 1.1
        },
@@ -54535,81 +54238,6 @@
    }
   },
   "sarvam": {
-   "deepseekv4.1-flash-1017": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.00265957,
-       "input": 0.14893617,
-       "output": 0.58510638,
-       "source": "https://github.com/sst/models.dev/commit/5ac63b800ba6",
-       "valid_from": "2026-11-23T04:42:22Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseekv4.1-flash-1017-interactive": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.00531915,
-       "input": 0.26595745,
-       "output": 1.11702128,
-       "source": "https://github.com/sst/models.dev/commit/5ac63b800ba6",
-       "valid_from": "2026-11-23T04:42:22Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "gemma4": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.10638298,
-       "input": 0.37234043,
-       "output": 0.95744681,
-       "source": "https://github.com/sst/models.dev/commit/5ac63b800ba6",
-       "valid_from": "2026-11-23T04:42:22Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm5.3": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.21276596,
-       "input": 1.34042553,
-       "output": 4.14893617,
-       "source": "https://github.com/sst/models.dev/commit/5ac63b800ba6",
-       "valid_from": "2026-11-23T04:42:22Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm5.3-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.02659574,
-       "input": 0.14361702,
-       "output": 0.4787234,
-       "source": "https://github.com/sst/models.dev/commit/5ac63b800ba6",
-       "valid_from": "2026-11-23T04:42:22Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
    "sarvam-105b": {
     "standard": [
      {
@@ -54667,96 +54295,6 @@
    }
   },
   "sensenova": {
-   "deepseek-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/4ebfbe0830ec",
-       "valid_from": "2026-11-14T21:14:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-pro": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/ed60706c77b5",
-       "valid_from": "2026-09-06T16:40:00Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4.1-flash": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/d666a4eec587",
-       "valid_from": "2026-10-15T02:01:27Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm-5.2": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "kimi-k3": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0,
-       "input": 0.0,
-       "output": 0.0,
-       "source": "https://github.com/sst/models.dev/commit/ed60706c77b5",
-       "valid_from": "2026-09-06T16:40:00Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
    "sensenova-6.8-flash-lite": {
     "standard": [
      {
@@ -56233,81 +55771,6 @@
    }
   },
   "volcengine": {
-   "deepseek-v4-1-flash-260910": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.00299,
-       "input": 0.14972,
-       "output": 0.59886,
-       "source": "https://github.com/sst/models.dev/commit/007b3060b0ad",
-       "valid_from": "2026-11-24T17:15:35Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-1-flash-261017": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.00299,
-       "input": 0.14972,
-       "output": 0.59886,
-       "source": "https://github.com/sst/models.dev/commit/007b3060b0ad",
-       "valid_from": "2026-11-24T17:15:35Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-1-flash-economy-261017": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.0024,
-       "input": 0.11977,
-       "output": 0.47909,
-       "source": "https://github.com/sst/models.dev/commit/007b3060b0ad",
-       "valid_from": "2026-11-24T17:15:35Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-flash-ga-260731": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.01484,
-       "input": 0.4453,
-       "output": 1.3359,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "deepseek-v4-pro-ga-260813": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.04453,
-       "input": 1.3359,
-       "output": 4.00771,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
    "doubao-seed-1-6-251015": {
     "standard": [
      {
@@ -56933,66 +56396,6 @@
        "output": 0.53966,
        "source": "https://github.com/sst/models.dev/commit/637d7cfaab12",
        "valid_from": "2026-11-28T17:33:40Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm-5-2-260617": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.29687,
-       "input": 1.18747,
-       "output": 4.15615,
-       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
-       "valid_from": "2026-09-02T18:53:25Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm-5-3-flash-260828": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.03414,
-       "input": 0.11875,
-       "output": 0.41563,
-       "source": "https://github.com/sst/models.dev/commit/2db949bf037d",
-       "valid_from": "2026-09-17T00:17:18Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "glm-5-4-261123": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.29952,
-       "input": 1.19808,
-       "output": 4.19328,
-       "source": "https://github.com/sst/models.dev/commit/51ec7ce644df",
-       "valid_from": "2026-12-03T20:56:52Z",
-       "valid_from_basis": "models.dev commit"
-      },
-      "start": null
-     }
-    ]
-   },
-   "kimi-k3-1-pro-261024": {
-    "standard": [
-     {
-      "rates": {
-       "cache_read": 0.19463,
-       "input": 1.94631,
-       "output": 10.18071,
-       "source": "https://github.com/sst/models.dev/commit/007b3060b0ad",
-       "valid_from": "2026-11-24T17:15:35Z",
        "valid_from_basis": "models.dev commit"
       },
       "start": null
@@ -60772,25 +60175,6 @@
     },
     "valid_from": "2026-08-16T16:00:00Z",
     "weekdays_only": true
-   },
-   {
-    "models": "^deepseek-v4-1-flash",
-    "note": "Volcengine Ark's pricing page, under standard online inference: \"deepseek-v4.1-flash\n模型高峰、空闲时段如下。实际费用以请求完成时间对应的计费时段为准。高峰时段：北京时间周一至周五\n09:00–12:00、14:00–18:00。空闲时段：除上述高峰时段外，其余均为空闲时段。\" Peak prices are twice the\noff-peak ones (deepseek-v4-1-flash 1.00 and 2.00 yuan input, 4.00 and 8.00 output), and no\nholiday is excepted. Every copy of the page model-prices archived states it, from the first\non 2026-11-12T05:19:22Z; no earlier copy is archived.",
-    "peak_hours_utc": [
-     [
-      "01:00",
-      "04:00"
-     ],
-     [
-      "06:00",
-      "10:00"
-     ]
-    ],
-    "peak_multiplier": 2.0,
-    "provider": "volcengine",
-    "source": "https://www.volcengine.com/docs/82379/1544106",
-    "valid_from": "2026-11-12T05:19:22Z",
-    "weekdays_only": true
    }
   ]
  },
@@ -60860,10 +60244,6 @@
    "claude-opus-4-6-20260205": "removed",
    "claude-sonnet-4-20250514": "removed",
    "claude-sonnet-4-5-20250929": "removed"
-  },
-  "arcee": {
-   "deepseek/deepseek-v4-pro": "deprecated",
-   "thinkingmachines/inkling-small": "deprecated"
   },
   "bailing": {
    "Ling-1T": "removed",
@@ -60945,7 +60325,6 @@
    "devstral-medium-latest": "removed",
    "devstral-small-2505": "removed",
    "devstral-small-2507": "removed",
-   "glm-5-2": "removed",
    "labs-devstral-small-2512": "removed",
    "labs-leanstral-1-5-1": "removed",
    "magistral-medium-latest": "deprecated",
@@ -60964,8 +60343,7 @@
    "open-mixtral-8x22b": "removed",
    "open-mixtral-8x7b": "removed",
    "pixtral-12b": "removed",
-   "pixtral-large-latest": "removed",
-   "zai-glm-5-2": "removed"
+   "pixtral-large-latest": "removed"
   },
   "moonshotai": {
    "kimi-k2-0711-preview": "removed",
@@ -61043,9 +60421,6 @@
   "poolside": {
    "poolside/laguna-xs.2": "removed"
   },
-  "sensenova": {
-   "deepseek-v4.1-flash": "removed"
-  },
   "stepfun-ai": {
    "step-1-32k": "removed",
    "step-2-16k": "removed"
@@ -61113,5 +60488,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-10T18:14:04Z"
+ "updated_at": "2026-12-10T18:16:45Z"
 }
