@@ -69,7 +69,7 @@
    "sarvam-105b": "sarvam-105b-conversations"
   },
   "thinkingmachines": {
-   "inkling": "thinkingmachines/Inkling:peft:262144:sampling-nvfp4",
+   "inkling": "thinkingmachines/Inkling",
    "inkling-2-mini": "thinkingmachines/Inkling-2-Mini",
    "inkling-2-small": "thinkingmachines/Inkling-2-Small",
    "inkling-small": "thinkingmachines/Inkling-Small"
@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "376b7102be4c43b02659e125257b7aa37697e026",
-  "committed_at": "2026-12-09T17:27:27Z",
+  "commit": "01954815d2c9ae37946d9bdaf56877cd82d2835e",
+  "committed_at": "2026-12-10T15:03:02Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -61467,7 +61467,9 @@
   },
   "thinkingmachines": {
    "thinkingmachines/Inkling": "deprecated",
-   "thinkingmachines/Inkling:peft:262144": "deprecated"
+   "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4": "deprecated",
+   "thinkingmachines/Inkling:peft:262144": "deprecated",
+   "thinkingmachines/Inkling:peft:262144:sampling-nvfp4": "deprecated"
   },
   "upstage": {
    "solar-mini": "removed"
@@ -61521,5 +61523,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-09T17:30:36Z"
+ "updated_at": "2026-12-10T15:04:42Z"
 }
