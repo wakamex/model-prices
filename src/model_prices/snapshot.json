@@ -114,9 +114,6 @@
  "models_dev": {
   "commit": "1a33e82ecffbaff13547488df5ca126a86463412",
   "committed_at": "2026-12-10T17:37:40Z",
-  "held": {
-   "tencent-tokenhub": "2026-12-10T15:03:02Z"
-  },
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -55301,6 +55298,22 @@
      }
     ]
    },
+   "deepseek-v4.1-flash-economy": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.002393,
+       "cache_write_1h_multiple": 2.0,
+       "input": 0.119661,
+       "output": 0.478644,
+       "source": "https://github.com/sst/models.dev/commit/bd44ceb7dacf",
+       "valid_from": "2026-12-10T17:31:12Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "deepseek/deepseek-flash": {
     "standard": [
      {
@@ -61594,5 +61607,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-10T17:40:13Z"
+ "updated_at": "2026-12-10T17:40:20Z"
 }

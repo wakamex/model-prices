@@ -71,9 +71,7 @@
    "glm-4.6v-flash": "glm-4.6v-flashx"
   }
  },
- "held": {
-  "tencent-tokenhub": "2026-12-10T15:03:02Z"
- },
+ "held": {},
  "links": {
   "anthropic": {
    "claude-3-5-haiku-latest": "claude-3-5-haiku-20241022",
@@ -13638,6 +13636,17 @@
      "valid_from": "2026-11-24T17:43:38Z"
     }
    ],
+   "deepseek-v4.1-flash-economy": [
+    {
+     "commit": "bd44ceb7dacf",
+     "rates": {
+      "cache_read": 0.002393,
+      "input": 0.119661,
+      "output": 0.478644
+     },
+     "valid_from": "2026-12-10T17:31:12Z"
+    }
+   ],
    "deepseek/deepseek-flash": [
     {
      "commit": "5b491f5ed010",
@@ -17429,6 +17438,54 @@
     ]
    },
    "deepseek-v4.1-flash-1017": {
+    "multipliers": [
+     {
+      "factor": 2,
+      "when": {
+       "any": [
+        {
+         "all": [
+          {
+           "utc_hours": {
+            "gte": "01:00"
+           }
+          },
+          {
+           "utc_hours": {
+            "lt": "04:00"
+           }
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "utc_hours": {
+            "gte": "06:00"
+           }
+          },
+          {
+           "utc_hours": {
+            "lt": "10:00"
+           }
+          }
+         ]
+        }
+       ],
+       "utc_days": {
+        "in": [
+         "mon",
+         "tue",
+         "wed",
+         "thu",
+         "fri"
+        ]
+       }
+      }
+     }
+    ]
+   },
+   "deepseek-v4.1-flash-economy": {
     "multipliers": [
      {
       "factor": 2,
