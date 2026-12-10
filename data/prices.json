@@ -71,7 +71,9 @@
    "glm-4.6v-flash": "glm-4.6v-flashx"
   }
  },
- "held": {},
+ "held": {
+  "tencent-tokenhub": "2026-12-10T15:03:02Z"
+ },
  "links": {
   "anthropic": {
    "claude-3-5-haiku-latest": "claude-3-5-haiku-20241022",
@@ -6922,6 +6924,26 @@
      },
      "scheduled": true,
      "valid_from": "2027-01-01T00:00:00Z"
+    }
+   ],
+   "gemini-transcribe-1": [
+    {
+     "commit": "a0cc2c1f925f",
+     "rates": {
+      "input": 1.25,
+      "output": 7.5
+     },
+     "valid_from": "2026-12-10T17:33:13Z"
+    }
+   ],
+   "gemini-transcribe-live-1": [
+    {
+     "commit": "a0cc2c1f925f",
+     "rates": {
+      "input": 2.5,
+      "output": 15.0
+     },
+     "valid_from": "2026-12-10T17:33:13Z"
     }
    ],
    "gemma-3-12b-it": [
@@ -17721,8 +17743,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "01954815d2c9ae37946d9bdaf56877cd82d2835e",
- "source_committed_at": "2026-12-10T15:03:02Z",
+ "source_commit": "1a33e82ecffbaff13547488df5ca126a86463412",
+ "source_committed_at": "2026-12-10T17:37:40Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

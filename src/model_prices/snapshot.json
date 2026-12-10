@@ -112,8 +112,11 @@
   }
  ],
  "models_dev": {
-  "commit": "01954815d2c9ae37946d9bdaf56877cd82d2835e",
-  "committed_at": "2026-12-10T15:03:02Z",
+  "commit": "1a33e82ecffbaff13547488df5ca126a86463412",
+  "committed_at": "2026-12-10T17:37:40Z",
+  "held": {
+   "tencent-tokenhub": "2026-12-10T15:03:02Z"
+  },
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -25739,6 +25742,16 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-10T17:30:19Z"
+     },
+     {
+      "rates": {
+       "input": 1.25,
+       "output": 7.5,
+       "source": "https://github.com/sst/models.dev/commit/a0cc2c1f925f",
+       "valid_from": "2026-12-10T17:33:13Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-10T17:33:13Z"
      }
     ]
    },
@@ -25763,6 +25776,16 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-10T17:30:19Z"
+     },
+     {
+      "rates": {
+       "input": 2.5,
+       "output": 15.0,
+       "source": "https://github.com/sst/models.dev/commit/a0cc2c1f925f",
+       "valid_from": "2026-12-10T17:33:13Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-10T17:33:13Z"
      }
     ]
    },
@@ -61571,5 +61594,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-10T17:30:59Z"
+ "updated_at": "2026-12-10T17:40:13Z"
 }
