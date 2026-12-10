@@ -50,11 +50,14 @@ TRACKED_PROVIDERS = (
 # tracked for Amazon's own Nova models, which it sells.
 # Providers that also sell other labs' models track only their own: Amazon's Nova models on
 # Bedrock, Alibaba's Qwen, QwQ, QVQ, embedding and decision models on Model Studio, which also
-# serves GLM, Kimi, DeepSeek and MindLab models, and Thinking Machines' Inkling models on
-# Tinker, which also serves Qwen, Kimi, GLM and DeepSeek models.
+# serves GLM, Kimi, DeepSeek and MindLab models, Thinking Machines' Inkling models on
+# Tinker, which also serves Qwen, Kimi, GLM and DeepSeek models, and Tencent's Hunyuan and
+# Kinfra models on TokenHub, which also serves DeepSeek, GLM, Kimi, MiMo, MiniMax and StepFun
+# models.
 TRACKED_MODELS = {"amazon-bedrock": re.compile(r"(^|\.)amazon\.nova-"),
                   "alibaba": re.compile(r"^(qwen|qwq-|qvq-|text-embedding-|decision-model$)"),
-                  "thinkingmachines": re.compile(r"^thinkingmachines/")}
+                  "thinkingmachines": re.compile(r"^thinkingmachines/"),
+                  "tencent-tokenhub": re.compile(r"^(hy|hunyuan-|kinfra-)")}
 # Models billed other than per token, which models.dev records at $0 per token: Google's
 # Lyria music models cost a fixed price per generated song.
 UNPRICED_MODELS = {"google": re.compile(r"^lyria-")}

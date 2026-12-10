@@ -1,6 +1,6 @@
 # Audience
 
-- model-prices is for general users, so coverage should match what people use, not what the maintainer's own logs contain. Track every lab that sells its own models through an API or a subscription, and do not defer a provider because local usage data shows no calls to it. A subscription is covered by its plan prices in `data/plans.toml`, for every plan the lab sells to individuals and teams, and by an estimate in `data/estimates.toml` for a model sold only in a subscription. Local usage is evidence of a gap, never evidence that a provider is unneeded.
+- model-prices is for general users, so coverage should match what people use, not what the maintainer's own logs contain. Track every lab that sells its own models through an API or a subscription, and do not defer a provider because local usage data shows no calls to it. A lab that also resells other labs' models is tracked for its own models only, which `TRACKED_MODELS` in `backfill.py` names by pattern. This needs no decision from the maintainer: when a provider is found serving another lab's model, add the provider there or narrow its pattern, rather than writing a correction or rule for the resold model. A subscription is covered by its plan prices in `data/plans.toml`, for every plan the lab sells to individuals and teams, and by an estimate in `data/estimates.toml` for a model sold only in a subscription. Local usage is evidence of a gap, never evidence that a provider is unneeded.
 
 # Price sources
 
