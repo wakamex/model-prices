@@ -2232,6 +2232,26 @@
      "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
      "valid_from": "2026-10-10T20:14:52Z"
     }
+   ],
+   "gemini-transcribe-1": [
+    {
+     "rates": {
+      "input": 1.25,
+      "output": 7.5
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-10T17:30:19Z"
+    }
+   ],
+   "gemini-transcribe-live-1": [
+    {
+     "rates": {
+      "input": 2.5,
+      "output": 15.0
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-10T17:30:19Z"
+    }
    ]
   },
   "inception": {

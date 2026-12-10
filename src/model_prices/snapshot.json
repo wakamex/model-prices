@@ -25718,6 +25718,54 @@
      }
     ]
    },
+   "gemini-transcribe-1": {
+    "standard": [
+     {
+      "rates": {
+       "input": 1.25,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-10T17:27:25Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 1.25,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-10T17:30:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-10T17:30:19Z"
+     }
+    ]
+   },
+   "gemini-transcribe-live-1": {
+    "standard": [
+     {
+      "rates": {
+       "input": 2.5,
+       "output": 15.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-10T17:27:25Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 2.5,
+       "output": 15.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-10T17:30:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-10T17:30:19Z"
+     }
+    ]
+   },
    "gemma-3-12b-it": {
     "standard": [
      {
@@ -61523,5 +61571,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-10T15:04:42Z"
+ "updated_at": "2026-12-10T17:30:59Z"
 }
