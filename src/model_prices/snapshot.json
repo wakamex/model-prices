@@ -55588,6 +55588,58 @@
      }
     ]
    },
+   "thinkingmachines/Inkling-2-Mini-Base": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+       "valid_from": "2026-12-11T22:41:33Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+       "valid_from": "2026-12-11T22:44:12Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T22:44:12Z"
+     }
+    ]
+   },
+   "thinkingmachines/Inkling-2-Mini-Base:peft:262144": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+       "valid_from": "2026-12-11T22:41:33Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+       "valid_from": "2026-12-11T22:44:12Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T22:44:12Z"
+     }
+    ]
+   },
    "thinkingmachines/Inkling-2-Mini:peft:262144": {
     "standard": [
      {
@@ -60946,5 +60998,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-11T19:27:49Z"
+ "updated_at": "2026-12-11T22:44:49Z"
 }

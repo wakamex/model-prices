@@ -3211,6 +3211,28 @@
      "valid_from": "2026-11-20T20:49:24Z"
     }
    ],
+   "thinkingmachines/Inkling-2-Mini-Base": [
+    {
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.5
+     },
+     "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+     "valid_from": "2026-12-11T22:44:12Z"
+    }
+   ],
+   "thinkingmachines/Inkling-2-Mini-Base:peft:262144": [
+    {
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.5
+     },
+     "source": "https://tinker-docs.thinkingmachines.ai/tinker/models/models_and_pricing/index.md",
+     "valid_from": "2026-12-11T22:44:12Z"
+    }
+   ],
    "thinkingmachines/Inkling-2-Mini:peft:262144": [
     {
      "rates": {
