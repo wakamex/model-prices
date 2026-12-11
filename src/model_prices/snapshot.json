@@ -50027,6 +50027,336 @@
      }
     ]
    },
+   "gpt-6.3-astra": {
+    "batch": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.4,
+         "cache_write": 10.0,
+         "input": 8.0,
+         "output": 30.0
+        }
+       ],
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2024-04-15T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.4,
+         "cache_write": 10.0,
+         "input": 8.0,
+         "output": 30.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-06-24T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 4.0,
+       "output": 20.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.4,
+         "cache_write": 10.0,
+         "input": 8.0,
+         "output": 30.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:00Z"
+     }
+    ],
+    "fast": [
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-06-24T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:00Z"
+     }
+    ],
+    "priority": [
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-06-24T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:00Z"
+     }
+    ],
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 8.0,
+       "output": 40.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.8,
+         "cache_write": 20.0,
+         "input": 16.0,
+         "output": 60.0
+        }
+       ],
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 8.0,
+       "output": 40.0,
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.8,
+         "cache_write": 20.0,
+         "input": 16.0,
+         "output": 60.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-06-24T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 8.0,
+       "output": 40.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.8,
+         "cache_write": 20.0,
+         "input": 16.0,
+         "output": 60.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:00Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:00Z"
+     }
+    ]
+   },
    "gpt-audio": {
     "standard": [
      {
@@ -60488,5 +60818,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-11T04:47:29Z"
+ "updated_at": "2026-12-11T19:18:40Z"
 }

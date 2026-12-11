@@ -2795,6 +2795,74 @@
      "valid_from": "2026-10-26T18:33:15Z"
     }
    ],
+   "gpt-6.3-astra": [
+    {
+     "rates": {
+      "cache_read": 0.4,
+      "cache_write": 10.0,
+      "input": 8.0,
+      "modes": {
+       "batch": {
+        "cache_read": 0.2,
+        "cache_write": 5.0,
+        "input": 4.0,
+        "output": 20.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.4,
+          "cache_write": 10.0,
+          "input": 8.0,
+          "output": 30.0
+         }
+        ]
+       },
+       "fast": {
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 80.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 1.6,
+          "cache_write": 40.0,
+          "input": 32.0,
+          "output": 120.0
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 80.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 1.6,
+          "cache_write": 40.0,
+          "input": 32.0,
+          "output": 120.0
+         }
+        ]
+       }
+      },
+      "output": 40.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 60.0
+       }
+      ]
+     },
+     "source": "https://developers.openai.com/api/docs/pricing.md",
+     "valid_from": "2026-12-11T19:18:00Z"
+    }
+   ],
    "gpt-image-1-mini": [
     {
      "rates": {

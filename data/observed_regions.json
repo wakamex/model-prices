@@ -457,6 +457,19 @@
      "valid_from": "2026-11-17T18:08:21Z"
     }
    ],
+   "gpt-6.3-astra": [
+    {
+     "regions": {
+      "au": 1.1,
+      "eu": 1.1,
+      "in": 1.1,
+      "jp": 1.1,
+      "us": 1.1
+     },
+     "source": "https://developers.openai.com/api/docs/guides/data-residency.md",
+     "valid_from": "2026-12-11T19:18:00Z"
+    }
+   ],
    "gpt-image-2": [
     {
      "regions": {
