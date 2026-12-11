@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "abff010847a7658841dd122a4f2c1805f89f5831",
-  "committed_at": "2026-12-10T17:57:00Z",
+  "commit": "202f7fad674743e2a07c4e46d3f2fab8903e8688",
+  "committed_at": "2026-12-11T04:45:56Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -47897,7 +47897,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48105,7 +48105,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48313,7 +48313,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48521,7 +48521,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49131,7 +49131,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49339,7 +49339,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49547,7 +49547,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49755,7 +49755,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://github.com/sst/models.dev/commit/a12a641a9ac6",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -60488,5 +60488,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-10T18:16:45Z"
+ "updated_at": "2026-12-11T04:47:29Z"
 }
