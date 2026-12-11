@@ -47722,7 +47722,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -47736,7 +47736,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -47930,7 +47930,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -47944,7 +47944,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -48138,7 +48138,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48152,7 +48152,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -48346,7 +48346,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48360,7 +48360,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -48509,11 +48509,11 @@
        "valid_from_basis": "documented"
       },
       "recorded": {
-       "cache_read": 1.2,
-       "cache_write": 30.0,
+       "cache_read": 2.4,
+       "cache_write": 60.0,
        "cache_write_1h_multiple": 2.5,
-       "input": 24.0,
-       "output": 120.0,
+       "input": 48.0,
+       "output": 240.0,
        "regions": {
         "au": 1.1,
         "eu": 1.1,
@@ -48525,10 +48525,10 @@
        "tiers": [
         {
          "above": 272000,
-         "cache_read": 2.4,
-         "cache_write": 60.0,
-         "input": 48.0,
-         "output": 180.0
+         "cache_read": 4.8,
+         "cache_write": 120.0,
+         "input": 96.0,
+         "output": 360.0
         }
        ],
        "tools": {
@@ -48554,7 +48554,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48568,7 +48568,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -48956,7 +48956,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -48970,7 +48970,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -49164,7 +49164,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49178,7 +49178,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -49372,7 +49372,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49386,7 +49386,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -49580,7 +49580,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49594,7 +49594,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -49743,11 +49743,11 @@
        "valid_from_basis": "documented"
       },
       "recorded": {
-       "cache_read": 0.3,
-       "cache_write": 7.5,
+       "cache_read": 0.6,
+       "cache_write": 15.0,
        "cache_write_1h_multiple": 2.5,
-       "input": 6.0,
-       "output": 30.0,
+       "input": 12.0,
+       "output": 60.0,
        "regions": {
         "au": 1.1,
         "eu": 1.1,
@@ -49759,10 +49759,10 @@
        "tiers": [
         {
          "above": 272000,
-         "cache_read": 0.6,
-         "cache_write": 15.0,
-         "input": 12.0,
-         "output": 45.0
+         "cache_read": 1.2,
+         "cache_write": 30.0,
+         "input": 24.0,
+         "output": 90.0
         }
        ],
        "tools": {
@@ -49788,7 +49788,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/202f7fad6747",
        "tiers": [
         {
          "above": 272000,
@@ -49802,7 +49802,7 @@
         "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2027-03-01T08:00:00Z",
+       "valid_from": "2027-03-01T00:00:00Z",
        "valid_from_basis": "scheduled"
       },
       "start": "2027-03-01T08:00:00Z"
@@ -50111,6 +50111,38 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T19:18:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 4.0,
+       "output": 20.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.4,
+         "cache_write": 10.0,
+         "input": 8.0,
+         "output": 30.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:30Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:30Z"
      }
     ],
     "fast": [
@@ -50192,6 +50224,38 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T19:18:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:30Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:30Z"
      }
     ],
     "priority": [
@@ -50273,6 +50337,38 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T19:18:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:30Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:30Z"
      }
     ],
     "standard": [
@@ -50354,6 +50450,38 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T19:18:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 8.0,
+       "output": 40.0,
+       "regions": {
+        "au": 1.1,
+        "eu": 1.1,
+        "in": 1.1,
+        "jp": 1.1,
+        "us": 1.1
+       },
+       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.8,
+         "cache_write": 20.0,
+         "input": 16.0,
+         "output": 60.0
+        }
+       ],
+       "tools": {
+        "web_search_preview": 10.0
+       },
+       "valid_from": "2026-12-11T19:18:30Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-11T19:18:30Z"
      }
     ]
    },
@@ -60818,5 +60946,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-11T19:18:40Z"
+ "updated_at": "2026-12-11T19:27:49Z"
 }
