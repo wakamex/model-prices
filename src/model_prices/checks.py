@@ -1801,7 +1801,9 @@ def tool_prices(provider: str, page: str) -> dict[str, set[float]]:
         "alibaba": [("web_search", r"(?:Fee per 1,000 calls for the web search tool|The fee per 1,000 calls is as follows|The fee for every 1,000 calls is|Web search tool fee per 1,000 calls):\s*(?:- )?(?:For the )?China[^$]*\$[0-9.]+\.?\s*(?:- )?(?:For the )?Singapore region: \$([0-9]+(?:\.[0-9]+)?)"
                                   r"|agent、agent\\?_max、web\\?_search\s+Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s"
                                   # Since 2026-12-08 each row names its deployment scope.
-                                  r"|agent、agent\\?_max、web\\?_search\s+International deployment scope: Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s")],
+                                  r"|agent、agent\\?_max、web\\?_search\s+International deployment scope: Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s"
+                                  # Since 2026-12-11 the tools are listed as `agent`, `agent_max`, `web_search`.
+                                  r"|`agent`, `agent_max`, `web_search`\s+International deployment scope: Singapore\s+\$([0-9]+(?:\.[0-9]+)?)\s")],
     }[provider]
     found = {}
     for tool, pattern in patterns:
