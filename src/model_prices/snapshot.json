@@ -71,6 +71,7 @@
   "thinkingmachines": {
    "inkling": "thinkingmachines/Inkling",
    "inkling-2-mini": "thinkingmachines/Inkling-2-Mini",
+   "inkling-2-mini-base": "thinkingmachines/Inkling-2-Mini-Base",
    "inkling-2-small": "thinkingmachines/Inkling-2-Small",
    "inkling-small": "thinkingmachines/Inkling-Small"
   },
@@ -112,8 +113,8 @@
   }
  ],
  "models_dev": {
-  "commit": "b73d94632480f2819a9c61cf9e62751a1480e369",
-  "committed_at": "2026-12-11T23:43:13Z",
+  "commit": "7d8b4ab993ac610a33f011a721fc11622c7ec76d",
+  "committed_at": "2026-12-12T04:22:41Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -55959,6 +55960,17 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T22:44:12Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://github.com/sst/models.dev/commit/7d8b4ab993ac",
+       "valid_from": "2026-12-12T04:22:41Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-12T04:22:41Z"
      }
     ]
    },
@@ -55985,6 +55997,17 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-11T22:44:12Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.5,
+       "source": "https://github.com/sst/models.dev/commit/7d8b4ab993ac",
+       "valid_from": "2026-12-12T04:22:41Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-12T04:22:41Z"
      }
     ]
    },
@@ -61346,5 +61369,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-12T00:14:58Z"
+ "updated_at": "2026-12-12T04:24:27Z"
 }

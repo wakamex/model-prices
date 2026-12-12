@@ -44,6 +44,7 @@
   "thinkingmachines": {
    "inkling": "thinkingmachines/Inkling",
    "inkling-2-mini": "thinkingmachines/Inkling-2-Mini",
+   "inkling-2-mini-base": "thinkingmachines/Inkling-2-Mini-Base",
    "inkling-2-small": "thinkingmachines/Inkling-2-Small",
    "inkling-small": "thinkingmachines/Inkling-Small"
   },
@@ -13583,6 +13584,28 @@
      "valid_from": "2026-11-24T17:25:25Z"
     }
    ],
+   "thinkingmachines/Inkling-2-Mini-Base": [
+    {
+     "commit": "7d8b4ab993ac",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.5
+     },
+     "valid_from": "2026-12-12T04:22:41Z"
+    }
+   ],
+   "thinkingmachines/Inkling-2-Mini-Base:peft:262144": [
+    {
+     "commit": "7d8b4ab993ac",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.5
+     },
+     "valid_from": "2026-12-12T04:22:41Z"
+    }
+   ],
    "thinkingmachines/Inkling-2-Mini:peft:262144": [
     {
      "commit": "056a5f0b82eb",
@@ -16769,8 +16792,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "b73d94632480f2819a9c61cf9e62751a1480e369",
- "source_committed_at": "2026-12-11T23:43:13Z",
+ "source_commit": "7d8b4ab993ac610a33f011a721fc11622c7ec76d",
+ "source_committed_at": "2026-12-12T04:22:41Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
