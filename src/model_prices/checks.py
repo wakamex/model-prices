@@ -2018,6 +2018,10 @@ def rewritten_history(candidate: dict, published: dict, providers: set[str] | No
                     new, old = _rates_at(timeline, at), _rates_at(before, at)
                     if new is None or old is None or "models.dev/commit/" not in new.get("source", ""):
                         continue
+                    # Before both prices began, as before a model's release, each only carries its
+                    # earliest price back, and no past price is recorded to change.
+                    if min(new.get("valid_from") or "", old.get("valid_from") or "") > at:
+                        continue
                     # A modality price equal to the plain price costs the same listed or not.
                     new, old = canonical_rates(new), canonical_rates(old)
                     if ({k: v for k, v in new.items() if k not in _PROVENANCE} != {

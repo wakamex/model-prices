@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "202f7fad674743e2a07c4e46d3f2fab8903e8688",
-  "committed_at": "2026-12-11T04:45:56Z",
+  "commit": "b73d94632480f2819a9c61cf9e62751a1480e369",
+  "committed_at": "2026-12-11T23:43:13Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -22900,6 +22900,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
+       "cache_write": 0.0,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "flex": [
@@ -22948,6 +22963,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
+       "cache_write": 2.5,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "priority": [
@@ -22996,6 +23026,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.36,
+       "cache_write": 9.0,
+       "input": 7.2,
+       "output": 36.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "standard": [
@@ -23065,6 +23110,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ]
    },
@@ -23129,6 +23189,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
+       "cache_write": 0.0,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "flex": [
@@ -23195,6 +23270,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
+       "cache_write": 2.5,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "priority": [
@@ -23261,6 +23351,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.36,
+       "cache_write": 9.0,
+       "input": 7.2,
+       "output": 36.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "standard": [
@@ -23327,6 +23432,21 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ]
    },
@@ -23363,6 +23483,21 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "cache_write": 0.0,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "flex": [
@@ -23393,6 +23528,21 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "cache_write": 0.9375,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "priority": [
@@ -23423,6 +23573,21 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.135,
+       "cache_write": 3.375,
+       "input": 2.7,
+       "output": 13.5,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "standard": [
@@ -23453,10 +23618,60 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "cache_write": 1.875,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ]
    },
    "gemini-4-live": {
+    "batch": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.375,
+       "modalities": {
+        "audio": {
+         "input": 1.5,
+         "output": 6.0
+        },
+        "image": {
+         "input": 0.5
+        },
+        "text": {
+         "input": 0.375,
+         "output": 2.25
+        },
+        "video": {
+         "input": 0.5
+        }
+       },
+       "output": 2.25,
+       "source": "https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "start": "2027-01-12T00:00:00Z"
+     }
+    ],
     "standard": [
      {
       "rates": {
@@ -23548,6 +23763,22 @@
     ]
    },
    "gemini-4-live-translate": {
+    "batch": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 1.75,
+       "output": 10.5,
+       "source": "https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes",
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "start": "2027-01-12T00:00:00Z"
+     }
+    ],
     "standard": [
      {
       "rates": {
@@ -23618,6 +23849,21 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "cache_write": 0.0,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "flex": [
@@ -23662,6 +23908,21 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "cache_write": 1.875,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "priority": [
@@ -23706,6 +23967,21 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.27,
+       "cache_write": 6.75,
+       "input": 5.4,
+       "output": 27.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ],
     "standard": [
@@ -23750,6 +24026,21 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.15,
+       "cache_write": 3.75,
+       "input": 3.0,
+       "output": 15.0,
+       "source": "https://github.com/sst/models.dev/commit/a804b351d0f0",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2027-01-12T00:00:00Z",
+       "valid_from_basis": "scheduled"
+      },
+      "start": "2027-01-12T00:00:00Z"
      }
     ]
    },
@@ -32439,6 +32730,7 @@
        "output": 5.0,
        "source": "https://github.com/sst/models.dev/commit/e65dec17daf9",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-10-14T16:50:11Z",
@@ -32468,6 +32760,7 @@
        "output": 10.0,
        "source": "https://github.com/sst/models.dev/commit/e65dec17daf9",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-10-14T16:50:11Z",
@@ -33244,6 +33537,7 @@
        "output": 10.0,
        "source": "https://github.com/sst/models.dev/commit/efd88a768e7f",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-10-20T00:05:42Z",
@@ -33689,6 +33983,7 @@
        "output": 5.0,
        "source": "https://github.com/sst/models.dev/commit/812f6c4af7a1",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-11-17T02:24:14Z",
@@ -33718,6 +34013,7 @@
        "output": 10.0,
        "source": "https://github.com/sst/models.dev/commit/812f6c4af7a1",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-11-17T02:24:14Z",
@@ -33753,6 +34049,7 @@
        "output": 5.0,
        "source": "https://github.com/sst/models.dev/commit/a9963d76a85c",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-12-05T03:47:48Z",
@@ -33782,6 +34079,7 @@
        "output": 10.0,
        "source": "https://github.com/sst/models.dev/commit/a9963d76a85c",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-12-05T03:47:48Z",
@@ -33817,6 +34115,7 @@
        "output": 1.0,
        "source": "https://github.com/sst/models.dev/commit/812f6c4af7a1",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-11-17T02:24:14Z",
@@ -33846,6 +34145,7 @@
        "output": 2.0,
        "source": "https://github.com/sst/models.dev/commit/812f6c4af7a1",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-11-17T02:24:14Z",
@@ -34259,6 +34559,7 @@
        "output": 7.0,
        "source": "https://github.com/sst/models.dev/commit/949f9b9909dc",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-01-14T19:25:43Z",
@@ -34288,6 +34589,7 @@
        "output": 14.0,
        "source": "https://github.com/sst/models.dev/commit/949f9b9909dc",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-01-14T19:25:43Z",
@@ -34681,6 +34983,7 @@
        "output": 7.0,
        "source": "https://github.com/sst/models.dev/commit/4aa17d26cb3c",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-02-12T18:24:43Z",
@@ -34710,6 +35013,7 @@
        "output": 14.0,
        "source": "https://github.com/sst/models.dev/commit/4aa17d26cb3c",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-02-12T18:24:43Z",
@@ -34745,6 +35049,7 @@
        "output": 7.0,
        "source": "https://github.com/sst/models.dev/commit/92aa44ec00d9",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-03-13T19:18:41Z",
@@ -34774,6 +35079,7 @@
        "output": 14.0,
        "source": "https://github.com/sst/models.dev/commit/92aa44ec00d9",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-03-13T19:18:41Z",
@@ -37876,6 +38182,7 @@
        "output": 37.5,
        "source": "https://developers.openai.com/api/docs/pricing.md",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-10-20T23:55:24Z",
@@ -37905,6 +38212,7 @@
        "output": 75.0,
        "source": "https://developers.openai.com/api/docs/pricing.md",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-10-20T23:55:24Z",
@@ -43805,6 +44113,7 @@
        "output": 50.0,
        "source": "https://developers.openai.com/api/docs/pricing.md",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-11-06T14:15:52Z",
@@ -43904,6 +44213,7 @@
        "output": 100.0,
        "source": "https://developers.openai.com/api/docs/pricing.md",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-11-06T14:15:52Z",
@@ -44796,6 +45106,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-10-31T06:24:52Z",
@@ -44845,6 +45156,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-10-31T06:24:52Z",
@@ -50040,29 +50352,7 @@
        "cache_write_1h_multiple": 2.5,
        "input": 4.0,
        "output": 20.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
-       "tiers": [
-        {
-         "above": 272000,
-         "cache_read": 0.4,
-         "cache_write": 10.0,
-         "input": 8.0,
-         "output": 30.0
-        }
-       ],
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
-      },
-      "start": "2024-04-15T00:00:00Z"
-     },
-     {
-      "rates": {
-       "cache_read": 0.2,
-       "cache_write": 5.0,
-       "cache_write_1h_multiple": 2.5,
-       "input": 4.0,
-       "output": 20.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50073,10 +50363,36 @@
         }
        ],
        "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2024-04-15T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "cache_write": 5.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.4,
+         "cache_write": 10.0,
+         "input": 8.0,
+         "output": 30.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2025-06-24T00:00:00Z"
      },
@@ -50094,7 +50410,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50105,10 +50421,11 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-11T19:18:00Z"
      },
@@ -50137,6 +50454,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-12-11T19:18:30Z",
@@ -50153,29 +50471,7 @@
        "cache_write_1h_multiple": 2.5,
        "input": 16.0,
        "output": 80.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
-       "tiers": [
-        {
-         "above": 272000,
-         "cache_read": 1.6,
-         "cache_write": 40.0,
-         "input": 32.0,
-         "output": 120.0
-        }
-       ],
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.8,
-       "cache_write": 20.0,
-       "cache_write_1h_multiple": 2.5,
-       "input": 16.0,
-       "output": 80.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50186,10 +50482,36 @@
         }
        ],
        "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2025-06-24T00:00:00Z"
      },
@@ -50207,7 +50529,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50218,10 +50540,11 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-11T19:18:00Z"
      },
@@ -50250,6 +50573,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-12-11T19:18:30Z",
@@ -50266,29 +50590,7 @@
        "cache_write_1h_multiple": 2.5,
        "input": 16.0,
        "output": 80.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
-       "tiers": [
-        {
-         "above": 272000,
-         "cache_read": 1.6,
-         "cache_write": 40.0,
-         "input": 32.0,
-         "output": 120.0
-        }
-       ],
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.8,
-       "cache_write": 20.0,
-       "cache_write_1h_multiple": 2.5,
-       "input": 16.0,
-       "output": 80.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50299,10 +50601,36 @@
         }
        ],
        "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.8,
+       "cache_write": 20.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 16.0,
+       "output": 80.0,
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 1.6,
+         "cache_write": 40.0,
+         "input": 32.0,
+         "output": 120.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2025-06-24T00:00:00Z"
      },
@@ -50320,7 +50648,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50331,10 +50659,11 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-11T19:18:00Z"
      },
@@ -50363,6 +50692,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-12-11T19:18:30Z",
@@ -50379,29 +50709,7 @@
        "cache_write_1h_multiple": 2.5,
        "input": 8.0,
        "output": 40.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
-       "tiers": [
-        {
-         "above": 272000,
-         "cache_read": 0.8,
-         "cache_write": 20.0,
-         "input": 16.0,
-         "output": 60.0
-        }
-       ],
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
-      },
-      "start": null
-     },
-     {
-      "rates": {
-       "cache_read": 0.4,
-       "cache_write": 10.0,
-       "cache_write_1h_multiple": 2.5,
-       "input": 8.0,
-       "output": 40.0,
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50412,10 +50720,36 @@
         }
        ],
        "tools": {
+        "web_search": 10.0
+       },
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.4,
+       "cache_write": 10.0,
+       "cache_write_1h_multiple": 2.5,
+       "input": 8.0,
+       "output": 40.0,
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
+       "tiers": [
+        {
+         "above": 272000,
+         "cache_read": 0.8,
+         "cache_write": 20.0,
+         "input": 16.0,
+         "output": 60.0
+        }
+       ],
+       "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2025-06-24T00:00:00Z"
      },
@@ -50433,7 +50767,7 @@
         "jp": 1.1,
         "us": 1.1
        },
-       "source": "https://developers.openai.com/api/docs/pricing.md",
+       "source": "https://github.com/sst/models.dev/commit/0ace32995e9e",
        "tiers": [
         {
          "above": 272000,
@@ -50444,10 +50778,11 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
-       "valid_from": "2026-12-11T19:18:00Z",
-       "valid_from_basis": "first observed"
+       "valid_from": "2026-12-11T19:16:04Z",
+       "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-11T19:18:00Z"
      },
@@ -50476,6 +50811,7 @@
         }
        ],
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2026-12-11T19:18:30Z",
@@ -52919,6 +53255,7 @@
        "output": 30.0,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -52968,6 +53305,7 @@
        "output": 60.0,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53026,6 +53364,7 @@
        "output": 2.2,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53086,6 +53425,7 @@
        "output": 4.4,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53133,6 +53473,7 @@
        "output": 30.0,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53182,6 +53523,7 @@
        "output": 60.0,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53215,6 +53557,7 @@
        "output": 300.0,
        "source": "https://github.com/sst/models.dev/commit/24a6c0b527d3",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-11T20:51:05Z",
@@ -53242,6 +53585,7 @@
        "output": 600.0,
        "source": "https://github.com/sst/models.dev/commit/24a6c0b527d3",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-11T20:51:05Z",
@@ -53615,6 +53959,7 @@
        "output": 40.0,
        "source": "https://github.com/sst/models.dev/commit/7a25a69f7eb3",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-07-01T05:11:54Z",
@@ -53662,6 +54007,7 @@
        "output": 2.2,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -53711,6 +54057,7 @@
        "output": 4.4,
        "source": "https://github.com/sst/models.dev/commit/19bc7d7cfbec",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-06-17T22:26:49Z",
@@ -54150,6 +54497,7 @@
        "output": 8.0,
        "source": "https://github.com/sst/models.dev/commit/7a25a69f7eb3",
        "tools": {
+        "web_search": 10.0,
         "web_search_preview": 10.0
        },
        "valid_from": "2025-07-01T05:11:54Z",
@@ -60998,5 +61346,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-11T22:44:49Z"
+ "updated_at": "2026-12-12T00:14:58Z"
 }

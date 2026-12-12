@@ -1046,6 +1046,18 @@ Batch
                                                  checks._rule_tools(rule, "google", "m", "2026-11-05T00:00:00Z")))
         self.assertFalse(checks._only_rule_tools({**old_rates, "input": 12.0, "tools": {"web_search": 2.5}},
                                                  old_rates, checks._rule_tools(rule, "google", "m", "2026-11-05T00:00:00Z")))
+        # Before a new model's first price began, both snapshots only carry that price back: a
+        # model first priced from its page and then by models.dev, as GPT-6.3 Astra on
+        # 2026-12-11, changes no recorded past price there.
+        def launched(price, source, valid_from):
+            return [{"start": None, "rates": {"input": price, "output": 1.0, "source": source, "valid_from": valid_from}},
+                    {"start": "2025-06-24T00:00:00Z", "rates": {"input": price, "output": 1.0, "source": source,
+                                                                "valid_from": valid_from, "tools": {"web_search": 10.0}}
+                     if source == md else {"input": price, "output": 1.0, "source": source, "valid_from": valid_from}}]
+        page = {"updated_at": "2026-12-11T20:00:00Z", "prices": {"openai": {"n": {"standard": launched(
+            8.0, "https://developers.openai.com/api/docs/pricing.md", "2026-12-11T19:18:00Z")}}}}
+        later = {"prices": {"openai": {"n": {"standard": launched(8.0, md, "2026-12-11T19:16:04Z")}}}}
+        self.assertEqual(checks.rewritten_history(later, page, None), [])
         # Listing a modality at the plain price, as Google's page states image input, costs the same.
         listed = json.loads(json.dumps(published))
         listed["prices"]["google"]["m"]["standard"][0]["rates"]["modalities"] = {"image": {"input": 9.0}}

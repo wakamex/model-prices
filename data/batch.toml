@@ -45,6 +45,17 @@ source = "https://ai.google.dev/gemini-api/docs/batch-mode"
 note = "Google's Batch Mode guide: cached tokens in a batch request are priced the same as for non-batch traffic. Google's pricing page shows this for these models, and halves cached input for newer ones."
 
 [[batch]]
+provider = "google"
+# Gemini 4 charges cache writes from 2027-01-12, except in batch jobs, which keep free
+# implicit caching.
+models = '^gemini-4-'
+valid_from = "2027-01-12T00:00:00Z"
+multiple = 0.5
+cache_write_multiple = 0.0
+source = "https://ai.google.dev/gemini-api/docs/caching#gemini-4-caching-pricing-changes"
+note = "Google's Gemini API changelog of 2026-12-11 and caching guide: from 2027-01-12, cache writes on all Gemini 4 models cost 1.25x the service tier's base input rate; batch jobs are excluded and keep free implicit caching with no cache-write charge. Batch input, output and cache reads stay at half the standard price."
+
+[[batch]]
 provider = "xai"
 models = '^grok-4\.(7|6|5|3|20-0309-reasoning|20-0309-non-reasoning|20-multi-agent-0309)$'
 valid_from = "2026-10-22T00:00:00Z"

@@ -462,10 +462,16 @@ def _priced(cost: dict[str, Any], factor: Any) -> dict[str, Any]:
     return {**cost, **_scaled(sections, factor)}
 
 
+NOT_BATCH = {"batch": {"equals": True}}
+
+
 def _dated_overrides(document: dict[str, Any], where: str) -> list[tuple[str | None, str | None]]:
     """The (UTC start, UTC end) of each price override a schema 2 file conditions on a date
-    alone, such as Gemini 2.5 Pro's lower prices from 2026-12-01. Any other date condition on
-    an override stops the build until it is handled."""
+    alone, such as Gemini 2.5 Pro's lower prices from 2026-12-01, or on a date for requests
+    other than batch ones, such as Gemini 4's cache-write price from 2027-01-12: batch prices
+    come from data/batch.toml, so the override sets the standard prices they are drawn from,
+    and batch.toml states what the exclusion means for them. Any other date condition on an
+    override stops the build until it is handled."""
     bounds = []
     for section in _sections(document.get("cost") or {}):
         for override in section.get("overrides") or []:
@@ -473,7 +479,8 @@ def _dated_overrides(document: dict[str, Any], where: str) -> list[tuple[str | N
             if "date" not in repr(when):
                 continue
             dates = when.get("date")
-            if (set(when) != {"date"} or not isinstance(dates, dict) or not dates
+            if (set(when) - {"date", "not"} or when.get("not", NOT_BATCH) != NOT_BATCH
+                    or not isinstance(dates, dict) or not dates
                     or set(dates) - {"gte", "lt"}):
                 raise ValueError(f"{where}: unsupported dated override {when}")
             bounds.append((_day(dates.get("gte")), _day(dates.get("lt"))))
