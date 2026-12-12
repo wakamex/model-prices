@@ -1431,9 +1431,11 @@ def ark_rows(markdown: str, heading: str, provider: str,
     """The rows of a pricing table on BytePlus's or Volcengine's ModelArk docs, as
     (model, pricing condition, {field: price}); a row that continues a model's tiers
     repeats its name, and "-" is no price."""
-    section = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^#)", markdown, re.M | re.S)
-    lines = [line for line in (section.group(1) if section else "").splitlines()
-             if line.startswith("|")]
+    # Since 2026-12-12 Volcengine puts the table under a "### 计费单价" subheading, so the
+    # section runs to the next heading of its level and its first table is read.
+    section = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^#{{1,2}} |\Z)", markdown, re.M | re.S)
+    table = re.search(r"^\|.*?(?=^[^|]|\Z)", section.group(1) if section else "", re.M | re.S)
+    lines = (table.group(0) if table else "").splitlines()
     rows = [line.strip().removeprefix("|").removesuffix("|").split("|") for line in lines]
     titles = [_ark_cell(cell) for cell in rows[0]] if rows else []
     if len(titles) < 2 or not set(columns) <= set(titles):

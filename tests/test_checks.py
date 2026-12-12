@@ -354,6 +354,14 @@ class CheckTests(unittest.TestCase):
         self.assertEqual(checks._ark_cell("缓存命中 （音频）"), "缓存命中(音频)")
         self.assertEqual(checks._ark_cell("<br>输入<br><br><br><br>非音频<br><br><br><br>元/M token<br> "), "输入(非音频)")
 
+    def test_ark_table_under_a_subheading_is_read(self):
+        # Since 2026-12-12 Volcengine puts each table under "### 计费单价", with notes after it.
+        page = ("## 在线推理（常规）\n### 计费单价\n| 模型 | 输入 | 输出 |\n| --- | --- | --- |\n"
+                "| doubao-x | 1.00 | 4.00 |\n\n### 补充说明\n| 说明 | 输入 | 输出 |\n| --- | --- | --- |\n"
+                "| 注 | 9.00 | 9.00 |\n## 在线推理（低延迟）\n")
+        rows = checks.ark_rows(page, "在线推理（常规）", "volcengine", {"输入": "input", "输出": "output"})
+        self.assertEqual([row[0] for row in rows], ["doubao-x"])
+
     def test_meta_grid_titled_without_a_trailing_unit_is_read(self):
         # Muse Ember's grid on 2026-12-08: "Mtok cached input" before input and output.
         index = '<a href="/models/muse-ember/">Muse Ember</a>'
