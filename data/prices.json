@@ -11414,6 +11414,62 @@
      "valid_from": "2026-10-19T18:06:59Z"
     }
    ],
+   "gpt-6-luna-healthcare": [
+    {
+     "commit": "db2eb3e9e128",
+     "rates": {
+      "cache_read": 0.01,
+      "cache_write": 0.125,
+      "input": 0.1,
+      "modes": {
+       "fast": {
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "input": 0.2,
+        "output": 1.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.04,
+          "cache_write": 0.5,
+          "input": 0.4,
+          "output": 1.5
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "input": 0.2,
+        "output": 1.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.04,
+          "cache_write": 0.5,
+          "input": 0.4,
+          "output": 1.5
+         }
+        ]
+       }
+      },
+      "output": 0.5,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 0.02,
+        "cache_write": 0.25,
+        "input": 0.2,
+        "output": 0.75
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-12T14:18:30Z"
+    }
+   ],
    "gpt-6-sol": [
     {
      "commit": "67cb71f2b5ea",
@@ -11786,6 +11842,62 @@
       }
      },
      "valid_from": "2026-10-26T18:32:23Z"
+    }
+   ],
+   "gpt-6.1-terra-healthcare": [
+    {
+     "commit": "db2eb3e9e128",
+     "rates": {
+      "cache_read": 0.05,
+      "cache_write": 1.25,
+      "input": 1.0,
+      "modes": {
+       "fast": {
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "input": 2.0,
+        "output": 10.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.2,
+          "cache_write": 5.0,
+          "input": 4.0,
+          "output": 15.0
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "input": 2.0,
+        "output": 10.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 0.2,
+          "cache_write": 5.0,
+          "input": 4.0,
+          "output": 15.0
+         }
+        ]
+       }
+      },
+      "output": 5.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 0.1,
+        "cache_write": 2.5,
+        "input": 2.0,
+        "output": 7.5
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-12T14:18:30Z"
     }
    ],
    "gpt-6.2-astra": [
@@ -12236,6 +12348,62 @@
       }
      },
      "valid_from": "2026-12-11T19:16:04Z"
+    }
+   ],
+   "gpt-6.3-astra-healthcare": [
+    {
+     "commit": "db2eb3e9e128",
+     "rates": {
+      "cache_read": 0.4,
+      "cache_write": 10.0,
+      "input": 8.0,
+      "modes": {
+       "fast": {
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 80.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 1.6,
+          "cache_write": 40.0,
+          "input": 32.0,
+          "output": 120.0
+         }
+        ]
+       },
+       "priority": {
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 80.0,
+        "tiers": [
+         {
+          "above": 272000,
+          "cache_read": 1.6,
+          "cache_write": 40.0,
+          "input": 32.0,
+          "output": 120.0
+         }
+        ]
+       }
+      },
+      "output": 40.0,
+      "tiers": [
+       {
+        "above": 272000,
+        "cache_read": 0.8,
+        "cache_write": 20.0,
+        "input": 16.0,
+        "output": 60.0
+       }
+      ],
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-12T14:18:30Z"
     }
    ],
    "gpt-audio": [
@@ -16718,6 +16886,13 @@
     },
     "input": 0.1
    },
+   "gpt-6-luna-healthcare": {
+    "cache_write": {
+     "12h": 0.25,
+     "30m": 0.125
+    },
+    "input": 0.1
+   },
    "gpt-6-sol": {
     "cache_write": {
      "12h": 5,
@@ -16733,6 +16908,13 @@
     "input": 2
    },
    "gpt-6.1-terra": {
+    "cache_write": {
+     "12h": 2.5,
+     "30m": 1.25
+    },
+    "input": 1
+   },
+   "gpt-6.1-terra-healthcare": {
     "cache_write": {
      "12h": 2.5,
      "30m": 1.25
@@ -16774,6 +16956,13 @@
     },
     "input": 8
    },
+   "gpt-6.3-astra-healthcare": {
+    "cache_write": {
+     "12h": 20,
+     "30m": 10
+    },
+    "input": 8
+   },
    "gpt-daybreak-blue-latest": {
     "cache_write": {
      "12h": 12.5,
@@ -16792,8 +16981,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "7d8b4ab993ac610a33f011a721fc11622c7ec76d",
- "source_committed_at": "2026-12-12T04:22:41Z",
+ "source_commit": "db2eb3e9e128b8be513d3e8b9e5187ef10d369c6",
+ "source_committed_at": "2026-12-12T14:18:30Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
