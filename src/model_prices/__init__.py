@@ -5,7 +5,7 @@ from __future__ import annotations
 import argparse
 from bisect import bisect_right
 from dataclasses import asdict, dataclass, fields, replace
-from datetime import datetime, timedelta, timezone
+from datetime import datetime, time, timedelta, timezone
 from functools import cache
 import hashlib
 from importlib.metadata import PackageNotFoundError, version
@@ -67,6 +67,10 @@ class Tier:
     # On a model that prices modalities apart, every modality's prices above this size, text
     # included, in place of Rates.modalities; empty when the model's are unchanged here.
     modalities: tuple[ModalityRates, ...] = ()
+
+
+# A tier's prices, which replace the rates below it where it states them.
+TIER_PRICES = ("input", "output", "cache_read", "cache_write", "cache_read_explicit")
 
 
 @dataclass(frozen=True)
@@ -177,14 +181,15 @@ class Rates:
         plain = (input_tokens, output_tokens, cache_read_tokens, cache_write_tokens,
                  cache_write_1h_tokens, cache_read_explicit_tokens)
         split = self._split(modality_tokens)
-        if any(count < 0 for count in plain):
+        if min(plain) < 0:
             raise ValueError("token counts cannot be negative")
         if split is not None and (input_tokens or output_tokens or cache_read_tokens):
             raise ValueError("pass input, cache read, and output tokens either by modality "
                              "or as plain counts, not both")
         prompt = (input_tokens + cache_read_tokens + cache_read_explicit_tokens
-                  + cache_write_tokens + cache_write_1h_tokens
-                  + sum(counts["input"] + counts["cache_read"] for counts in (split or {}).values()))
+                  + cache_write_tokens + cache_write_1h_tokens)
+        if split is not None:
+            prompt += sum(counts["input"] + counts["cache_read"] for counts in split.values())
         applied, rates, stated = self._tiered(prompt)
         input_rate = rates["input"]
         cache_read = rates["cache_read"] if rates["cache_read"] is not None else input_rate
@@ -193,18 +198,21 @@ class Rates:
         cache_write = rates["cache_write"] if rates["cache_write"] is not None else input_rate
         cache_write_1h = (input_rate * self.cache_write_1h_multiple
                           if self.cache_write_1h_multiple is not None else cache_write)
-        spent = {"input": input_tokens * input_rate, "output": output_tokens * rates["output"],
-                 "cache_read": cache_read_tokens * cache_read}
+        spent_input = input_tokens * input_rate
+        spent_output = output_tokens * rates["output"]
+        spent_cache_read = cache_read_tokens * cache_read
         for name, counts in (split or {}).items():
             prices = self._modality_prices(name, rates, stated)
-            for key, count in counts.items():
-                spent[key] += count * prices[key]
+            # Counts in MODALITY_COUNTS order, which _split fills.
+            spent_input += counts["input"] * prices["input"]
+            spent_cache_read += counts["cache_read"] * prices["cache_read"]
+            spent_output += counts["output"] * prices["output"]
         return CostBreakdown(
             tier_above=applied,
             tools=self._tool_cost(tool_calls),
-            input=spent["input"] / 1e6,
-            output=spent["output"] / 1e6,
-            cache_read=spent["cache_read"] / 1e6,
+            input=spent_input / 1e6,
+            output=spent_output / 1e6,
+            cache_read=spent_cache_read / 1e6,
             cache_write=cache_write_tokens * cache_write / 1e6,
             cache_write_1h=cache_write_1h_tokens * cache_write_1h / 1e6,
             cache_read_explicit=cache_read_explicit_tokens * explicit / 1e6,
@@ -212,6 +220,8 @@ class Rates:
 
     def _tool_cost(self, tool_calls: dict[str, int] | None) -> float:
         """The fees for tool calls, each tool's count times its price per 1,000."""
+        if not tool_calls:
+            return 0.0
         prices = dict(self.tools)
         total = 0.0
         for tool, count in (tool_calls or {}).items():
@@ -242,10 +252,10 @@ class Rates:
                 # A tier's cache read price without an explicit one prices both kinds of hit.
                 if tier.cache_read is not None:
                     rates["cache_read_explicit"] = None
-                rates.update({
-                    key: value for key, value in asdict(tier).items()
-                    if key not in {"above", "modalities"} and value is not None
-                })
+                for key in TIER_PRICES:
+                    value = getattr(tier, key)
+                    if value is not None:
+                        rates[key] = value
         return applied, rates, modalities
 
     def _modality_prices(self, name: str, rates: dict[str, float | None],
@@ -338,7 +348,8 @@ def _bundled() -> tuple[dict[str, Any], str, datetime]:
 def _activate(found: tuple[dict[str, Any], str, datetime]) -> None:
     global _active
     _active = found
-    for function in (pricing_basis, resolve_details, _ids, _intervals, _schedules):
+    for function in (pricing_basis, resolve_details, _ids, _intervals, _interval_rates, _schedules,
+                     _scaled):
         function.cache_clear()
 
 
@@ -351,6 +362,8 @@ def _data() -> dict[str, Any]:
 def _parse_time(value: datetime | str | None) -> datetime:
     if value is None:
         return datetime.now(timezone.utc)
+    if isinstance(value, datetime) and value.tzinfo is timezone.utc:
+        return value
     parsed = (
         value if isinstance(value, datetime)
         else datetime.fromisoformat(value.strip().replace("Z", "+00:00"))
@@ -597,7 +610,15 @@ def _lookup(provider: str, model: str, at: datetime, mode: str | None,
     if not intervals:
         return None
     # The first interval also covers every earlier time.
-    interval = intervals[bisect_right(starts, at)]
+    return _interval_rates(provider, model, mode, corrected, bisect_right(starts, at))
+
+
+@cache
+def _interval_rates(provider: str, model: str, mode: str | None, corrected: bool,
+                    index: int) -> Rates | None:
+    """The rates of one compiled interval, built once: Rates is immutable, so every request
+    in the interval shares them."""
+    interval = _intervals(provider, model, mode)[1][index]
     stored = interval["rates"] if corrected else interval.get("recorded", interval["rates"])
     return _stored_rates(provider, model, stored)
 
@@ -615,9 +636,14 @@ def _stored_rates(provider: str, model: str, stored: dict[str, Any] | None) -> R
     return Rates(**{**values, "provider": provider})
 
 
+@cache
+def _clock(value: str) -> time:
+    return datetime.strptime(value, "%H:%M").time()
+
+
 def _in_window(moment: datetime, window: list[str]) -> bool:
     """Whether a UTC time falls in a window; a window may run past midnight."""
-    start, end = (datetime.strptime(value, "%H:%M").time() for value in window)
+    start, end = (_clock(value) for value in window)
     if start <= end:
         return start <= moment.time() < end
     return moment.time() >= start or moment.time() < end
@@ -671,6 +697,7 @@ def _period(provider: str, moment: datetime,
     return ("peak", schedule["peak_multiplier"]) if peak else ("off_peak", 1.0)
 
 
+@cache
 def _scaled(found: Rates, period: str, factor: float) -> Rates:
     return replace(_multiplied(found, factor), period=period)
 

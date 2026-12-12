@@ -1157,6 +1157,18 @@ class RefreshTests(unittest.TestCase):
         self.assertEqual(rates("claude-opus-5-5", at="2026-10-03").input, 3.0)
         self.assertEqual(rates("claude-opus-5-5", at="2026-09-25").input, 4.0)
 
+    def test_refresh_replaces_rates_already_looked_up(self):
+        # Each interval's rates, and their time-of-day scaling, are built once and cached, so
+        # loading other data must drop them.
+        self.assertEqual(rates("claude-opus-5-5", at="2026-10-03").input, 4.0)
+        self.assertEqual(rates("deepseek-v4-flash", at="2026-12-09T02:00:00Z").period, "peak")
+        self.assertTrue(model_prices._scaled.cache_info().currsize)
+        self.publish(self.cheaper())
+
+        model_prices.refresh()
+        self.assertEqual(model_prices._scaled.cache_info().currsize, 0)
+        self.assertEqual(rates("claude-opus-5-5", at="2026-10-03").input, 3.0)
+
     def test_a_fresh_cache_is_used_without_downloading(self):
         self.publish(self.cheaper())
         model_prices.refresh()
