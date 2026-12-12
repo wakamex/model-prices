@@ -113,8 +113,8 @@
   }
  ],
  "models_dev": {
-  "commit": "db2eb3e9e128b8be513d3e8b9e5187ef10d369c6",
-  "committed_at": "2026-12-12T14:18:30Z",
+  "commit": "9e0daa58d2a63a44e5096478e721ac9b4e8cd8fc",
+  "committed_at": "2026-12-12T15:12:52Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -61909,12 +61909,8 @@
    "gpt-4o-mini-tts": "deprecated",
    "gpt-4o-transcribe": "deprecated",
    "gpt-4o-transcribe-diarize": "deprecated",
-   "gpt-5": "deprecated",
    "gpt-5-chat-latest": "removed",
    "gpt-5-codex": "removed",
-   "gpt-5-mini": "deprecated",
-   "gpt-5-nano": "deprecated",
-   "gpt-5-pro": "deprecated",
    "gpt-5.1": "deprecated",
    "gpt-5.1-chat-latest": "removed",
    "gpt-5.1-codex": "removed",
@@ -61939,10 +61935,8 @@
    "o1-mini": "removed",
    "o1-preview": "removed",
    "o1-pro": "removed",
-   "o3": "deprecated",
    "o3-deep-research": "removed",
    "o3-mini": "removed",
-   "o3-pro": "deprecated",
    "o4-mini": "removed",
    "o4-mini-deep-research": "removed"
   },
@@ -61963,7 +61957,7 @@
   "tencent-tokenhub": {
    "hy3": "deprecated",
    "hy3-preview": "removed",
-   "hy4-preview": "deprecated"
+   "hy4-preview": "removed"
   },
   "thinkingmachines": {
    "thinkingmachines/Inkling": "deprecated",
@@ -62023,5 +62017,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-12T14:20:55Z"
+ "updated_at": "2026-12-12T15:14:52Z"
 }
