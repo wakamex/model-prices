@@ -16981,8 +16981,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "4c226ada39d3adf2de1742ee0f82b6d52cba1b87",
- "source_committed_at": "2026-12-14T12:44:31Z",
+ "source_commit": "5747407a7770fa90611939e18e6e15ed0c6ab6bb",
+ "source_committed_at": "2026-12-14T17:10:58Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17124,6 +17124,10 @@
   },
   "longcat": {
    "LongCat-2.5-Preview": "removed"
+  },
+  "meta": {
+   "muse-spark-1.2-contributor": "deprecated",
+   "muse-spark-1.3-contributor": "deprecated"
   },
   "minimax": {
    "MiniMax-M2": "deprecated",
