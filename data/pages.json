@@ -3863,7 +3863,7 @@
       "input": 0.15,
       "output": 0.6
      },
-     "source": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
+     "source": "https://platform.minimax.io/docs/pricing/overview.md",
      "valid_from": "2026-11-12T05:15:05Z"
     }
    ],
@@ -3874,7 +3874,7 @@
       "input": 0.8,
       "output": 3.1
      },
-     "source": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
+     "source": "https://platform.minimax.io/docs/pricing/overview.md",
      "valid_from": "2026-12-03T12:38:37Z"
     }
    ],
@@ -3885,7 +3885,7 @@
       "input": 1.6,
       "output": 6.2
      },
-     "source": "https://platform.minimax.io/docs/guides/pricing-paygo.md",
+     "source": "https://platform.minimax.io/docs/pricing/overview.md",
      "valid_from": "2026-12-14T03:14:36Z"
     }
    ]
