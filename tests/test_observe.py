@@ -231,5 +231,14 @@ class StatedRatesTests(unittest.TestCase):
                          {"input": 3.0, "output": 15.0, "tools": {"web_search": 14.0}})
 
 
+    def test_a_resold_model_is_left_out(self):
+        # MiniMax's page of 2026-12-14 lists the DeepSeek-Flash it resells at peak and off-peak
+        # prices, which are not MiniMax's own.
+        items = [checks.Observed("minimax", "DeepSeek-Flash", "input", 0.3),
+                 checks.Observed("minimax", "DeepSeek-Flash", "input", 0.15),
+                 checks.Observed("minimax", "MiniMax-M4", "input", 0.3),
+                 checks.Observed("minimax", "MiniMax-M4", "output", 1.2)]
+        self.assertEqual(observe.stated_rates("minimax", items), {"MiniMax-M4": {"input": 0.3, "output": 1.2}})
+
 if __name__ == "__main__":
     unittest.main()

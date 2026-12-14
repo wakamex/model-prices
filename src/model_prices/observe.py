@@ -19,6 +19,7 @@ from typing import Any, Callable, Iterable
 import tomllib
 
 from model_prices import checks, openai_regions
+from model_prices.backfill import TRACKED_MODELS
 from model_prices.checks import _mdx_grid, _price, fetch
 
 # Cursor's docs moved to xAI's docs host, where Cursor is Grok Build, on 2026-11-30;
@@ -174,10 +175,6 @@ SOURCES: dict[str, Callable[[Callable[[str], str]], dict[str, tuple[str, dict[st
 # The page each source starts from.
 SOURCE_PAGES = {"byteplus": BYTEPLUS_PRICING, "cognition": DEVIN_MODELS, "cursor": CURSOR_INDEX}
 
-# The provider's own models on its checked pricing page, where the page also resells other
-# labs' models, such as Alibaba's DeepSeek and Kimi models, at its own prices.
-OWN_MODELS = {"alibaba": r"qwen.*", "arcee": r"trinity-.*", "mistral": r"(?!zai-).*",
-              "thinkingmachines": r"thinkingmachines/.*"}
 # Pages priced in yuan are not read here, since they name models for display rather than by
 # API id; their own models that models.dev lacks are corrections, as AGENTS.md says.
 CHECKED = [provider for provider in checks.SOURCES if provider not in checks.YUAN_TO_USD]
@@ -214,15 +211,16 @@ def stated_rates(provider: str, items: Iterable[checks.Observed],
     for a stated time are left out. With `complete`, a model priced for input alone,
     such as an embedding model, costs $0 for output, and one without an input and output price
     is left out; without it, only the prices the page states are given, to merge over others."""
-    own = re.compile(OWN_MODELS.get(provider, ".*"))
+    # A provider that also resells other labs' models is read for its own only.
+    own = TRACKED_MODELS.get(provider, re.compile(""))
     found: dict[str, dict[str, Any]] = {}
     for item in items:
         model = item.model
         # A tool fee a page states per model, as Google's grounding row, applies in every mode.
-        if item.field.startswith("tool:") and not item.at and not item.mode and own.fullmatch(model):
+        if item.field.startswith("tool:") and not item.at and not item.mode and own.search(model):
             found.setdefault(model, {}).setdefault("tools", {})[item.field[5:]] = item.value
             continue
-        if item.at or item.field not in checks.FIELDS or not own.fullmatch(model):
+        if item.at or item.field not in checks.FIELDS or not own.search(model):
             continue
         rates = found.setdefault(model, {})
         if item.mode:
