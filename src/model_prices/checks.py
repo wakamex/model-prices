@@ -1553,7 +1553,7 @@ SOURCES: dict[str, tuple[str, Callable[[str, datetime], list[Observed]]]] = {
     "longcat": (LONGCAT_DOCS, parse_longcat),
     "inception": ("https://docs.inceptionlabs.ai/get-started/models.md", parse_inception),
     "meta": ("https://dev.meta.ai/models/muse-spark/", parse_meta),
-    "minimax": ("https://platform.minimax.io/docs/guides/pricing-paygo.md", parse_minimax),
+    "minimax": ("https://platform.minimax.io/docs/pricing/overview.md", parse_minimax),
     "mistral": ("https://mistral.ai/pricing/api", parse_mistral),
     "perplexity": ("https://docs.perplexity.ai/docs/agent-api/models.md", parse_perplexity),
     "thinkingmachines": (
