@@ -6,7 +6,7 @@
   },
   "deepseek": {
    "deepseek-v4-pro-0813": "deepseek-v4-pro",
-   "deepseek-v4.1-flash-1017": "deepseek-flash"
+   "deepseek-v4.1-flash-1214": "deepseek-flash"
   },
   "google": {
    "gemini-3.1-pro-preview": "gemini-pro-latest"
@@ -16981,8 +16981,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "9e0daa58d2a63a44e5096478e721ac9b4e8cd8fc",
- "source_committed_at": "2026-12-12T15:12:52Z",
+ "source_commit": "4c226ada39d3adf2de1742ee0f82b6d52cba1b87",
+ "source_committed_at": "2026-12-14T12:44:31Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
