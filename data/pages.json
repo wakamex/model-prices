@@ -3963,17 +3963,6 @@
      "valid_from": "2026-11-24T17:20:46Z"
     }
    ],
-   "deepseek-v4-1-flash-1017": [
-    {
-     "rates": {
-      "cache_read": 0.007,
-      "input": 0.3,
-      "output": 1.2
-     },
-     "source": "https://mistral.ai/pricing/api",
-     "valid_from": "2026-11-12T05:15:05Z"
-    }
-   ],
    "ministral-14b-2512": [
     {
      "rates": {
