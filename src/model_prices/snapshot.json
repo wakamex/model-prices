@@ -57965,6 +57965,22 @@
      }
     ]
    },
+   "doubao-seed-2.2-turbo-261215": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.022265,
+       "input": 0.445301,
+       "output": 2.226506,
+       "source": "https://www.volcengine.com/docs/82379/1544106",
+       "valid_from": "2026-12-15T15:54:58Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": null,
+      "start": null
+     }
+    ]
+   },
    "doubao-seed-character-260628": {
     "standard": [
      {
@@ -58019,6 +58035,25 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.022265,
+       "input": 0.445301,
+       "output": 2.226506,
+       "source": "https://www.volcengine.com/docs/82379/1544106",
+       "valid_from": "2026-12-15T15:54:58Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.17812,
+       "input": 0.8906,
+       "output": 4.45301,
+       "source": "https://github.com/sst/models.dev/commit/241a9864813e",
+       "valid_from": "2026-09-02T18:53:25Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-15T15:54:58Z"
      }
     ]
    },
@@ -62118,5 +62153,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-15T15:54:36Z"
+ "updated_at": "2026-12-15T16:04:20Z"
 }
