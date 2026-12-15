@@ -24096,6 +24096,56 @@
      }
     ]
    },
+   "gemini-decision-2": {
+    "batch": [
+     {
+      "rates": null,
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.05,
+       "output": 0.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-15T21:40:18Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2025-07-07T00:00:00Z"
+     },
+     {
+      "rates": {
+       "input": 0.05,
+       "output": 0.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-15T21:43:11Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-15T21:43:11Z"
+     }
+    ],
+    "standard": [
+     {
+      "rates": {
+       "input": 0.1,
+       "output": 0.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-15T21:40:18Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "input": 0.1,
+       "output": 0.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "valid_from": "2026-12-15T21:43:11Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-15T21:43:11Z"
+     }
+    ]
+   },
    "gemini-embedding-001": {
     "batch": [
      {
@@ -62276,5 +62326,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-15T19:08:58Z"
+ "updated_at": "2026-12-15T21:43:45Z"
 }
