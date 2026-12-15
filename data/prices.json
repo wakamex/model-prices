@@ -17016,8 +17016,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "8d37ccfffcae3916030eed0e864191dd0579f8f0",
- "source_committed_at": "2026-12-15T16:16:27Z",
+ "source_commit": "c7b34c0c9a857f8fe0c05faef7e1aa8b9aa7737d",
+ "source_committed_at": "2026-12-15T16:49:37Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17094,6 +17094,9 @@
    "claude-sonnet-4-20250514": "removed",
    "claude-sonnet-4-5": "removed",
    "claude-sonnet-4-5-20250929": "removed"
+  },
+  "arcee": {
+   "trinity-large-thinking": "deprecated"
   },
   "bailing": {
    "Ling-1T": "removed",

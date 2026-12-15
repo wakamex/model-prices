@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "8d37ccfffcae3916030eed0e864191dd0579f8f0",
-  "committed_at": "2026-12-15T16:16:27Z",
+  "commit": "c7b34c0c9a857f8fe0c05faef7e1aa8b9aa7737d",
+  "committed_at": "2026-12-15T16:49:37Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -61944,6 +61944,9 @@
    "claude-sonnet-4-20250514": "removed",
    "claude-sonnet-4-5-20250929": "removed"
   },
+  "arcee": {
+   "trinity-large-thinking": "deprecated"
+  },
   "bailing": {
    "Ling-1T": "removed",
    "Ring-1T": "removed"
@@ -62183,5 +62186,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-15T16:17:55Z"
+ "updated_at": "2026-12-15T16:53:59Z"
 }
