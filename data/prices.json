@@ -36,6 +36,7 @@
    "laguna-xs-2.1": "poolside/laguna-xs-2.1"
   },
   "sakana": {
+   "fugu-max-v2": "fugu-max",
    "fugu-ultra": "fugu-ultra-20260615"
   },
   "sarvam": {
@@ -13381,6 +13382,34 @@
    ]
   },
   "sakana": {
+   "fugu-max": [
+    {
+     "commit": "cdb74a4b0b73",
+     "rates": {
+      "cache_read": 0.1,
+      "input": 1.0,
+      "output": 4.5,
+      "tools": {
+       "web_search": 7.0
+      }
+     },
+     "valid_from": "2026-12-15T19:06:04Z"
+    }
+   ],
+   "fugu-max-v2.0": [
+    {
+     "commit": "cdb74a4b0b73",
+     "rates": {
+      "cache_read": 0.1,
+      "input": 1.0,
+      "output": 4.5,
+      "tools": {
+       "web_search": 7.0
+      }
+     },
+     "valid_from": "2026-12-15T19:06:04Z"
+    }
+   ],
    "fugu-ultra": [
     {
      "commit": "26b44d501888",
@@ -17083,8 +17112,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "6562cb453753d681437e68eaf9fc4d3e53ef50c0",
- "source_committed_at": "2026-12-15T17:26:04Z",
+ "source_commit": "cdb74a4b0b73087cea8467e9f8a9e2bc48d5c512",
+ "source_committed_at": "2026-12-15T19:06:04Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
