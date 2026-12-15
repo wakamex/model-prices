@@ -1189,6 +1189,17 @@ note = "Google's pricing page: Grounding with Google Search costs $35 per 1,000 
 
 [[correction]]
 provider = "sakana"
+model = "fugu-max"
+valid_from = "2026-12-15T00:43:29Z"
+input = 1.0
+output = 4.5
+cache_read = 0.1
+replaces = {}
+source = "https://console.sakana.ai/pricing"
+note = "Sakana's pricing page, from the reading of 2026-12-15T00:43:29Z: \"fugu-max defaults to fugu-max-v2.0. Use fugu-max-v1.0 to continue using v1.0.\", with fugu-max-v2.0 at $1.00 input, $4.50 output and $0.10 cached input; its console announces \"Fugu Max v2.0 (fugu-max-v2.0) is now available\" with terms effective December 15, 2026. Before then fugu-max was v1.0, at the $2.00, $6.00 and $0.25 its page listed. The page no longer lists fugu-max as a row, so its parsed table keeps v1.0's prices."
+
+[[correction]]
+provider = "sakana"
 model = "sakana-namazu"
 valid_from = "2026-12-01T01:00:00Z"
 input = 1.9
