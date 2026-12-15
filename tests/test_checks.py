@@ -655,6 +655,30 @@ class CheckTests(unittest.TestCase):
         self.assertFalse([r for r in results if "deepseek" in r.model or "glm" in r.model or "kimi" in r.model])
         self.assertIn("arcee/trinity-large-thinking", {r.model for r in results})
 
+    def test_google_html_tables_and_quoted_routing_notices_are_read(self):
+        # Google's page as of 2026-12-15: anchored headings, a tab named on its own line before
+        # an HTML table, a cell holding "<=", and a routing notice inside a quoted callout.
+        def table(cell):
+            return ("<table>\n<tr><th>\n\nFeature\n\n</th><th>\n\nFree Tier\n\n</th><th>\n\n"
+                    "Paid Tier, per 1M tokens in USD\n\n</th></tr>\n<tr><th>\n\nInput price\n\n</th>"
+                    f"<th>\n\nNot available\n\n</th><th>\n\n{cell}\n\n</th></tr>\n</table>\n")
+        page = ("## Gemini 9 Pro {#gemini-9-pro}\n\n*[`gemini-9-pro`](/docs/models/gemini-9-pro)*\n\n"
+                "Standard\n\n" + table("$2.00, prompts <= 200k tokens\n$4.00, prompts > 200k tokens")
+                + "\nBatch\n\n" + table("$1.00") + "\n"
+                "## Gemini 9 Old {#gemini-9-old}\n\n*[`gemini-9-old`](/docs/models/gemini-9-old)*\n\n"
+                "> **Caution:**\n>\n> Gemini 9 Old is deprecated. Effective December 15, 2026,\n"
+                "> it will no longer be available to select in Google AI Studio. API requests to\n"
+                "> `gemini-9-old` will automatically route to\n> [Gemini 9 Pro (`gemini-9-pro`)](/docs/models/gemini-9-pro) at\n"
+                "> [Gemini 9 Pro rates](/docs/pricing#gemini-9-pro).\n\nStarting December 15, 2026, requests "
+                "automatically route to [Gemini 9 Pro](/docs/pricing#gemini-9-pro).\n\nStandard\n\n" + table("$9.00"))
+        found = {(item.model, item.field, item.above, item.mode): item.value for item in
+                 checks.parse_google(page, datetime(2026, 12, 16, tzinfo=timezone.utc))}
+        self.assertEqual(found[("gemini-9-pro", "input", None, None)], 2.0)
+        self.assertEqual(found[("gemini-9-pro", "input", 200_000, None)], 4.0)
+        self.assertEqual(found[("gemini-9-pro", "input", None, "batch")], 1.0)
+        # From the routing date, the routed model is billed at the target's rates.
+        self.assertEqual(found[("gemini-9-old", "input", None, None)], 2.0)
+
     def test_google_section_pricing_several_models_prices_each(self):
         google = _prices("google")
         names = {model for model, *_ in google}

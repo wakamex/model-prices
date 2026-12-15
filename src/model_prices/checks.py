@@ -100,16 +100,22 @@ def _markdown_tables(text: str) -> Iterable[tuple[dict[int, str], list[str], lis
         index += 1
 
 
+GOOGLE_TABS = ("Standard", "Batch", "Flex", "Priority")
+
+
 def _markdoc_tables(text: str) -> Iterable[tuple[dict[int, str], list[str], list[list[str]]]]:
-    """Yield (enclosing heading and tab, header cells, rows) for each Markdoc table, which
-    lists each row's cells as "* cell" items, a cell continuing on the lines below it, and
-    separates rows with "---". The tab title, such as Standard, is given as level 3."""
+    """Yield (enclosing heading and tab, header cells, rows) for each table, given as Markdoc,
+    which lists each row's cells as "* cell" items, a cell continuing on the lines below it,
+    and separates rows with "---", inside "{% tab %}" blocks; or, as Google's page has since
+    2026-12-15, as HTML, after a line naming its tab, such as "Standard". A heading may end
+    with an anchor, "{#gemini-4-carbon}". The tab title is given as level 3."""
     headings: dict[int, str] = {}
     lines = iter(text.splitlines())
     for line in lines:
         line = line.strip()
-        heading = re.match(r"(#+)\s+(.*?)\s*(?:\{%.*%\})?$", line)
+        heading = re.match(r"(#+)\s+(.*?)\s*(?:\{%.*%\}|\{#[^}]*\})?$", line)
         tab = re.fullmatch(r'\{% tab title="([^"]+)" %\}', line)
+        rows: list[list[str]] = []
         if heading:
             level = len(heading.group(1))
             headings = {key: value for key, value in headings.items() if key < level}
@@ -118,8 +124,10 @@ def _markdoc_tables(text: str) -> Iterable[tuple[dict[int, str], list[str], list
             headings[3] = tab.group(1)
         elif line == "{% /tab %}":
             headings.pop(3, None)
+        elif line in GOOGLE_TABS:
+            headings[3] = line
         elif line == "{% table %}":
-            rows: list[list[str]] = [[]]
+            rows = [[]]
             for line in lines:
                 line = line.strip()
                 if line == "{% /table %}":
@@ -130,9 +138,19 @@ def _markdoc_tables(text: str) -> Iterable[tuple[dict[int, str], list[str], list
                     rows[-1].append(line[2:])
                 elif line and rows[-1]:
                     rows[-1][-1] += " " + line
-            rows = [[" ".join(cell.split()) for cell in row] for row in rows if row]
-            if rows:
-                yield dict(headings), rows[0], rows[1:]
+        elif line == "<table>":
+            markup = []
+            for line in lines:
+                if line.strip() == "</table>":
+                    break
+                markup.append(line)
+            # Only tags are dropped; a cell's text can hold "<" and ">", as "prompts <= 200k".
+            rows = [[html.unescape(re.sub(r"</?[A-Za-z][^>]*>", " ", cell)) for cell in
+                     re.findall(r"<t[hd][^>]*>(.*?)</t[hd]>", row, re.S)]
+                    for row in re.findall(r"<tr[^>]*>(.*?)</tr>", "\n".join(markup), re.S)]
+        rows = [[" ".join(cell.split()) for cell in row] for row in rows if row]
+        if rows:
+            yield dict(headings), rows[0], rows[1:]
 
 
 def parse_anthropic(text: str, today: datetime) -> list[Observed]:
@@ -1105,7 +1123,7 @@ def _google_ids(text: str) -> dict[str, list[str]]:
     """The API ids each pricing section names under its heading, such as
     "*[`gemini-3.8-flash-tts`](...)*", which can continue over several lines, by heading."""
     ids = {}
-    for heading, body in re.findall(r"^## (.+?)\s*(?:\{%[^\n]*%\})?\n(.*?)(?=^## |\Z)", text,
+    for heading, body in re.findall(r"^## (.+?)\s*(?:\{%[^\n]*%\}|\{#[^}\n]*\})?\n(.*?)(?=^## |\Z)", text,
                                     re.M | re.S):
         names = re.search(r"^\s*\*\[`.*?\)\*", body, re.M | re.S)
         if names:
@@ -1189,8 +1207,10 @@ def _google_routes(text: str) -> list[tuple[datetime, str, str]]:
     2026, it will no longer be available to select in Google AI Studio. API requests to
     `gemini-4-argon` will automatically route to [...(`gemini-4-carbon`)](...) at [... rates]",
     whose section also says "Starting December 15, 2026, requests automatically route to" the
-    same model. Any other wording, or a section that gives another date or model, fails."""
-    flat = re.sub(r"\s+", " ", text)
+    same model. A notice may sit in a quoted callout, whose lines open with ">", as Argon's
+    does since 2026-12-15. Any other wording, or a section that gives another date or model,
+    fails."""
+    flat = re.sub(r"\s+", " ", re.sub(r"^[ \t]*(?:>[ \t]?)+", "", text, flags=re.M))
     target = r"\[[^\]]*?`([a-z0-9.-]+)`[^\]]*\]\([^)]*\)"
     routes = re.findall(r"Effective " + _GOOGLE_DATE + r", all API requests to `([a-z0-9.-]+)` (?:will )?"
                         r"automatically route to " + target + r" and (?:be|are) billed at", flat)
