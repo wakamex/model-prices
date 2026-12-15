@@ -8448,6 +8448,18 @@
       }
      },
      "valid_from": "2026-12-08T17:15:51Z"
+    },
+    {
+     "commit": "d33828c826f9",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.3,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-15T17:14:38Z"
     }
    ],
    "voxtral-small-latest": [
@@ -8485,6 +8497,18 @@
       }
      },
      "valid_from": "2026-12-08T17:15:51Z"
+    },
+    {
+     "commit": "d33828c826f9",
+     "rates": {
+      "cache_read": 0.01,
+      "input": 0.1,
+      "output": 0.3,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-15T17:14:38Z"
     }
    ]
   },
@@ -17016,8 +17040,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "ea73d72e1e5290b694ff2b874f239e36315add96",
- "source_committed_at": "2026-12-15T17:12:53Z",
+ "source_commit": "4817f8463e2ebda4d0c72708fe62fa2d13502127",
+ "source_committed_at": "2026-12-15T17:21:06Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
