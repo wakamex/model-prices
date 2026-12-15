@@ -1296,23 +1296,13 @@ note = "TokenHub's Guangzhou price list: Hy-Role-Latest at ¥2.4 input and ¥9.6
 provider = "volcengine"
 model = "doubao-seed-evolving"
 valid_from = "2026-12-15T15:54:58Z"
+valid_until = "2026-12-15T17:24:10Z"
 input = 0.445301
 output = 2.226506
 cache_read = 0.022265
 replaces = { input = 0.8906, output = 4.45301, cache_read = 0.17812 }
 source = "https://www.volcengine.com/docs/82379/1544106"
-note = "Volcengine Ark's online inference prices list Doubao-Seed-Evolving, its fast-iterating model, at ¥3 input, ¥0.15 cached input, and ¥15 output per 1M tokens from the reading of 2026-12-15T15:54:58Z, the prices of the Doubao-Seed-2.2-turbo the same reading first lists; the reading of 15:43:15Z that day still gave ¥6, ¥1.2, and ¥30. Converted at models.dev's ¥6.737012 per dollar."
-
-[[correction]]
-provider = "volcengine"
-model = "doubao-seed-2.2-turbo-261215"
-valid_from = "2026-12-15T15:54:58Z"
-input = 0.445301
-output = 2.226506
-cache_read = 0.022265
-replaces = {}
-source = "https://www.volcengine.com/docs/82379/1544106"
-note = "Volcengine Ark's online inference prices: Doubao-Seed-2.2-turbo at ¥3 input, ¥0.15 cached input, and ¥15 output per 1M tokens, first listed in the reading of 2026-12-15T15:54:58Z, converted at models.dev's ¥6.737012 per dollar. Its API id is doubao-seed-2.2-turbo-261215 on Ark's model list (https://www.volcengine.com/docs/82379/1330310)."
+note = "Volcengine Ark's online inference prices list Doubao-Seed-Evolving, its fast-iterating model, at ¥3 input, ¥0.15 cached input, and ¥15 output per 1M tokens from the reading of 2026-12-15T15:54:58Z, the prices of the Doubao-Seed-2.2-turbo the same reading first lists; the reading of 15:43:15Z that day still gave ¥6, ¥1.2, and ¥30. Converted at models.dev's ¥6.737012 per dollar. models.dev recorded the cut, with audio prices, at 2026-12-15T17:24:10Z, where this correction ends."
 
 [[correction]]
 provider = "volcengine"
