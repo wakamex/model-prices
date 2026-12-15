@@ -42,7 +42,6 @@
    "sarvam-105b": "sarvam-105b-conversations"
   },
   "thinkingmachines": {
-   "inkling": "thinkingmachines/Inkling",
    "inkling-2-mini": "thinkingmachines/Inkling-2-Mini",
    "inkling-2-mini-base": "thinkingmachines/Inkling-2-Mini-Base",
    "inkling-2-small": "thinkingmachines/Inkling-2-Small",
@@ -16995,8 +16994,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "09006773995c92920e91a17edb1f47e28e6ecdcf",
- "source_committed_at": "2026-12-14T17:19:13Z",
+ "source_commit": "5a46277d6ee88bc36fe45761c65d144d6450c7e8",
+ "source_committed_at": "2026-12-15T15:52:27Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17268,10 +17267,10 @@
    "hy4-preview": "removed"
   },
   "thinkingmachines": {
-   "thinkingmachines/Inkling": "deprecated",
+   "thinkingmachines/Inkling": "removed",
    "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4": "deprecated",
-   "thinkingmachines/Inkling:peft:262144": "deprecated",
-   "thinkingmachines/Inkling:peft:262144:sampling-nvfp4": "deprecated"
+   "thinkingmachines/Inkling:peft:262144": "removed",
+   "thinkingmachines/Inkling:peft:262144:sampling-nvfp4": "removed"
   },
   "upstage": {
    "solar-mini": "removed",
