@@ -55,6 +55,7 @@
    "seed-2.1-lite": "doubao-seed-2-1-lite-260915",
    "seed-2.1-pro": "doubao-seed-2-1-pro-260628",
    "seed-2.1-turbo": "doubao-seed-2-1-turbo-260628",
+   "seed-2.2-turbo": "doubao-seed-2-2-turbo-261215",
    "seed-character": "doubao-seed-character-260628",
    "seed-evolving": "doubao-seed-evolving",
    "seed-translation": "doubao-seed-translation-250915",
@@ -14499,6 +14500,28 @@
      "valid_from": "2026-09-02T18:53:25Z"
     }
    ],
+   "doubao-seed-2-2-turbo-261215": [
+    {
+     "commit": "57574bf9a097",
+     "rates": {
+      "cache_read": 0.02238,
+      "input": 0.44765,
+      "modalities": {
+       "audio": {
+        "cache_read": 0.33573,
+        "input": 6.71468
+       },
+       "text": {
+        "cache_read": 0.02238,
+        "input": 0.44765,
+        "output": 2.23823
+       }
+      },
+      "output": 2.23823
+     },
+     "valid_from": "2026-12-15T17:24:10Z"
+    }
+   ],
    "doubao-seed-character-260628": [
     {
      "commit": "241a9864813e",
@@ -14544,6 +14567,26 @@
       "output": 4.45301
      },
      "valid_from": "2026-09-02T18:53:25Z"
+    },
+    {
+     "commit": "57574bf9a097",
+     "rates": {
+      "cache_read": 0.02238,
+      "input": 0.44765,
+      "modalities": {
+       "audio": {
+        "cache_read": 0.33573,
+        "input": 6.71468
+       },
+       "text": {
+        "cache_read": 0.02238,
+        "input": 0.44765,
+        "output": 2.23823
+       }
+      },
+      "output": 2.23823
+     },
+     "valid_from": "2026-12-15T17:24:10Z"
     }
    ],
    "doubao-seed-translation-250915": [
@@ -17040,8 +17083,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "4817f8463e2ebda4d0c72708fe62fa2d13502127",
- "source_committed_at": "2026-12-15T17:21:06Z",
+ "source_commit": "6562cb453753d681437e68eaf9fc4d3e53ef50c0",
+ "source_committed_at": "2026-12-15T17:26:04Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
