@@ -36,7 +36,6 @@ article > h1 { margin: 0 0 0.5em; }
 /* Links to the package, source, and data above the sidebar groups, and in the narrow-screen menu. */
 .site-links { margin: 0 0 1.1rem; padding: 0 0 0.9rem; list-style: none; border-bottom: 1px solid var(--docs-border); }
 .site-links li + li { margin-top: 0.25rem; }
-.site-links a { font-weight: 600; }
 .navigation-dialog .site-links { margin-top: 1rem; }
 .bench-chart { width: 100%; height: auto; font-family: inherit; }
 .bench-api { fill: Canvas; stroke-width: 1.5; }
