@@ -568,6 +568,16 @@ class CheckTests(unittest.TestCase):
             checks.parse_sakana(PAGES["sakana"].replace("Standard price", "Launch price"), TODAY)
         self.assertEqual(_prices("ai21")[("jamba-large", "output", None, None)], 8)
 
+    def test_sakana_columns_titled_with_a_version_price_that_version(self):
+        # Fugu Max's table of 2026-12-15 gives one column per version.
+        page = ('<h4 id="fugu-max-pricing">Fugu Max</h4><table><thead><tr><th scope="col">Token type</th>'
+                '<th scope="col"><code>fugu-max-v2.0</code></th><th scope="col"><code>fugu-max-v1.0</code></th>'
+                '</tr></thead><tbody><tr><th scope="row">Input</th><td>$1.00</td><td>$2.00</td></tr>'
+                '<tr><th scope="row">Output</th><td>$4.50</td><td>$6.00</td></tr></tbody></table>')
+        found = {(item.model, item.field): item.value for item in checks.parse_sakana(page, TODAY)}
+        self.assertEqual(found, {("fugu-max-v2.0", "input"): 1.0, ("fugu-max-v1.0", "input"): 2.0,
+                                 ("fugu-max-v2.0", "output"): 4.5, ("fugu-max-v1.0", "output"): 6.0})
+
     def test_inception_sale_prices_and_upstage_dated_promotions(self):
         inception = _prices("inception")
         self.assertEqual(inception[("mercury-2.5", "input", None, None)], 0.04)

@@ -740,7 +740,9 @@ def parse_sakana(text: str, today: datetime) -> list[Observed]:
     """Read Sakana AI's pay-as-you-go tables, each under a heading naming its model. A
     column is the standard price, a long-context tier such as "Input context 272K or
     above", or an announced price, such as "From Dec 1, 2026, 10:00 JST", which replaces
-    the "Current" column from that time and is checked at its start until then."""
+    the "Current" column from that time and is checked at its start until then. A column
+    titled with a versioned model id, such as Fugu Max's "fugu-max-v2.0" and "fugu-max-v1.0"
+    since 2026-12-15, prices that version."""
     fields = {"Input": "input", "Output": "output", "Cached input": "cache_read"}
     found = []
     for table in re.finditer(r"<table.*?</table>", text, re.S):
@@ -760,23 +762,25 @@ def parse_sakana(text: str, today: datetime) -> list[Observed]:
                 at = (datetime.strptime(start.group(1), "%b %d, %Y, %H:%M")
                       - timedelta(hours=9)).replace(tzinfo=timezone.utc)
                 columns.append((title, None, None if at <= today else
-                                at.isoformat().replace("+00:00", "Z")))
+                                at.isoformat().replace("+00:00", "Z"), model))
             elif tier:
-                columns.append((title, int(tier.group(1)) * 1000, None))
+                columns.append((title, int(tier.group(1)) * 1000, None, model))
             elif title in {"Price", "Standard price", "Current"} or re.fullmatch(
                     r"Input context below [0-9]+K", title):
-                columns.append((title, None, None))
+                columns.append((title, None, None, model))
+            elif re.fullmatch(r"[a-z0-9][a-z0-9-]*-v[0-9]+(\.[0-9]+)?", title):
+                columns.append((title, None, None, _display_id("sakana", title)))
             else:
                 raise ValueError(f"sakana: unknown price column {title!r} for {name}")
         # Once an announced price starts, the "Current" column it replaces is stale.
-        if any(title.startswith("From ") and at is None for title, _, at in columns):
+        if any(title.startswith("From ") and at is None for title, _, at, _ in columns):
             columns = [column for column in columns if column[0] != "Current"]
         for row in rows:
             field = fields.get(row[0])
-            for title, above, at in columns:
+            for title, above, at, priced in columns:
                 value = _price(row[titles.index(title)])
                 if field and value is not None:
-                    found.append(Observed("sakana", model, field, value, above=above, at=at))
+                    found.append(Observed("sakana", priced, field, value, above=above, at=at))
     return found
 
 
