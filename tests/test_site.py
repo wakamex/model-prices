@@ -135,6 +135,16 @@ class CalculatorTests(unittest.TestCase):
                          ((64.79, "measured"), (32.39, "stated"), (32.39, "stated")))
         self.assertEqual(discounts["team_standard"], (64.79, "assumed"))
 
+    def test_front_page_flagships_are_current_models(self):
+        # Each flagship the front page lists first is a model the data prices and has not
+        # deprecated or delisted, so the list is updated when a lab replaces one.
+        data = model_prices._data()
+        for provider, model in build_site.FLAGSHIPS:
+            self.assertIn(model, data["prices"].get(provider, {}), (provider, model))
+            self.assertIsNone(data["status"].get(provider, {}).get(model), (provider, model))
+        # Every provider has a display name.
+        self.assertFalse(set(data["prices"]) - set(build_site.PROVIDER_NAMES))
+
     def test_calculator_matches_the_package_exactly(self):
         cases = _cases(5000)
         with tempfile.TemporaryDirectory() as directory:

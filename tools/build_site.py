@@ -44,11 +44,22 @@ PROVIDER_NAMES = {
     "longcat": "Meituan (LongCat)", "meta": "Meta", "minimax": "MiniMax", "mistral": "Mistral",
     "moonshotai": "Moonshot AI", "nova": "Amazon Nova", "openai": "OpenAI",
     "perplexity": "Perplexity", "poolside": "Poolside", "sakana": "Sakana AI",
-    "sensenova": "SenseTime (SenseNova)", "stepfun-ai": "StepFun",
+    "sarvam": "Sarvam AI", "sensenova": "SenseTime (SenseNova)", "stepfun-ai": "StepFun",
     "tencent-tokenhub": "Tencent (TokenHub)", "thinkingmachines": "Thinking Machines",
     "upstage": "Upstage", "volcengine": "ByteDance (Volcengine)", "xai": "xAI",
     "xiaomi": "Xiaomi", "zai": "Z.ai",
 }
+# The models the front page lists first: each main lab's current flagship models, newest
+# family first. A test fails when one is missing or deprecated, so the list is kept current.
+FLAGSHIPS = (
+    ("anthropic", "claude-fable-5-2"), ("anthropic", "claude-opus-5-5"),
+    ("anthropic", "claude-sonnet-5-5"), ("anthropic", "claude-haiku-5-5"),
+    ("openai", "gpt-6.3-astra"), ("openai", "gpt-6.2-sol"), ("openai", "gpt-6-luna"),
+    ("google", "gemini-4-carbon"), ("google", "gemini-4-neon"), ("google", "gemini-4-hydrogen"),
+    ("xai", "grok-4.7"), ("meta", "muse-spark-1.3"), ("deepseek", "deepseek-v4-pro"),
+    ("deepseek", "deepseek-flash"), ("mistral", "mistral-large-4"), ("alibaba", "qwen4-max"),
+    ("moonshotai", "kimi-k3.1-pro"), ("zai", "glm-5.4"), ("minimax", "MiniMax-M4"),
+)
 MODE_NAMES = {"standard": "Standard", "fast": "Fast mode", "ultrafast": "Ultrafast mode",
               "flex": "Flex tier", "priority": "Priority tier", "thinking": "Thinking mode",
               "batch": "Batch API"}
@@ -397,17 +408,18 @@ def toml(value: dict, prefix: str = "") -> str:
 
 def price_row(provider: str | None, model: str, rates: dict, start: str, link: str,
               note: str = "") -> str:
-    """A table row; a provider names the Provider column, which provider pages omit."""
+    """A table row; a provider is named under the model, as on the front page, so the prices
+    stay in view on a narrow screen."""
     longer = min((tier["above"] for tier in rates.get("tiers", [])), default=None)
+    under = f'<br><span class="provider">{escape(name(provider))}</span>' if provider else ""
     return " | ".join((
-        f"| [{escape(model)}]({link}){note}", *([name(provider)] if provider else []),
+        f"| [{escape(model)}]({link}){note}{under}",
         price(rates["input"]), cached(rates), price(rates.get("cache_write")),
         price(rates["output"]), f"above {longer // 1000:,}K" if longer else "", start)) + " |"
 
 
-def table_head(with_provider: bool) -> list[str]:
-    titles = ["Model", *(["Provider"] if with_provider else []), "Input", "Cached input",
-              "Cache write", "Output", "Longer prompts", "Since"]
+def table_head() -> list[str]:
+    titles = ["Model", "Input", "Cached input", "Cache write", "Output", "Longer prompts", "Since"]
     return ["| " + " | ".join(titles) + " |", "|" + " --- |" * len(titles)]
 
 
@@ -429,6 +441,7 @@ def build(check_results: Path | None) -> None:
     providers = CONTENT / "providers"
     providers.mkdir(parents=True)
     overview, calculator, navigation = [], [], []
+    flagships: dict[tuple[str, str], str] = {}
     pages: dict[tuple[str, str], str] = {}
     for provider in sorted(data["prices"], key=name):
         section = providers / slug(provider)
@@ -447,7 +460,9 @@ def build(check_results: Path | None) -> None:
             resolved = model_prices.resolve_details(model, provider)
             if resolved and resolved[:3] == (provider, model, ""):
                 calculator.append({"provider": provider, "provider_name": name(provider),
-                                   "model": model, "modes": sorted(timelines)})
+                                   "model": model, "modes": sorted(timelines),
+                                   **({"flagship": FLAGSHIPS.index((provider, model))}
+                                      if (provider, model) in FLAGSHIPS else {})})
             latest = current(timelines["standard"], now) if timelines.get("standard") else None
             if latest and latest["rates"]:
                 start = day(latest["start"]) or first_start(changes(timelines["standard"]))
@@ -460,8 +475,11 @@ def build(check_results: Path | None) -> None:
                 rows.append((order, price_row(None, model, latest["rates"], start, f"{page}/", note)))
                 # The front page leaves out delisted models, which their provider pages keep.
                 if state not in {"removed", "unlisted"}:
-                    overview.append((order, price_row(provider, model, latest["rates"], start,
-                                                      f"providers/{slug(provider)}/{page}/", note)))
+                    row = price_row(provider, model, latest["rates"], start,
+                                    f"providers/{slug(provider)}/{page}/", note)
+                    overview.append((order, row))
+                    if (provider, model) in FLAGSHIPS and state is None:
+                        flagships[(provider, model)] = row
         page_url = official_page(provider)
         observed = provider in observe.SOURCES
         intro = (f"model-prices checks these prices daily against [{name(provider)}'s pricing page]({page_url})."
@@ -478,7 +496,7 @@ def build(check_results: Path | None) -> None:
                                       "navigation_branch": f"providers/{slug(provider)}/"}})
             + "+++\n\n" + intro + " Prices are in US dollars per million tokens." + yuan_note(provider)
             + "\n\n"
-            + price_filter("Model") + "\n\n" + "\n".join(table_head(False) + [row for _, row in sorted(rows)]) + "\n")
+            + price_filter("Model") + "\n\n" + "\n".join(table_head() + [row for _, row in sorted(rows)]) + "\n")
         navigation.append({"title": name(provider), "path": f"providers/{slug(provider)}/",
                            "sidebar_children": False})
     (providers / "_index.md").write_text(
@@ -490,30 +508,28 @@ def build(check_results: Path | None) -> None:
             for provider in sorted(data["prices"], key=name)) + "\n")
     (CONTENT / "_index.md").write_text(
         "+++\n" + toml({"title": "LLM token prices with dated history", "template": "prices.html",
-                        "description": "Current and historical per-token prices for LLMs, checked against "
-                                       "each provider's own pricing page."})
+                        "description": "Per-token prices for LLMs from each lab's own pricing page, "
+                                       "with every past price dated and sourced."})
         + "+++\n\n"
-        "What each LLM cost per token on any date: every model's page lists each past price with when it "
-        "took effect, how that date is known, and its source. Prices come from the history of "
-        "[models.dev](https://models.dev), corrected where a provider's own pricing page differs, "
-        "and are checked against those pages daily. Price past usage at the rates in effect when it "
-        "ran, whether you pay per token or want to see what a subscription's usage would cost at "
-        "those rates, with the [calculator](calculator/), or in Python with the [model-prices package]"
-        "(https://pypi.org/project/model-prices/): `pip install model-prices`. The code is on "
-        "[GitHub](https://github.com/wakamex/model-prices), and the data is published as a [JSON "
-        "snapshot](https://github.com/wakamex/model-prices/tree/data/v1).\n\n"
-        f"Current prices for {len(overview)} models from {len(data['prices'])} providers, in US "
-        "dollars per million tokens, as of "
-        f"{data['updated_at'][:10]}. A blank cache price is charged at the input price, and free "
-        "means the provider charges nothing for that token type. Longer "
-        "prompts gives the prompt size above which a model costs more. A Since date ending in "
-        "\"or earlier\" is when tracking began. Models marked off-peak cost more at peak hours, and "
-        "those marked time of day cost less off-peak; their pages give the hours. Deprecated "
-        "models follow the current ones. Delisted models, which models.dev or their provider's "
-        "pricing page no longer lists, usually because they were retired, appear only on their "
-        "provider's page. "
-        "[Corrections](corrections/) lists every price that differs from models.dev, and why.\n\n"
-        + price_filter("Model or provider") + "\n\n" + "\n".join(table_head(True) + [row for _, row in sorted(overview)]) + "\n")
+        f"Per-token prices for {len(overview)} models from {len(data['prices'])} AI labs, read daily "
+        "from each lab's own pricing page, with every past price dated and sourced. Price a request "
+        "at the rates in effect when it ran with the [calculator](calculator/), compare "
+        "[subscription plans](plans/), or price your own usage in Python with "
+        "`pip install model-prices`.\n\n"
+        "## Flagship models\n\n"
+        f"The main labs' current models, in US dollars per million tokens, as of {data['updated_at'][:10]}.\n\n"
+        + "\n".join(table_head() + [flagships[key] for key in FLAGSHIPS if key in flagships]) + "\n\n"
+        "## All models\n\n"
+        "A blank cache price is charged at the input price, and free means the provider charges "
+        "nothing for that token type. Longer prompts gives the prompt size above which a model "
+        "costs more. A Since date ending in \"or earlier\" is when tracking began. Models marked "
+        "off-peak cost more at peak hours, and those marked time of day cost less off-peak; their "
+        "pages give the hours. Deprecated models follow the current ones, and delisted models, "
+        "usually retired, appear only on their provider's page. Where a lab's page does not state "
+        "a price, it comes from [models.dev](https://models.dev); [About the data](about/) explains "
+        "the sources and the daily checks, and [Corrections](corrections/) lists every price that "
+        "differs from models.dev, and why.\n\n"
+        + price_filter("Model or provider") + "\n\n" + "\n".join(table_head() + [row for _, row in sorted(overview)]) + "\n")
     (SITE / "data").mkdir(exist_ok=True)
     (SITE / "data" / "navigation.json").write_text(json.dumps({"groups": [
         {"id": "prices", "title": "Prices", "items": [
@@ -824,33 +840,34 @@ def benchmarks_page(plans: list[dict], now: datetime) -> str:
                   "description": "Benchmark scores against cost per task at API prices and in subscription plan dollars.",
                   "extra": {"navigation_group": "prices", "toc": False}})
     return ("+++\n" + front + "+++\n\n"
-            "Benchmarks report what a task costs at API prices. Run on a subscription, the same task "
-            "costs a share of the plan's weekly limit instead, and plans value their quota very "
-            "differently, so the ranking by cost can change. Each chart below plots score against a "
-            "cost you choose: the published cost per task in API dollars, or what the task costs in "
-            "plan dollars, at the measured rate of the plan that runs the model, or output tokens "
-            "where a benchmark gives them. A line joins each model's effort levels, the marker shows "
-            "the harness it ran in, and each model is named at its best score. A cost in plan "
-            "dollars is the API cost divided by the API "
-            "dollars a weekly quota point buys, times the plan's price per point (its monthly price "
-            "over 434.8). Tasks a week is how many such tasks a full week's limit holds. The rates "
-            "are measurements of one user's accounts, dated on the [Plans](../plans/) page, where a "
-            "converter takes any cost per task; only models whose plan rate has been measured are "
-            "shown, a model superseded by a newer version of its line that any benchmark here "
+            "Benchmarks report what a task costs at API prices, but on a subscription each task uses "
+            "up part of the plan's weekly limit, and labs give very different amounts of usage for "
+            "the same price, so the cheapest model per task can change. Each chart plots score against "
+            "the cost you choose: dollars per task at API prices, the same task in plan dollars, or "
+            "output tokens where a benchmark gives them. The plan rates are preliminary: they are "
+            "measured on one person's accounts, and the [Plans](../plans/) page gives each rate's "
+            "method and range.\n\n"
+            "<details>\n<summary>How the costs are worked out</summary>\n\n"
+            "A cost in plan dollars is the API cost divided by the API dollars a weekly quota point "
+            "buys, times the plan's price per point (its monthly price over 434.8). Tasks a week is "
+            "how many such tasks a full week's limit holds, assuming every week's limit is used in "
+            "full. A line joins each model's effort levels, the marker shows the harness it ran in, "
+            "and each model is named at its best score. Only models whose plan rate has been measured "
+            "are shown; a model superseded by a newer version of its line that any benchmark here "
             "lists, such as GPT-6.1 Sol by GPT-6.2 Sol, is left out, and a folded table under each "
-            "chart lists the rest. A benchmark run in another harness, such as Cursor, is priced as if run in the "
-            "lab's own. Artificial Analysis's figures are quoted, with attribution, from the text of "
-            "its public post; the other benchmarks publish their cost per task openly.\n\n"
-            "Choose each lab's plan below, and its discount: the API dollars a plan dollar buys on "
-            "the lab's main measured pool, which you can change. A plan measured on that pool, such "
-            "as ChatGPT Pro $200 on an account's earlier weeks, starts at its measured discount. A "
-            "plan whose name states its usage against the measured plan's, as "
-            "Anthropic's Max 5x and 20x Pro do, scales it by usage over price, so Claude Pro and "
-            "Max start at half of Ultra's; any other plan starts at the measured plan's discount. "
-            "A lab's other pools, such as Claude's Fable limit, keep their measured ratio to the "
-            "main pool. The folded tables keep the measured plans. Plan dollars assume every "
-            "week's limit is used in full, and each rate's method and measured range are on the "
-            "Plans page.\n\n" + settings + "\n\n"
+            "chart lists the rest. A benchmark run in another harness, such as Cursor, is priced as "
+            "if run in the lab's own. Artificial Analysis's figures are quoted, with attribution, "
+            "from the text of its public post; the other benchmarks publish their cost per task "
+            "openly.\n\n"
+            "Each lab's discount below is the API dollars a plan dollar buys on the lab's main "
+            "measured pool, which you can change. A plan measured on that pool, such as ChatGPT Pro "
+            "$200 on an account's earlier weeks, starts at its measured discount. A plan whose name "
+            "states its usage against the measured plan's, as Anthropic's Max 5x and 20x Pro do, "
+            "scales it by usage over price, so Claude Pro and Max start at half of Ultra's; any other "
+            "plan starts at the measured plan's discount. A lab's other pools, such as Claude's Fable "
+            "limit, keep their measured ratio to the main pool. The folded tables keep the measured "
+            "plans.\n\n</details>\n\n"
+            "Choose each lab's plan and its discount:\n\n" + settings + "\n\n"
             + "\n".join(sections) + '\n<script type="module" src="../bench-chart.js"></script>\n')
 
 

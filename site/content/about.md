@@ -10,7 +10,7 @@ model-prices records the per-token price of every model sold by the labs that se
 
 ## Sources
 
-Most prices come from the git history of [models.dev](https://github.com/sst/models.dev), an open catalog of model metadata: each commit that changed a price starts a new price from that commit's time. Models that models.dev does not list, such as Cursor's Composer models and Cognition's SWE models, are read from the provider's own pricing page, and dated by the first run that saw them. Fees and discounts that apply across a provider's models and that no page lists per model, such as a batch discount or a peak-hour multiplier, come from rules that cite the provider's documentation and the date each began.
+A token price a provider's own pricing page states comes from that page: model-prices reads each page at least daily, and a price applies from the first reading that stated it, from 2026-11-12 for most pages. Everything a page does not state, such as a tool fee or a price before the pages were first read, comes from the git history of [models.dev](https://github.com/sst/models.dev), an open catalog of model metadata, where each commit that changed a price starts a new price from that commit's time. Models that neither lists, such as Cursor's Composer models and Cognition's SWE models, are read from the provider's own pages, and dated by the first run that saw them. Fees and discounts that apply across a provider's models and that no page lists per model, such as a batch discount or a peak-hour multiplier, come from rules that cite the provider's documentation and the date each began.
 
 ## Checks
 

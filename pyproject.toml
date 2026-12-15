@@ -1,7 +1,7 @@
 [project]
 name = "model-prices"
 version = "0.0.11"
-description = "Per-token LLM prices, current and historical, from models.dev with sourced corrections"
+description = "Per-token LLM prices, current and historical, read from each lab's own pricing page"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE", "data/LICENSE.models.dev"]

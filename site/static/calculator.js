@@ -18,7 +18,11 @@ fill(field("provider"),
 
 const updateModels = () => {
   const listed = byProvider[field("provider").value] || [];
-  fill(field("model"), listed.map((entry) => [entry.model, entry.model]), params.get("model"));
+  // A model named in the address, or else the lab's first flagship model, or else its first.
+  const flagship = listed.filter((entry) => entry.flagship !== undefined)
+    .sort((a, b) => a.flagship - b.flagship)[0];
+  fill(field("model"), listed.map((entry) => [entry.model, entry.model]),
+    params.get("model") || flagship?.model);
   updateModes();
 };
 const updateModes = () => {
