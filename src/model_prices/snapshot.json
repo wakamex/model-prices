@@ -112,8 +112,8 @@
   }
  ],
  "models_dev": {
-  "commit": "c7b34c0c9a857f8fe0c05faef7e1aa8b9aa7737d",
-  "committed_at": "2026-12-15T16:49:37Z",
+  "commit": "ea73d72e1e5290b694ff2b874f239e36315add96",
+  "committed_at": "2026-12-15T17:12:53Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -62131,7 +62131,7 @@
    "hy4-preview": "removed"
   },
   "thinkingmachines": {
-   "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4": "deprecated",
+   "thinkingmachines/Inkling-Small:peft:262144:sampling-nvfp4": "removed",
    "thinkingmachines/Inkling:peft:262144:sampling-nvfp4": "removed"
   },
   "upstage": {
@@ -62186,5 +62186,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-15T16:53:59Z"
+ "updated_at": "2026-12-15T17:14:36Z"
 }
