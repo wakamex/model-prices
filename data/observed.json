@@ -3109,6 +3109,19 @@
     }
    ]
   },
+  "perplexity": {
+   "hydra-1-flash": [
+    {
+     "rates": {
+      "cache_read": 0.03,
+      "input": 0.15,
+      "output": 0.5
+     },
+     "source": "https://docs.perplexity.ai/docs/agent-api/models.md",
+     "valid_from": "2026-12-16T18:55:31Z"
+    }
+   ]
+  },
   "sakana": {
    "fugu": [
     {
