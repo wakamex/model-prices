@@ -2107,6 +2107,40 @@
      "valid_from": "2026-12-15T21:43:11Z"
     }
    ],
+   "gemini-live-1": [
+    {
+     "rates": {
+      "cache_read": 0.0375,
+      "input": 0.75,
+      "modalities": {
+       "audio": {
+        "cache_read": 0.15,
+        "input": 3.0,
+        "output": 12.0
+       },
+       "image": {
+        "cache_read": 0.05,
+        "input": 1.0
+       },
+       "text": {
+        "cache_read": 0.0375,
+        "input": 0.75,
+        "output": 4.5
+       },
+       "video": {
+        "cache_read": 0.05,
+        "input": 1.0
+       }
+      },
+      "output": 4.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+     "valid_from": "2026-12-16T20:12:07Z"
+    }
+   ],
    "gemini-nano-banana-2.1": [
     {
      "rates": {
