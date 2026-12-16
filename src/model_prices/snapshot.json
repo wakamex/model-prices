@@ -57312,6 +57312,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-03T05:35:31Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:42:39Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-16T00:42:39Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:45:37Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-16T00:45:37Z"
      }
     ]
    },
@@ -62326,5 +62348,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-15T21:43:45Z"
+ "updated_at": "2026-12-16T00:46:25Z"
 }

@@ -3391,6 +3391,15 @@
      },
      "source": "https://www.upstage.ai/pricing",
      "valid_from": "2026-12-03T05:35:31Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.003,
+      "input": 0.03,
+      "output": 0.12
+     },
+     "source": "https://www.upstage.ai/pricing",
+     "valid_from": "2026-12-16T00:45:37Z"
     }
    ],
    "solar-mini-4.5-preview": [
