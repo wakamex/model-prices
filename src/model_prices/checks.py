@@ -1468,9 +1468,13 @@ def ark_rows(markdown: str, heading: str, provider: str,
     """The rows of a pricing table on BytePlus's or Volcengine's ModelArk docs, as
     (model, pricing condition, {field: price}); a row that continues a model's tiers
     repeats its name, and "-" is no price."""
-    # Since 2026-12-12 Volcengine puts the table under a "### 计费单价" subheading, so the
-    # section runs to the next heading of its level and its first table is read.
-    section = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^#{{1,2}} |\Z)", markdown, re.M | re.S)
+    # Since 2026-12-12 Volcengine puts the table under a "计费单价" subheading, and since
+    # 2026-12-16 its section headings are a level lower, "### 在线推理（常规）", so the section
+    # is found at any level, runs to the next heading of its level or above, and its first
+    # table is read.
+    found = re.search(rf"^(#+) {re.escape(heading)}\n", markdown, re.M)
+    level = len(found.group(1)) if found else 0
+    section = re.search(rf"(.*?)(?=^#{{1,{level}}} |\Z)", markdown[found.end():], re.M | re.S) if found else None
     table = re.search(r"^\|.*?(?=^[^|]|\Z)", section.group(1) if section else "", re.M | re.S)
     lines = (table.group(0) if table else "").splitlines()
     rows = [line.strip().removeprefix("|").removesuffix("|").split("|") for line in lines]

@@ -361,6 +361,10 @@ class CheckTests(unittest.TestCase):
                 "| 注 | 9.00 | 9.00 |\n## 在线推理（低延迟）\n")
         rows = checks.ark_rows(page, "在线推理（常规）", "volcengine", {"输入": "input", "输出": "output"})
         self.assertEqual([row[0] for row in rows], ["doubao-x"])
+        # Since 2026-12-16 the headings are a level lower.
+        lower = page.replace("## ", "### ").replace("### 计费单价", "#### 计费单价").replace("### 补充说明", "#### 补充说明")
+        self.assertEqual([row[0] for row in checks.ark_rows(lower, "在线推理（常规）", "volcengine",
+                                                           {"输入": "input", "输出": "output"})], ["doubao-x"])
 
     def test_meta_grid_titled_without_a_trailing_unit_is_read(self):
         # Muse Ember's grid on 2026-12-08: "Mtok cached input" before input and output.
