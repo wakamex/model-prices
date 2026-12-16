@@ -707,6 +707,14 @@ class CheckTests(unittest.TestCase):
         # "$0.75 (text) $3.00 or $0.005/min (audio)": only the text price counts.
         self.assertEqual(google[("gemini-3.1-flash-live-preview", "input", None, None)], 0.75)
 
+    def test_google_cells_with_approximate_per_minute_prices_and_sampling_notes(self):
+        # Gemini Live 1's input cell of 2026-12-16.
+        cell = "$0.75 (text) $3.00 or $0.005/min (audio) $1.00 or ~$0.015/min (image/video at 1 FPS)"
+        now = datetime(2026, 12, 16, tzinfo=timezone.utc)
+        self.assertEqual(checks._google_price(cell, now), [(0.75, None)])
+        self.assertEqual(sorted(checks._google_by_modality(cell, now)),
+                         [("audio", 3.0, None), ("image", 1.0, None), ("text", 0.75, None), ("video", 1.0, None)])
+
     def test_google_media_models_price_their_generated_output(self):
         google = _prices("google")
 

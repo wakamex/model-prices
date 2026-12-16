@@ -1057,9 +1057,17 @@ _GOOGLE_MODALITIES = {"text": "text", "thinking": "text", "image": "image", "ima
                       "audio": "audio", "video": "video"}
 
 
+def _without_per_minute(cell: str) -> str:
+    """A Paid Tier cell without the per-minute alternative between an amount and its
+    modality, "$3.00 or $0.005/min (audio)", or an approximate one, "$1.00 or ~$0.015/min
+    (image/video at 1 FPS)", so each amount stays next to its own modality."""
+    return re.sub(r"\s+or\s+~?\$[0-9]+(?:\.[0-9]+)?/min", "", cell)
+
+
 def _google_modalities(qualifier: str) -> set[str]:
-    """The modalities an amount's qualifier names, such as "(text / image)", as written."""
-    listed = re.search(r"\(([a-z /]+)\)", qualifier)
+    """The modalities an amount's qualifier names, such as "(text / image)", as written; a
+    label can end with how they are sampled, as "(image/video at 1 FPS)"."""
+    listed = re.search(r"\(([a-z /]+?)(?:\s+at\s+[^)]*)?\)", qualifier)
     return set(re.split(r"\s*/\s*|\s+and\s+", listed.group(1))) if listed else set()
 
 
@@ -1067,7 +1075,7 @@ def _google_by_modality(cell: str, today: datetime) -> list[tuple[str, float, in
     """The price a Paid Tier cell states for each modality it names, in effect today, as
     (modality, price, tier size): "$0.75 (text) $3.00 or $0.005/min (audio)" gives text and
     audio prices. Amounts per item or per hour are left out."""
-    cell = re.sub(r"\s+or\s+\$[0-9]+(?:\.[0-9]+)?/min", "", cell.replace("\\<", "<").replace("\\>", ">"))
+    cell = _without_per_minute(cell.replace("\\<", "<").replace("\\>", ">"))
     found = []
     for amount, qualifier in re.findall(r"\$([0-9]+(?:\.[0-9]+)?)([^$]*)", cell):
         # A label with a footnote mark prices an item, as in Gemini 3 Pro Image's batch
@@ -1100,9 +1108,7 @@ def _google_price(cell: str, today: datetime,
     only per item, as batch tables do, gives no price.
     """
     cell = cell.replace("\\<", "<").replace("\\>", ">")
-    # A per-minute alternative sits between an amount and its modality: "$3.00 or $0.005/min
-    # (audio)". Dropping it leaves each amount next to its own modality.
-    cell = re.sub(r"\s+or\s+\$[0-9]+(?:\.[0-9]+)?/min", "", cell)
+    cell = _without_per_minute(cell)
     entries = []
     per_item = False
     for amount, qualifier in re.findall(r"\$([0-9]+(?:\.[0-9]+)?)([^$]*)", cell):
