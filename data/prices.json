@@ -13991,6 +13991,25 @@
       "output": 0.4
      },
      "valid_from": "2026-12-08T06:06:44Z"
+    },
+    {
+     "commit": "dc1eb181cb42",
+     "rates": {
+      "cache_read": 0.003,
+      "input": 0.03,
+      "output": 0.12
+     },
+     "valid_from": "2026-12-16T19:59:44Z"
+    },
+    {
+     "commit": "dc1eb181cb42",
+     "rates": {
+      "cache_read": 0.008,
+      "input": 0.08,
+      "output": 0.32
+     },
+     "scheduled": true,
+     "valid_from": "2027-01-07T00:00:00Z"
     }
    ],
    "solar-mini4": [
@@ -17122,8 +17141,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "1ee3718f68c3fa3fb2bc34888ec0f4011553b5d7",
- "source_committed_at": "2026-12-16T11:02:36Z",
+ "source_commit": "48316fc1817183b09ed515938f9d6c2e5e1045ea",
+ "source_committed_at": "2026-12-16T20:01:00Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
