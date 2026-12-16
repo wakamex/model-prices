@@ -832,14 +832,17 @@ def parse_inception(text: str, today: datetime) -> list[Observed]:
     return found
 
 
+# A promotional window: its start, its end unless it runs on, and its prices or "free".
 _UPSTAGE_WINDOW = re.compile(
-    r"(\d{4}-\d\d-\d\dT[\d:]+Z) \| (\d{4}-\d\d-\d\dT[\d:]+Z) \| "
+    r"(\d{4}-\d\d-\d\dT[\d:]+Z) \| (?:(\d{4}-\d\d-\d\dT[\d:]+Z) \| )?"
     r"(free|input=([0-9.]+) \| cached=([0-9.]+) \| output=([0-9.]+))")
 
 
 def parse_upstage(text: str, today: datetime) -> list[Observed]:
     """Read Upstage's LLM price cards: a list price, and dated promotional windows whose
-    prices apply instead within them."""
+    prices apply instead within them; the last can run on without an end, as Solar Mini
+    4.5's "2027-01-07" price does. Each later window start or end is also given as the
+    price announced from then, so the change is scheduled before it happens."""
     found = []
     card = re.compile(
         r"((?:Solar|Syn) [^|]+?) \|(?: New \|)? [^|]+ \|(?: \* End of service[^|]* \|)? "
@@ -849,13 +852,23 @@ def parse_upstage(text: str, today: datetime) -> list[Observed]:
     chunks = re.split(r"\| (?=(?:Solar|Syn) )", _html_text(text))
     cards = (match.groups() for match in map(card.match, chunks) if match)
     for name, prompt, cached, completion, windows in cards:
-        prices = {"input": float(prompt), "cache_read": float(cached), "output": float(completion)}
-        for start, end, kind, w_in, w_cached, w_out in _UPSTAGE_WINDOW.findall(windows):
-            if _parse_time(start) <= today < _parse_time(end):
-                prices = ({field: 0.0 for field in prices} if kind == "free" else
-                          {"input": float(w_in), "cache_read": float(w_cached), "output": float(w_out)})
+        listed = {"input": float(prompt), "cache_read": float(cached), "output": float(completion)}
+        spans = [(_parse_time(start), _parse_time(end) if end else None,
+                  {field: 0.0 for field in listed} if kind == "free" else
+                  {"input": float(w_in), "cache_read": float(w_cached), "output": float(w_out)})
+                 for start, end, kind, w_in, w_cached, w_out in _UPSTAGE_WINDOW.findall(windows)]
+
+        def at(moment: datetime) -> dict[str, float]:
+            return next((prices for start, end, prices in spans
+                         if start <= moment and (end is None or moment < end)), listed)
+
         model = _display_id("upstage", name)
-        found += [Observed("upstage", model, field, value) for field, value in prices.items()]
+        found += [Observed("upstage", model, field, value) for field, value in at(today).items()]
+        changes = sorted({moment for start, end, _ in spans for moment in (start, end)
+                          if moment is not None and moment > today})
+        found += [Observed("upstage", model, field, value,
+                           at=moment.isoformat().replace("+00:00", "Z"))
+                  for moment in changes for field, value in at(moment).items()]
     return found
 
 

@@ -57271,6 +57271,25 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:15:10Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.005,
+       "input": 0.05,
+       "output": 0.2,
+       "source": "https://web.archive.org/web/20261122133857/https://www.upstage.ai/pricing/api",
+       "valid_from": "2026-11-22T13:38:57Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.01,
+       "input": 0.1,
+       "output": 0.4,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-11-12T05:15:10Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-11-22T13:38:57Z"
      }
     ]
    },
@@ -57319,6 +57338,33 @@
        "input": 0.03,
        "output": 0.12,
        "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.001,
+       "input": 0.01,
+       "output": 0.04,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-03T05:35:31Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-16T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
        "valid_from": "2026-12-16T00:42:39Z",
        "valid_from_basis": "first observed"
       },
@@ -57330,10 +57376,37 @@
        "input": 0.03,
        "output": 0.12,
        "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
        "valid_from": "2026-12-16T00:45:37Z",
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-16T00:45:37Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.008,
+       "input": 0.08,
+       "output": 0.32,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2027-01-07T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.003,
+       "input": 0.03,
+       "output": 0.12,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-12-16T00:45:37Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2027-01-07T00:00:00Z"
      }
     ]
    },
@@ -57541,6 +57614,14 @@
      },
      {
       "rates": {
+       "cache_read": 0.03,
+       "input": 0.15,
+       "output": 0.6,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-10-20T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
        "cache_read": 0.06,
        "input": 0.3,
        "output": 1.2,
@@ -57552,6 +57633,14 @@
      },
      {
       "rates": {
+       "cache_read": 0.03,
+       "input": 0.15,
+       "output": 0.6,
+       "source": "https://www.upstage.ai/pricing",
+       "valid_from": "2026-10-20T00:00:00Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
        "cache_read": 0.06,
        "input": 0.3,
        "output": 1.2,
@@ -62348,5 +62437,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-16T00:46:25Z"
+ "updated_at": "2026-12-16T01:01:42Z"
 }

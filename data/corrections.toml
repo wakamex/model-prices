@@ -871,6 +871,51 @@ note = "Upstage's pricing page lists Solar Pro 4 at input=0.09, cached=0.018, ou
 
 [[correction]]
 provider = "upstage"
+model = "solar-pro4"
+valid_from = "2026-10-20T00:00:00Z"
+input = 0.15
+output = 0.6
+cache_read = 0.03
+replaces = { input = 0.3, output = 1.2, cache_read = 0.06 }
+source = "https://www.upstage.ai/pricing"
+note = "Upstage's pricing page lists Solar Pro 4 at input=0.15, cached=0.03, output=0.60 per 1M tokens from 2026-10-20T00:00:00Z with no end, and shows it as \"50% off until further notice\", the $0.30, $0.06 and $1.20 list prices struck through. Every archived copy since 2026-10-11 gives the open-ended price, from the date the window before it ends (https://web.archive.org/web/20261011034744/https://www.upstage.ai/pricing/api, https://web.archive.org/web/20261122133857/https://www.upstage.ai/pricing/api). Its contributor mode, 70% off, is not modeled."
+
+[[correction]]
+provider = "upstage"
+model = "solar-mini-4"
+valid_from = "2026-11-22T13:38:57Z"
+input = 0.05
+output = 0.2
+cache_read = 0.005
+replaces = {}
+source = "https://web.archive.org/web/20261122133857/https://www.upstage.ai/pricing/api"
+note = "Upstage's pricing page lists Solar Mini 4 at input=0.05, cached=0.005, output=0.20 per 1M tokens from 2026-10-11T00:00:00Z with no end, shown as the $0.10, $0.01 and $0.40 list prices struck through, in the archived copy of 2026-11-22T13:38:57Z and since. The copy of 2026-10-28 ended that window on 2026-10-23, after which the list price applied, so the discounted price starts at the first copy that shows it open-ended."
+
+[[correction]]
+provider = "upstage"
+model = "solar-mini-4.5"
+valid_from = "2026-12-16T00:00:00Z"
+valid_until = "2027-01-07T00:00:00Z"
+input = 0.03
+output = 0.12
+cache_read = 0.003
+replaces = {}
+source = "https://www.upstage.ai/pricing"
+note = "Upstage's pricing page lists Solar Mini 4.5 at input=0.03, cached=0.003, output=0.12 per 1M tokens from 2026-12-16T00:00:00Z to 2027-01-07T00:00:00Z, its 70% launch discount, after 90% from 2026-11-23T05:00:00Z. Readings of the page show the new price from 00:45 UTC that day; the page's own start time dates it."
+
+[[correction]]
+provider = "upstage"
+model = "solar-mini-4.5"
+valid_from = "2027-01-07T00:00:00Z"
+input = 0.08
+output = 0.32
+cache_read = 0.008
+replaces = {}
+source = "https://www.upstage.ai/pricing"
+note = "Upstage's pricing page lists Solar Mini 4.5 at input=0.08, cached=0.008, output=0.32 per 1M tokens from 2027-01-07T00:00:00Z with no end, after its 70% launch discount, which the page shows \"until 2027-01-06 (UTC)\", and before it, from 2026-12-16T00:00:00Z, at input=0.03, cached=0.003, output=0.12. The list price is $0.10, $0.01 and $0.40."
+
+[[correction]]
+provider = "upstage"
 model = "solar-pro3"
 valid_from = "2026-10-07T00:00:00Z"
 input = 0.15

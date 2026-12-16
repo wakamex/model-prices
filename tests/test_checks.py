@@ -587,11 +587,25 @@ class CheckTests(unittest.TestCase):
         def solar_pro4(day):
             moment = datetime.fromisoformat(f"{day}T12:00:00+00:00")
             return {item.field: item.value for item in checks.parse_upstage(page, moment)
-                    if item.model == "solar-pro4"}
+                    if item.model == "solar-pro4" and item.at is None}
         self.assertEqual(solar_pro4("2026-08-08")["input"], 0.0)
         self.assertEqual(solar_pro4("2026-08-20"), {"input": 0.03, "cache_read": 0.006,
                                                     "output": 0.12})
-        self.assertEqual(solar_pro4("2026-10-15")["output"], 1.2)
+        self.assertEqual(solar_pro4("2026-10-15")["output"], 0.36)
+        # A window without an end runs on, and its start is announced before it.
+        self.assertEqual(solar_pro4("2026-10-25")["output"], 0.6)
+        # Solar Mini 4.5's card on 2026-12-15, launched after the fixture's date.
+        mini = ("<html><body>"
+                '<div><h3>Solar Mini 4.5</h3><span>New</span><p>Compact LLM with stronger agentic performance</p>'
+                '<dl><dt>Input</dt><dd>0.10</dd><dd>1M tokens</dd><dt>Input(Cached)</dt><dd>0.01</dd><dd>1M tokens</dd><dt>Output</dt><dd>0.40</dd><dd>1M tokens</dd></dl>'
+                '<ul><li><span>2026-11-23T05:00:00Z</span><span>2026-12-16T00:00:00Z</span><span>input=0.01</span><span>cached=0.001</span><span>output=0.04</span><span>note=short</span></li>'
+                '<li><span>2026-12-16T00:00:00Z</span><span>2027-01-07T00:00:00Z</span><span>input=0.03</span><span>cached=0.003</span><span>output=0.12</span><span>note=short</span></li>'
+                '<li><span>2027-01-07T00:00:00Z</span><span>input=0.08</span><span>cached=0.008</span><span>output=0.32</span></li></ul></div>'
+                "</body></html>")
+        announced = {(item.at, item.field): item.value for item in checks.parse_upstage(
+            mini, datetime(2026, 12, 15, tzinfo=timezone.utc)) if item.model == "solar-mini-4.5"}
+        self.assertEqual((announced[("2026-12-16T00:00:00Z", "input")], announced[("2027-01-07T00:00:00Z", "input")],
+                          announced[(None, "input")]), (0.03, 0.08, 0.01))
         # "Solar Pro 4" is models.dev's solar-pro4.
         self.assertIn(("solar-pro4", "input", None, None), _prices("upstage"))
 
