@@ -6857,6 +6857,15 @@
      },
      "source": "https://www.upstage.ai/pricing",
      "valid_from": "2026-11-12T05:15:10Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.005,
+      "input": 0.05,
+      "output": 0.2
+     },
+     "source": "https://www.upstage.ai/pricing",
+     "valid_from": "2026-11-16T08:35:00Z"
     }
    ],
    "solar-mini-4.5": [
@@ -6875,8 +6884,19 @@
       "input": 0.03,
       "output": 0.12
      },
+     "scheduled": true,
      "source": "https://www.upstage.ai/pricing",
-     "valid_from": "2026-12-16T00:42:39Z"
+     "valid_from": "2026-12-16T00:00:00Z"
+    },
+    {
+     "rates": {
+      "cache_read": 0.008,
+      "input": 0.08,
+      "output": 0.32
+     },
+     "scheduled": true,
+     "source": "https://www.upstage.ai/pricing",
+     "valid_from": "2027-01-07T00:00:00Z"
     }
    ],
    "solar-mini-4.5-preview": [
@@ -6915,9 +6935,9 @@
    "solar-pro4": [
     {
      "rates": {
-      "cache_read": 0.06,
-      "input": 0.3,
-      "output": 1.2
+      "cache_read": 0.03,
+      "input": 0.15,
+      "output": 0.6
      },
      "source": "https://www.upstage.ai/pricing",
      "valid_from": "2026-11-12T05:15:10Z"
