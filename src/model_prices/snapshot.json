@@ -28473,6 +28473,110 @@
      }
     ]
    },
+   "mistral-5-0-flash": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.025,
+       "input": 0.21,
+       "output": 0.6,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:06:34Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.025,
+       "input": 0.21,
+       "output": 0.6,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:09:56Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-17T18:09:56Z"
+     }
+    ]
+   },
+   "mistral-5-0-nano": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.105,
+       "output": 0.3,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:06:34Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.105,
+       "output": 0.3,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:09:56Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-17T18:09:56Z"
+     }
+    ]
+   },
+   "mistral-5-flash": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.025,
+       "input": 0.21,
+       "output": 0.6,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:06:34Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.025,
+       "input": 0.21,
+       "output": 0.6,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:09:56Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-17T18:09:56Z"
+     }
+    ]
+   },
+   "mistral-5-nano": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.105,
+       "output": 0.3,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:06:34Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": null
+     },
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.105,
+       "output": 0.3,
+       "source": "https://mistral.ai/pricing/api",
+       "valid_from": "2026-12-17T18:09:56Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-17T18:09:56Z"
+     }
+    ]
+   },
    "mistral-embed": {
     "standard": [
      {
@@ -62748,5 +62852,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-17T17:40:55Z"
+ "updated_at": "2026-12-17T18:10:43Z"
 }

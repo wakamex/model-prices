@@ -4120,6 +4120,50 @@
      "valid_from": "2026-11-24T17:20:46Z"
     }
    ],
+   "mistral-5-0-flash": [
+    {
+     "rates": {
+      "cache_read": 0.025,
+      "input": 0.21,
+      "output": 0.6
+     },
+     "source": "https://mistral.ai/pricing/api",
+     "valid_from": "2026-12-17T18:06:34Z"
+    }
+   ],
+   "mistral-5-0-nano": [
+    {
+     "rates": {
+      "cache_read": 0.0125,
+      "input": 0.105,
+      "output": 0.3
+     },
+     "source": "https://mistral.ai/pricing/api",
+     "valid_from": "2026-12-17T18:06:34Z"
+    }
+   ],
+   "mistral-5-flash": [
+    {
+     "rates": {
+      "cache_read": 0.025,
+      "input": 0.21,
+      "output": 0.6
+     },
+     "source": "https://mistral.ai/pricing/api",
+     "valid_from": "2026-12-17T18:06:34Z"
+    }
+   ],
+   "mistral-5-nano": [
+    {
+     "rates": {
+      "cache_read": 0.0125,
+      "input": 0.105,
+      "output": 0.3
+     },
+     "source": "https://mistral.ai/pricing/api",
+     "valid_from": "2026-12-17T18:06:34Z"
+    }
+   ],
    "mistral-embed": [
     {
      "rates": {
