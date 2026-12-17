@@ -366,6 +366,19 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([row[0] for row in checks.ark_rows(lower, "在线推理（常规）", "volcengine",
                                                            {"输入": "input", "输出": "output"})], ["doubao-x"])
 
+    def test_meta_grids_priced_per_image_or_second_are_skipped(self):
+        # Muse Image 2's and Muse Video 2's grids of 2026-12-17 price per image and per second.
+        image = "Models and pricing | Model | Cost | muse-image-2.0 | $0.01/image | Cookbooks and quickstarts | Read"
+        video = "Models and pricing | Model | Input | Output | muse-video-2.0 | $0.08/sec | $0.08/sec | Cookbooks"
+        tokens = ("Models and pricing | Model | Context window | Mtok cached input | Mtok input | Mtok output | "
+                  "muse-ember-1.1 | 1M | $0.002 | $0.07 | $0.35 | Cookbooks")
+        self.assertTrue(checks._meta_per_unit("| " + image))
+        self.assertTrue(checks._meta_per_unit("| " + video))
+        self.assertFalse(checks._meta_per_unit("| " + tokens))
+        index = '<a href="/models/muse-image/">Muse Image</a>'
+        self.assertEqual(checks.parse_meta(index, TODAY, lambda url: "<p>Models and pricing</p><table><tr><th>Model</th>"
+                                           "<th>Cost</th></tr><tr><td>muse-image-2.0</td><td>$0.01/image</td></tr></table>"), [])
+
     def test_meta_grid_titled_without_a_trailing_unit_is_read(self):
         # Muse Ember's grid on 2026-12-08: "Mtok cached input" before input and output.
         index = '<a href="/models/muse-ember/">Muse Ember</a>'

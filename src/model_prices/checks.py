@@ -10,6 +10,7 @@ from dataclasses import asdict, dataclass, replace
 from datetime import datetime, timedelta, timezone
 import gzip
 import html
+import itertools
 import http.client
 import inspect
 import json
@@ -905,18 +906,37 @@ _META_COLUMNS = {"Input (Mtok)": "input", "Mtok input": "input",
                  "Output (Mtok)": "output", "Mtok output": "output"}
 
 
+def _meta_per_unit(page: str) -> bool:
+    """Whether a model page's pricing grid gives every price per unit, "$0.08/sec": its
+    titles run from "Model" to the first model id, then each row is a model id and a cell
+    per title."""
+    cells = page.split("| Models and pricing | Model | ", 1)[-1].split(" | ")
+    titles = list(itertools.takewhile(lambda cell: not cell.startswith("muse-"), cells))
+    prices = []
+    rest = cells[len(titles):]
+    while rest and rest[0].startswith("muse-"):
+        prices += rest[1:len(titles) + 1]
+        rest = rest[len(titles) + 1:]
+    return bool(prices) and all(re.fullmatch(r"\$[0-9.]+/[a-z]+", cell) for cell in prices)
+
+
 def parse_meta(text: str, today: datetime, get: Callable[[str], str]) -> list[Observed]:
     """Read the "Models and pricing" grid on each Muse model page the Meta developer site
     links: model id, a description, context window, then input, cached input, and output in
     the order the header names them. A description such as ">200k context" is the tier above
     200K tokens. A model sold only through a Muse Code subscription, such as
-    muse-wonder-full-1.0, lists "-" and gives no price."""
+    muse-wonder-full-1.0, lists "-" and gives no price, and a grid that prices each model
+    per image is skipped."""
     titles = "|".join(re.escape(title) for title in _META_COLUMNS)
     found = []
     # The site writes model links with or without a trailing slash.
     for path in sorted({f"{path}/" for path in re.findall(r'href="(/models/muse-[a-z0-9-]+)/?"', text)}):
         page = _html_text(get(META_SITE + path))
         if "| Models and pricing |" not in page:
+            continue
+        # A grid that prices each model per item or per second, as Muse Image 2's
+        # "$0.01/image" and Muse Video 2's "$0.08/sec" since 2026-12-17, has no per-token price.
+        if _meta_per_unit(page):
             continue
         header = re.search(rf"\| Models and pricing \| Model \| Context window(?: \(Mtok\))? \| "
                            rf"({titles}) \| ({titles}) \| ({titles}) \|", page)
