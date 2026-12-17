@@ -11,10 +11,6 @@
   "google": {
    "gemini-3.1-pro-preview": "gemini-pro-latest"
   },
-  "meta": {
-   "muse-spark-1.2": "muse-spark-1.2-contributor",
-   "muse-spark-1.3": "muse-spark-1.3-contributor"
-  },
   "minimax": {
    "MiniMax-H3": "MiniMax-H3-MG"
   },
@@ -17175,8 +17171,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "ac559a5dc912eb0a2321abe88f43461da4705ce9",
- "source_committed_at": "2026-12-17T14:26:44Z",
+ "source_commit": "f038984de6629ab7e4f7b50feeb08934f3c4d285",
+ "source_committed_at": "2026-12-17T15:57:56Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17323,8 +17319,8 @@
    "LongCat-2.5-Preview": "removed"
   },
   "meta": {
-   "muse-spark-1.2-contributor": "deprecated",
-   "muse-spark-1.3-contributor": "deprecated"
+   "muse-spark-1.2-contributor": "removed",
+   "muse-spark-1.3-contributor": "removed"
   },
   "minimax": {
    "MiniMax-M2": "deprecated",
