@@ -114,8 +114,8 @@
   }
  ],
  "models_dev": {
-  "commit": "48316fc1817183b09ed515938f9d6c2e5e1045ea",
-  "committed_at": "2026-12-16T20:01:00Z",
+  "commit": "ac559a5dc912eb0a2321abe88f43461da4705ce9",
+  "committed_at": "2026-12-17T14:26:44Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -24789,6 +24789,40 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-12-16T20:12:15Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.15,
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "cache_read": 0.05,
+         "input": 1.0
+        },
+        "text": {
+         "cache_read": 0.0375,
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "cache_read": 0.05,
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://github.com/sst/models.dev/commit/ac559a5dc912",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-17T14:26:44Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": "2026-12-17T14:26:44Z"
      }
     ]
    },
@@ -62644,5 +62678,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-17T08:15:03Z"
+ "updated_at": "2026-12-17T14:28:46Z"
 }

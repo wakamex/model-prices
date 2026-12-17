@@ -6604,6 +6604,40 @@
      "valid_from": "2026-11-24T17:21:52Z"
     }
    ],
+   "gemini-live-1": [
+    {
+     "commit": "ac559a5dc912",
+     "rates": {
+      "cache_read": 0.0375,
+      "input": 0.75,
+      "modalities": {
+       "audio": {
+        "cache_read": 0.15,
+        "input": 3.0,
+        "output": 12.0
+       },
+       "image": {
+        "cache_read": 0.05,
+        "input": 1.0
+       },
+       "text": {
+        "cache_read": 0.0375,
+        "input": 0.75,
+        "output": 4.5
+       },
+       "video": {
+        "cache_read": 0.05,
+        "input": 1.0
+       }
+      },
+      "output": 4.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-17T14:26:44Z"
+    }
+   ],
    "gemini-live-2.5-flash": [
     {
      "commit": "d4ac99304bd3",
@@ -17141,8 +17175,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "48316fc1817183b09ed515938f9d6c2e5e1045ea",
- "source_committed_at": "2026-12-16T20:01:00Z",
+ "source_commit": "ac559a5dc912eb0a2321abe88f43461da4705ce9",
+ "source_committed_at": "2026-12-17T14:26:44Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
