@@ -13584,6 +13584,17 @@
      },
      "valid_from": "2026-09-02T18:53:25Z"
     }
+   ],
+   "sensenova-6.9-flash": [
+    {
+     "commit": "20eb3af8f5dc",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.6
+     },
+     "valid_from": "2026-12-17T17:31:18Z"
+    }
    ]
   },
   "stepfun-ai": {
@@ -17201,8 +17212,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "63d0bcb064c5c9782f3f00303c6750bbaa6dbaad",
- "source_committed_at": "2026-12-17T17:22:11Z",
+ "source_commit": "c291b2ce55cfaa4ddf8a0c4c0a3286d6de0c18d1",
+ "source_committed_at": "2026-12-17T17:34:01Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",

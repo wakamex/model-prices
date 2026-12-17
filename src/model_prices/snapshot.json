@@ -110,8 +110,8 @@
   }
  ],
  "models_dev": {
-  "commit": "63d0bcb064c5c9782f3f00303c6750bbaa6dbaad",
-  "committed_at": "2026-12-17T17:22:11Z",
+  "commit": "c291b2ce55cfaa4ddf8a0c4c0a3286d6de0c18d1",
+  "committed_at": "2026-12-17T17:34:01Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -56243,6 +56243,21 @@
       "start": null
      }
     ]
+   },
+   "sensenova-6.9-flash": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 0.6,
+       "source": "https://github.com/sst/models.dev/commit/20eb3af8f5dc",
+       "valid_from": "2026-12-17T17:31:18Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
    }
   },
   "stepfun-ai": {
@@ -62733,5 +62748,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-17T17:30:05Z"
+ "updated_at": "2026-12-17T17:40:55Z"
 }
