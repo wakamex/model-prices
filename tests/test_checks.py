@@ -366,6 +366,15 @@ class CheckTests(unittest.TestCase):
         self.assertEqual([row[0] for row in checks.ark_rows(lower, "在线推理（常规）", "volcengine",
                                                            {"输入": "input", "输出": "output"})], ["doubao-x"])
 
+    def test_minimax_us_hosting_rows_are_not_the_models_own_prices(self):
+        # MiniMax's table of 2026-12-17 adds a row per model for its US endpoint.
+        page = ("| **Model** | **Input** \\$ / M tokens | **Output** \\$ / M tokens | **Prompt caching Read** \\$ / M tokens |\n"
+                "| :- | :-: | :-: | :-: |\n| **MiniMax-M4** | \\$0.80 | \\$3.10 | \\$0.05 |\n"
+                "| **MiniMax-M4** US Hosting (by partners) | \\$1.20 | \\$4.65 | \\$0.075 |\n")
+        found = {(item.model, item.field): item.value for item in checks.parse_minimax(page, TODAY)}
+        self.assertEqual(found, {("MiniMax-M4", "input"): 0.8, ("MiniMax-M4", "output"): 3.1,
+                                 ("MiniMax-M4", "cache_read"): 0.05})
+
     def test_meta_grids_priced_per_image_or_second_are_skipped(self):
         # Muse Image 2's and Muse Video 2's grids of 2026-12-17 price per image and per second.
         image = "Models and pricing | Model | Cost | muse-image-2.0 | $0.01/image | Cookbooks and quickstarts | Read"

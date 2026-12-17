@@ -130,6 +130,7 @@ VERSIONS = {
                   # date, announced before it.
     "alibaba": 3,  # The tier column "Number of input tokens per request" and the discount label
                    # "(limited-time 20% discount)" are read, since 2026-12-09.
+    "minimax": 2,  # A "US Hosting (by partners)" row is a regional price, not the model's own.
     "upstage": 2,  # A promotional window's later start or end is announced, and the last window
                    # can run on without an end.
 }

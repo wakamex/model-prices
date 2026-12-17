@@ -610,7 +610,9 @@ def parse_minimax(text: str, today: datetime) -> list[Observed]:
             continue
         for row in rows:
             name = re.match(r"\*\*([^*]+)\*\*(.*)", row[0])
-            if name is None:
+            # A "US Hosting (by partners)" row, since 2026-12-17, prices the model's US endpoint,
+            # a regional factor data/corrections.toml gives.
+            if name is None or "US Hosting" in name.group(2):
                 continue
             tier = re.search(r">\s*([0-9]+)k input tokens", name.group(2))
             for title, field in columns.items():

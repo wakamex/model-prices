@@ -870,6 +870,32 @@ source = "https://www.upstage.ai/pricing"
 note = "Upstage's pricing page lists Solar Pro 4 at input=0.09, cached=0.018, output=0.36 per 1M tokens from 2026-09-11T00:00:00Z to 2026-10-20T00:00:00Z. The page gave 2026-10-11T00:00:00Z as the end until it extended the window, by 2026-10-13."
 
 [[correction]]
+provider = "minimax"
+model = "MiniMax-M4"
+valid_from = "2026-12-17T08:03:33Z"
+input = 0.8
+output = 3.1
+cache_read = 0.05
+tools = { web_search = 10.0 }
+regions = { us = 1.5 }
+replaces = { input = 0.8, output = 3.1, cache_read = 0.05 }
+source = "https://platform.minimax.io/docs/pricing/overview.md"
+note = "MiniMax's pricing page lists MiniMax-M4 at $0.8 input, $3.1 output, and $0.05 cached input per 1M tokens, and, from the reading of 2026-12-17T08:03:33Z, a \"US Hosting (by partners)\" row at $1.20, $4.65, and $0.075, 1.5 times each, for its dedicated U.S. endpoint api-us.minimax.io; the reading of 07:02:33Z that day had no such row."
+
+[[correction]]
+provider = "minimax"
+model = "MiniMax-M4-Highspeed"
+valid_from = "2026-12-17T08:03:33Z"
+input = 1.6
+output = 6.2
+cache_read = 0.1
+tools = { web_search = 10.0 }
+regions = { us = 1.5 }
+replaces = { input = 1.6, output = 6.2, cache_read = 0.1 }
+source = "https://platform.minimax.io/docs/pricing/overview.md"
+note = "MiniMax's pricing page lists MiniMax-M4-Highspeed at $1.6 input, $6.2 output, and $0.1 cached input per 1M tokens, and, from the reading of 2026-12-17T08:03:33Z, a \"US Hosting (by partners)\" row at $2.40, $9.30, and $0.15, 1.5 times each, for its dedicated U.S. endpoint api-us.minimax.io; the reading of 07:02:33Z that day had no such row."
+
+[[correction]]
 provider = "upstage"
 model = "solar-pro4"
 valid_from = "2026-10-20T00:00:00Z"
