@@ -110,8 +110,8 @@
   }
  ],
  "models_dev": {
-  "commit": "c291b2ce55cfaa4ddf8a0c4c0a3286d6de0c18d1",
-  "committed_at": "2026-12-17T17:34:01Z",
+  "commit": "c498b3abff39714ced729a8ffc5592586144ad28",
+  "committed_at": "2026-12-18T03:04:57Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -24864,6 +24864,24 @@
        "output": 2.0,
        "source": "https://github.com/sst/models.dev/commit/e1a3ea7fe997",
        "valid_from": "2025-09-29T16:21:14Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
+   "gemini-live-duplex-1": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://github.com/sst/models.dev/commit/16b93360a91c",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-18T03:04:02Z",
        "valid_from_basis": "models.dev commit"
       },
       "start": null
@@ -62852,5 +62870,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-17T18:10:43Z"
+ "updated_at": "2026-12-18T03:06:48Z"
 }

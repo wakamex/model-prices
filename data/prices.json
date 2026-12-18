@@ -6674,6 +6674,20 @@
      "valid_from": "2025-09-29T16:21:14Z"
     }
    ],
+   "gemini-live-duplex-1": [
+    {
+     "commit": "16b93360a91c",
+     "rates": {
+      "cache_read": 0.075,
+      "input": 1.5,
+      "output": 7.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-18T03:04:02Z"
+    }
+   ],
    "gemini-nano-banana-2.1": [
     {
      "commit": "5af55ed252ab",
@@ -17212,8 +17226,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "c291b2ce55cfaa4ddf8a0c4c0a3286d6de0c18d1",
- "source_committed_at": "2026-12-17T17:34:01Z",
+ "source_commit": "c498b3abff39714ced729a8ffc5592586144ad28",
+ "source_committed_at": "2026-12-18T03:04:57Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
