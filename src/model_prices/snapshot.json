@@ -81,6 +81,7 @@
    "seed-2.1-turbo": "doubao-seed-2-1-turbo-260628",
    "seed-2.2-turbo": "doubao-seed-2-2-turbo-261215",
    "seed-character": "doubao-seed-character-260628",
+   "seed-character-251128": "doubao-seed-character-251128",
    "seed-evolving": "doubao-seed-evolving",
    "seed-translation": "doubao-seed-translation-250915",
    "seedance-2.0": "doubao-seedance-2-0-260128",
@@ -110,8 +111,8 @@
   }
  ],
  "models_dev": {
-  "commit": "4070876429a7e92a620eb91ea34c82783839fd1b",
-  "committed_at": "2026-12-18T04:19:18Z",
+  "commit": "ebc10a64a520e50320ef00413dfbdf38a9ecde99",
+  "committed_at": "2026-12-18T15:23:04Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -58704,6 +58705,29 @@
      }
     ]
    },
+   "doubao-seed-character-251128": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.02383,
+       "input": 0.11917,
+       "output": 0.29793,
+       "source": "https://github.com/sst/models.dev/commit/ebc10a64a520",
+       "tiers": [
+        {
+         "above": 32768,
+         "cache_read": 0.02383,
+         "input": 0.17876,
+         "output": 0.89378
+        }
+       ],
+       "valid_from": "2026-12-18T15:23:04Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "doubao-seed-character-260628": {
     "standard": [
      {
@@ -62898,5 +62922,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-18T04:20:55Z"
+ "updated_at": "2026-12-18T15:26:01Z"
 }
