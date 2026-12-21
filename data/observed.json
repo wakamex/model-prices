@@ -1234,6 +1234,42 @@
      "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
      "valid_from": "2026-11-09T19:41:14Z"
     }
+   ],
+   "claude-opus-5-6": [
+    {
+     "rates": {
+      "cache_read": 0.2,
+      "cache_write": 5.0,
+      "input": 4.0,
+      "modes": {
+       "batch": {
+        "input": 2.0,
+        "output": 10.0
+       }
+      },
+      "output": 20.0
+     },
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+     "valid_from": "2026-12-21T19:31:49Z"
+    }
+   ],
+   "claude-sonnet-5-6": [
+    {
+     "rates": {
+      "cache_read": 0.1,
+      "cache_write": 2.5,
+      "input": 2.0,
+      "modes": {
+       "batch": {
+        "input": 1.0,
+        "output": 5.0
+       }
+      },
+      "output": 10.0
+     },
+     "source": "https://platform.claude.com/docs/en/about-claude/pricing.md",
+     "valid_from": "2026-12-21T19:31:49Z"
+    }
    ]
   },
   "byteplus": {
