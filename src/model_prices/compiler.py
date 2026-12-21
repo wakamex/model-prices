@@ -77,11 +77,12 @@ class _Inputs:
             listed[model] = _with_pages(listed.get(model, []), entries)
             if self.prices["status"].get(provider, {}).get(model) == "removed":
                 del self.prices["status"][provider][model]
-        # Regional factors read from a provider's pages, such as OpenAI's uplift, each dated
-        # by the first run that read it.
-        regions = data / "observed_regions.json"
-        self.observed_regions = (json.loads(regions.read_text())["providers"]
-                                 if regions.exists() else {})
+        # Regional factor rules, such as OpenAI's uplift, by provider and model, oldest first.
+        self.region_rules: dict[str, dict[str, list[dict]]] = {}
+        for item in sorted(tomllib.loads((data / "regions.toml").read_text())["region"],
+                           key=lambda item: _parse_time(item["valid_from"])):
+            for model in item["models"]:
+                self.region_rules.setdefault(item["provider"], {}).setdefault(model, []).append(item)
         self.config = {name: tomllib.loads((data / name).read_text()) for name in (
             "aliases.toml", "batch.toml", "cache_writes.toml", "corrections.toml", "estimates.toml",
             "plans.toml", "tools.toml",
@@ -125,12 +126,12 @@ class _Inputs:
 
     def regions(self, provider: str, model: str, at: datetime,
                 recorded: dict[str, float] | None) -> tuple[tuple[str, float], ...]:
-        """A model's regional factors at `at`: models.dev's, with those read from the
-        provider's pages in effect then."""
-        entries = self.observed_regions.get(provider, {}).get(model, [])
-        observed = next((entry["regions"] for entry in reversed(entries)
-                         if _parse_time(entry["valid_from"]) <= at), {})
-        return _regions({**(recorded or {}), **observed})
+        """A model's regional factors at `at`: models.dev's, with those of the regions.toml
+        rule in effect then."""
+        entries = self.region_rules.get(provider, {}).get(model, [])
+        ruled = next((entry["regions"] for entry in reversed(entries)
+                      if _parse_time(entry["valid_from"]) <= at), {})
+        return _regions({**(recorded or {}), **ruled})
 
     def tools(self, provider: str, model: str, at: datetime,
               recorded: dict[str, float] | None) -> tuple[tuple[str, float], ...]:
@@ -269,7 +270,7 @@ class _Inputs:
                     times |= {start} | ({end} if end else set())
         times |= {start for start, _ in self.batches(provider, model)}
         times |= {_parse_time(entry["valid_from"])
-                  for entry in self.observed_regions.get(provider, {}).get(model, [])}
+                  for entry in self.region_rules.get(provider, {}).get(model, [])}
         times |= {_parse_time(item["valid_from"]) for item in self.config["tools.toml"].get("tool", [])
                   if item["provider"] == provider and re.search(item.get("models", ""), model)}
         return sorted(times)

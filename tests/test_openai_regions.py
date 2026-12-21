@@ -1,11 +1,7 @@
-from datetime import date, datetime, timezone
-import json
-from pathlib import Path
-import tempfile
+from datetime import date
 import unittest
 
 from model_prices import openai_regions as regions
-from model_prices.observe import observe_regions
 
 # Excerpts in the formats of OpenAI's pages on 2026-10-31.
 PRICING = ("Regional processing (data residency) endpoints are charged a 10% uplift for models "
@@ -28,23 +24,31 @@ DATA_RESIDENCY = """### Support by region
 """
 CHANGELOG = """# Changelog
 
-## July, 2026
+## What's new
 
-### Jul 9
+### [GPT-5.6 Luna](https://developers.openai.com/api/docs/models/gpt-5.6-luna)
+
+Model: gpt-5.6-luna
+
+## Full changelog
+
+### July, 2026
+
+#### Jul 9
 
 Feature · Model: gpt-5.6-luna · API: v1/responses
 
 Released GPT-5.6 Luna.
 
-## February, 2026
+### February, 2026
 
-### Feb 23
+#### Feb 23
 
 Feature · Model: gpt-realtime-1.5
 
 Released GPT-Realtime-1.5.
 
-### Feb 20
+#### Feb 20
 
 Update · Model: gpt-6.1-sol
 
@@ -98,16 +102,6 @@ class OpenAIRegionTests(unittest.TestCase):
         self.assertTrue(regions.side("gpt-5.4-2026-03-05", cutoff, page, {}).after)
         # Without a dated snapshot or a statement, a model with no evidence gets no uplift.
         self.assertFalse(regions.side("tts-1", cutoff, page, {}).after)
-
-    def test_observed_factors_are_dated_by_the_first_run_that_read_them(self):
-        with tempfile.TemporaryDirectory() as directory:
-            output = Path(directory) / "observed_regions.json"
-            first = datetime(2026, 10, 31, 17, tzinfo=timezone.utc)
-            self.assertTrue(observe_regions(output, _get(), first))
-            self.assertFalse(observe_regions(output, _get(), datetime(2026, 11, 1, tzinfo=timezone.utc)))
-            entries = json.loads(output.read_text())["providers"]["openai"]["gpt-6.1-sol"]
-        self.assertEqual(entries, [{"valid_from": "2026-10-31T17:00:00Z", "source": regions.DATA_RESIDENCY,
-                                    "regions": {"eu": 1.1, "us": 1.1}}])
 
 
 if __name__ == "__main__":

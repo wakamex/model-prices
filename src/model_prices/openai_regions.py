@@ -107,16 +107,17 @@ def parse_model_page(page: str) -> ModelPage:
 
 def parse_changelog(page: str) -> dict[str, date]:
     """Each model's first release in the API changelog: the earliest dated entry of kind
-    Feature that tags the model, such as "Feature · Model: gpt-6.1-terra"."""
+    Feature that tags the model, such as "Feature · Model: gpt-6.1-terra", under the full
+    changelog's month headings ("### December, 2026") and day headings ("#### Dec 18")."""
     released: dict[str, date] = {}
     year = None
     day = None
     for line in page.splitlines():
-        heading = re.match(r"## [A-Z][a-z]+, (\d{4})$", line)
+        heading = re.match(r"### [A-Z][a-z]+, (\d{4})$", line)
         if heading:
             year = heading.group(1)
             continue
-        dated = re.match(r"### ([A-Z][a-z]{2}) (\d{1,2})$", line)
+        dated = re.match(r"#### ([A-Z][a-z]{2}) (\d{1,2})$", line)
         if dated and year:
             day = datetime.strptime(f"{dated.group(1)} {dated.group(2)} {year}", "%b %d %Y").date()
             continue

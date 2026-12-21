@@ -1824,8 +1824,13 @@ def compare_openai_regions(get: Callable[[str], str], today: datetime) -> list[R
     regional = openai_regions.read(get)
     results = [Result("openai", f"openai/{model}", "release", None, None, "; ".join(evidence),
                       None, None, "mismatch") for model, evidence in sorted(regional.conflicts.items())]
-    for model in sorted(set(_ids("openai")[0].values())):
+    # The pricing page's models, and those the join gives a factor that model-prices prices,
+    # such as dated snapshots; a model with no token price has none for a factor to scale.
+    listed = set(_ids("openai")[0].values())
+    for model in sorted(listed | set(regional.factors)):
         found = rates(f"openai/{model}", at=today, provider="openai")
+        if found is None and model not in listed:
+            continue
         ours = dict(found.regions) if found else {}
         stated = regional.factors.get(model, {})
         if stated or ours:
@@ -2171,6 +2176,7 @@ _RULE_COVERS: dict[str, Callable[[dict, Result], bool]] = {
     "cache_write_1h": lambda entry, result: result.field.endswith("cache_write_1h"),
     "schedule": lambda entry, result: result.field == "rule:time_of_day" or result.field.startswith("peak_terms:"),
     "tool": lambda entry, result: result.field in {f"tool:{name}" for name in entry["tools"]},
+    "region": lambda entry, result: result.field == "regions",
 }
 
 
@@ -2178,7 +2184,7 @@ def unchecked_rules(results: list[Result], rules: dict[str, list[dict]], provide
                     today: datetime) -> list[Result]:
     """Rule-file entries in effect today, keyed by table such as "batch", that no comparison
     covered: none of today's results for the entry's provider prices what it sets for a model
-    its pattern matches."""
+    its pattern matches or its list names."""
     compared = [result for result in results if result.status in {"ok", "corrected", "mismatch"}]
     found = []
     for table, entries in rules.items():
@@ -2192,9 +2198,12 @@ def unchecked_rules(results: list[Result], rules: dict[str, list[dict]], provide
                        and ("valid_until" not in entry or today < _parse_time(entry["valid_until"])))
             if not current or (providers is not None and entry["provider"] not in providers):
                 continue
-            pattern = re.compile(entry.get("models", ""))
+            # `models` is a pattern, or in regions.toml a list of model ids.
+            listed = entry.get("models", "")
+            pattern = re.compile(listed) if isinstance(listed, str) else None
             if not any(result.provider == entry["provider"] and _RULE_COVERS[table](entry, result)
-                       and pattern.search(result.model.partition("/")[2]) for result in compared):
+                       and (pattern.search(model) if pattern else model in listed)
+                       for result in compared for model in [result.model.partition("/")[2]]):
                 found.append(Result(entry["provider"], f"{entry['provider']} {table}", "rule entry", None,
                                     None, entry["source"], None, None, "unchecked"))
     return found

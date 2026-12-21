@@ -1,0 +1,76 @@
+# Regional processing factors that models.dev does not record. Each entry gives each model it
+# lists a factor for each region, as an endpoint prefix such as "eu" for eu.api.openai.com,
+# from valid_from until a later entry lists the model. model-prices check derives OpenAI's
+# factors from its pages and fails when they differ from the factors in effect.
+
+[[region]]
+provider = "openai"
+models = ["gpt-5.5", "gpt-5.5-2026-04-23", "gpt-5.5-pro", "gpt-5.5-pro-2026-04-23", "gpt-5.6-luna"]
+regions = { ae = 1.1, eu = 1.1, us = 1.1 }
+valid_from = "2026-10-31T17:02:48Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/your-data.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-5.4", "gpt-5.4-2026-03-05", "gpt-5.4-mini", "gpt-5.4-mini-2026-03-17", "gpt-5.4-nano", "gpt-5.4-nano-2026-03-17", "gpt-5.4-pro", "gpt-5.4-pro-2026-03-05", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.1-terra", "gpt-image-2", "gpt-image-2.5-flare", "gpt-image-2.5-flare-2026-09-08", "gpt-image-2.5-sunburst", "gpt-image-2.5-sunburst-2026-09-08", "gpt-live-1", "gpt-live-transcribe", "gpt-realtime-2", "gpt-realtime-2.1", "gpt-realtime-2.1-mini", "gpt-realtime-translate", "gpt-realtime-whisper", "gpt-transcribe"]
+regions = { eu = 1.1, us = 1.1 }
+valid_from = "2026-10-31T17:02:48Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/your-data.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-5.5", "gpt-5.5-2026-04-23", "gpt-5.5-pro", "gpt-5.5-pro-2026-04-23", "gpt-5.6-luna"]
+regions = { ae = 1.1, au = 1.1, eu = 1.1, in = 1.1, jp = 1.1, us = 1.1 }
+valid_from = "2026-11-11T04:46:14Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/your-data.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-5.4", "gpt-5.4-2026-03-05", "gpt-5.4-mini", "gpt-5.4-mini-2026-03-17", "gpt-5.4-nano", "gpt-5.4-nano-2026-03-17", "gpt-5.4-pro", "gpt-5.4-pro-2026-03-05", "gpt-5.6-sol", "gpt-5.6-terra", "gpt-6-astra", "gpt-6-luna", "gpt-6-sol", "gpt-6.1-sol", "gpt-6.1-terra"]
+regions = { au = 1.1, eu = 1.1, in = 1.1, jp = 1.1, us = 1.1 }
+valid_from = "2026-11-11T04:46:14Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/your-data.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-6.2-astra", "gpt-6.2-sol"]
+regions = { au = 1.1, eu = 1.1, in = 1.1, jp = 1.1, us = 1.1 }
+valid_from = "2026-11-17T18:08:21Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/data-residency.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-live-1.1"]
+regions = { eu = 1.1, us = 1.1 }
+valid_from = "2026-12-03T07:18:17Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/data-residency.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-image-2.6-flare", "gpt-image-2.6-sunburst"]
+regions = { us = 1.1 }
+valid_from = "2026-12-05T15:37:55Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/data-residency.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."
+
+[[region]]
+provider = "openai"
+models = ["gpt-6.3-astra"]
+regions = { au = 1.1, eu = 1.1, in = 1.1, jp = 1.1, us = 1.1 }
+valid_from = "2026-12-11T19:18:00Z"
+valid_from_basis = "first observed"
+source = "https://developers.openai.com/api/docs/guides/data-residency.md"
+note = "OpenAI's pricing page charges \"a 10% uplift\" on \"Regional processing (data residency) endpoints\" \"for models released on or after March 5, 2026\". The data residency table lists these models as processed in these regions from the first run that read it, and each was released on or after that date by its dated snapshot, model page, or the API changelog."

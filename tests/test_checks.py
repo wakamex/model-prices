@@ -1077,6 +1077,14 @@ Batch
         self.assertIn("xai batch", [r.model for r in checks.unchecked_rules(other, rules, None, today)])
         # An entry not yet started is not in effect.
         self.assertEqual(checks.unchecked_rules([], rules, None, datetime(2026, 10, 1, tzinfo=timezone.utc)), [])
+        # A regions.toml entry names its models in a list, which a regions comparison covers.
+        region = {"region": [{"provider": "openai", "models": ["gpt-6.1-sol"], "regions": {"eu": 1.1},
+                              "valid_from": "2026-10-31T00:00:00Z", "source": "https://developers.openai.com"}]}
+        sol = [checks.Result("openai", "openai/gpt-6.1-sol", "regions", None, None, "eu 1.1x", "eu 1.1x", None, "ok")]
+        self.assertEqual(checks.unchecked_rules(sol, region, None, today), [])
+        self.assertEqual([r.model for r in checks.unchecked_rules(
+            [checks.Result("openai", "openai/gpt-6.1-sol-pro", "regions", None, None, "eu 1.1x", "eu 1.1x",
+                           None, "ok")], region, None, today)], ["openai region"])
 
     def test_impossible_rate_cards_are_found(self):
         from model_prices import ModalityRates, Rates, Tier

@@ -8,6 +8,7 @@ from pathlib import Path
 import shutil
 import subprocess
 import sys
+import tomllib
 import tempfile
 import unittest
 from unittest import mock
@@ -675,9 +676,9 @@ class PriceTests(unittest.TestCase):
         self.assertEqual(rates("claude-fable-5-1", at="2026-10-30", region="eu"), standard)
         older = rates("claude-opus-4-5", at="2026-10-30")
         self.assertEqual(rates("claude-opus-4-5", at="2026-10-30", region="us"), older)
-        # OpenAI's uplift, read from its pages, applies from the run that first read it.
-        first = json.loads((DATA / "observed_regions.json").read_text())[
-            "providers"]["openai"]["gpt-6.1-sol"][0]["valid_from"]
+        # OpenAI's uplift applies from the first regions.toml entry that lists the model.
+        first = next(item["valid_from"] for item in tomllib.loads((DATA / "regions.toml").read_text())["region"]
+                     if "gpt-6.1-sol" in item["models"])
         moment = model_prices._parse_time(first)
         after = rates("gpt-6.1-sol", provider="openai", at=moment, region="eu")
         before = rates("gpt-6.1-sol", provider="openai", at=moment - timedelta(days=1), region="eu")
