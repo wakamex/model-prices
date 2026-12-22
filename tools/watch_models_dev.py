@@ -121,7 +121,7 @@ def report_failure(state: dict) -> None:
         # A message id derived from the run makes a repeated send deliver nothing, such as
         # when the state could not be saved after the send.
         message_id = uuid.uuid5(uuid.NAMESPACE_URL, latest["url"])
-        _run(PANETONE, "send", "--as", "model-prices-watch", "--to", SESSION,
+        _run(PANETONE, "send", "--mode", "idle", "--as", "model-prices-watch", "--to", SESSION,
              "--id", str(message_id), message)
         print(f"reported run {latest['databaseId']}")
     state["reported"] = latest["databaseId"]
