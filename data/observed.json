@@ -2700,6 +2700,18 @@
      "source": "https://platform.kimi.ai/docs/pricing/chat",
      "valid_from": "2026-10-23T17:54:30Z"
     }
+   ],
+   "kimi-k3.2-flash": [
+    {
+     "rates": {
+      "cache_read": 0.006,
+      "cache_write": 0.3,
+      "input": 0.3,
+      "output": 1.2
+     },
+     "source": "https://platform.kimi.ai/docs/pricing/chat",
+     "valid_from": "2026-12-22T03:10:47Z"
+    }
    ]
   },
   "openai": {
