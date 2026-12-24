@@ -61,7 +61,9 @@
    "seedance-2.0-fast": "doubao-seedance-2-0-fast-260128",
    "seedance-2.0-mini": "doubao-seedance-2-0-mini-260615",
    "seedance-2.5": "doubao-seedance-2-5-260628",
-   "seedance-2.5-flash": "doubao-seedance-2-5-flash-261115"
+   "seedance-2.5-flash": "doubao-seedance-2-5-flash-261115",
+   "seedance-2.6": "doubao-seedance-2-6-261215",
+   "seedance-2.6-flash": "doubao-seedance-2-6-flash-261215"
   },
   "zai": {
    "cogview-4": "cogview-4-250304",
@@ -1974,6 +1976,30 @@
       "output": 3.2
      },
      "valid_from": "2026-11-19T23:20:20Z"
+    },
+    {
+     "commit": "88f58196bc56",
+     "rates": {
+      "cache_read": 0.2,
+      "cache_write": 0.0,
+      "input": 0.8,
+      "modes": {
+       "flex": {
+        "cache_read": 0.1,
+        "cache_write": 0.0,
+        "input": 0.4,
+        "output": 1.6
+       },
+       "priority": {
+        "cache_read": 0.35,
+        "cache_write": 0.0,
+        "input": 1.4,
+        "output": 5.6
+       }
+      },
+      "output": 3.2
+     },
+     "valid_from": "2026-12-21T17:36:09Z"
     }
    ],
    "apac.amazon.nova-lite-v1:0": [
@@ -3504,6 +3530,24 @@
      "valid_from": "2026-10-19T07:27:46Z"
     }
    ],
+   "claude-opus-5-6": [
+    {
+     "commit": "d4b479899b1b",
+     "rates": {
+      "cache_read": 0.2,
+      "cache_write": 5.0,
+      "input": 4.0,
+      "output": 20.0,
+      "regions": {
+       "us": 1.1
+      },
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-21T19:38:55Z"
+    }
+   ],
    "claude-sonnet-4-0": [
     {
      "commit": "1548a725f07c",
@@ -3728,6 +3772,24 @@
       }
      },
      "valid_from": "2026-10-19T07:27:46Z"
+    }
+   ],
+   "claude-sonnet-5-6": [
+    {
+     "commit": "823c1309e688",
+     "rates": {
+      "cache_read": 0.1,
+      "cache_write": 2.5,
+      "input": 2.0,
+      "output": 10.0,
+      "regions": {
+       "us": 1.1
+      },
+      "tools": {
+       "web_search": 10.0
+      }
+     },
+     "valid_from": "2026-12-21T19:40:10Z"
     }
    ]
   },
@@ -4450,6 +4512,30 @@
      },
      "scheduled": true,
      "valid_from": "2026-12-01T00:00:00Z"
+    },
+    {
+     "commit": "53dad19669a7",
+     "rates": {
+      "cache_read": 0.03,
+      "input": 0.3,
+      "modes": {
+       "flex": {
+        "cache_read": 0.02,
+        "input": 0.15,
+        "output": 1.25
+       },
+       "priority": {
+        "cache_read": 0.05,
+        "input": 0.54,
+        "output": 4.5
+       }
+      },
+      "output": 2.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-19T17:18:37Z"
     }
    ],
    "gemini-2.5-flash-image": [
@@ -4711,6 +4797,30 @@
       "output": 2.0
      },
      "valid_from": "2026-10-20T01:14:04Z"
+    },
+    {
+     "commit": "c85e3fb8a8c7",
+     "rates": {
+      "input": 0.5,
+      "modalities": {
+       "audio": {
+        "input": 3.0,
+        "output": 12.0
+       },
+       "text": {
+        "input": 0.5,
+        "output": 2.0
+       },
+       "video": {
+        "input": 3.0
+       }
+      },
+      "output": 2.0,
+      "tools": {
+       "web_search": 35.0
+      }
+     },
+     "valid_from": "2026-12-21T17:20:13Z"
     }
    ],
    "gemini-2.5-flash-preview-04-17": [
@@ -4908,7 +5018,31 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "fc2d9a50e6b6",
+     "commit": "53dad19669a7",
+     "rates": {
+      "cache_read": 0.075,
+      "input": 0.75,
+      "modes": {
+       "flex": {
+        "cache_read": 0.0375,
+        "input": 0.375,
+        "output": 1.875
+       },
+       "priority": {
+        "cache_read": 0.135,
+        "input": 1.35,
+        "output": 6.75
+       }
+      },
+      "output": 3.75,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-19T17:18:37Z"
+    },
+    {
+     "commit": "af7abdf8de8a",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -4926,7 +5060,7 @@
       },
       "output": 7.5,
       "tools": {
-       "web_search": 35.0
+       "web_search": 14.0
       }
      },
      "scheduled": true,
@@ -5655,6 +5789,55 @@
       }
      },
      "valid_from": "2026-05-19T20:43:38Z"
+    },
+    {
+     "commit": "31fafb704b73",
+     "rates": {
+      "cache_read": 0.075,
+      "input": 0.75,
+      "modes": {
+       "flex": {
+        "cache_read": 0.0375,
+        "input": 0.375,
+        "output": 1.875
+       },
+       "priority": {
+        "cache_read": 0.135,
+        "input": 1.35,
+        "output": 6.75
+       }
+      },
+      "output": 3.75,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-22T17:20:11Z"
+    },
+    {
+     "commit": "31fafb704b73",
+     "rates": {
+      "cache_read": 0.15,
+      "input": 1.5,
+      "modes": {
+       "flex": {
+        "cache_read": 0.075,
+        "input": 0.75,
+        "output": 3.75
+       },
+       "priority": {
+        "cache_read": 0.27,
+        "input": 2.7,
+        "output": 13.5
+       }
+      },
+      "output": 7.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "scheduled": true,
+     "valid_from": "2027-01-01T00:00:00Z"
     }
    ],
    "gemini-3.5-flash-lite": [
@@ -5775,7 +5958,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "dcd65405425a",
+     "commit": "d77231daf138",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -5838,7 +6021,7 @@
      "valid_from": "2026-12-05T17:13:06Z"
     },
     {
-     "commit": "cad2b1626b6d",
+     "commit": "31fafb704b73",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -5901,7 +6084,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "dcd65405425a",
+     "commit": "d77231daf138",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -5946,7 +6129,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "163278c5c363",
+     "commit": "c85e3fb8a8c7",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -5985,7 +6168,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "163278c5c363",
+     "commit": "c85e3fb8a8c7",
      "rates": {
       "input": 1.0,
       "modes": {
@@ -6125,7 +6308,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "a804b351d0f0",
+     "commit": "af7abdf8de8a",
      "rates": {
       "cache_read": 0.2,
       "cache_write": 5.0,
@@ -6204,7 +6387,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "a804b351d0f0",
+     "commit": "d77231daf138",
      "rates": {
       "cache_read": 0.2,
       "cache_write": 5.0,
@@ -6258,7 +6441,7 @@
      "valid_from": "2026-11-12T18:23:38Z"
     },
     {
-     "commit": "a804b351d0f0",
+     "commit": "d77231daf138",
      "rates": {
       "cache_read": 0.075,
       "cache_write": 1.875,
@@ -6341,7 +6524,7 @@
      "valid_from": "2026-11-18T22:06:46Z"
     },
     {
-     "commit": "a804b351d0f0",
+     "commit": "d77231daf138",
      "rates": {
       "cache_read": 0.15,
       "cache_write": 3.75,
@@ -6513,7 +6696,7 @@
      "valid_from": "2026-11-23T17:27:25Z"
     },
     {
-     "commit": "aad9fc04af51",
+     "commit": "af7abdf8de8a",
      "rates": {
       "cache_read": 0.15,
       "input": 1.5,
@@ -6599,6 +6782,60 @@
       }
      },
      "valid_from": "2026-11-24T17:21:52Z"
+    }
+   ],
+   "gemini-helium": [
+    {
+     "commit": "1bfcaeb79c9a",
+     "rates": {
+      "cache_read": 0.075,
+      "input": 1.5,
+      "modes": {
+       "flex": {
+        "cache_read": 0.0375,
+        "input": 0.75,
+        "output": 3.75
+       },
+       "priority": {
+        "cache_read": 0.135,
+        "input": 2.7,
+        "output": 13.5
+       }
+      },
+      "output": 7.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "valid_from": "2026-12-18T17:28:05Z"
+    },
+    {
+     "commit": "d77231daf138",
+     "rates": {
+      "cache_read": 0.075,
+      "cache_write": 1.875,
+      "input": 1.5,
+      "modes": {
+       "flex": {
+        "cache_read": 0.0375,
+        "cache_write": 0.9375,
+        "input": 0.75,
+        "output": 3.75
+       },
+       "priority": {
+        "cache_read": 0.135,
+        "cache_write": 3.375,
+        "input": 2.7,
+        "output": 13.5
+       }
+      },
+      "output": 7.5,
+      "tools": {
+       "web_search": 14.0
+      }
+     },
+     "scheduled": true,
+     "valid_from": "2027-01-12T00:00:00Z"
     }
    ],
    "gemini-live-1": [
@@ -6945,7 +7182,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "376b7102be4c",
+     "commit": "c85e3fb8a8c7",
      "rates": {
       "cache_read": 0.2,
       "input": 2.0,
@@ -6971,7 +7208,7 @@
      "valid_from": "2026-10-20T01:14:04Z"
     },
     {
-     "commit": "376b7102be4c",
+     "commit": "c85e3fb8a8c7",
      "rates": {
       "input": 2.0,
       "output": 10.0,
@@ -7770,6 +8007,20 @@
       }
      },
      "valid_from": "2026-12-08T17:15:51Z"
+    }
+   ],
+   "codestral-embed-2505": [
+    {
+     "commit": "46225ec10c65",
+     "rates": {
+      "cache_read": 0.015,
+      "input": 0.15,
+      "output": 0.0,
+      "regions": {
+       "eu": 1.1
+      }
+     },
+     "valid_from": "2026-12-21T17:34:55Z"
     }
    ],
    "codestral-latest": [
@@ -8756,6 +9007,19 @@
       "output": 15.0
      },
      "valid_from": "2026-10-07T15:06:33Z"
+    },
+    {
+     "commit": "e2542e989569",
+     "rates": {
+      "cache_read": 0.3,
+      "cache_write": 3.0,
+      "input": 3.0,
+      "output": 15.0,
+      "tools": {
+       "web_search": 5.0
+      }
+     },
+     "valid_from": "2026-12-21T17:14:14Z"
     }
    ],
    "kimi-k3.1-pro": [
@@ -8768,6 +9032,19 @@
       "output": 10.0
      },
      "valid_from": "2026-10-23T18:58:46Z"
+    },
+    {
+     "commit": "e2542e989569",
+     "rates": {
+      "cache_read": 0.2,
+      "cache_write": 2.0,
+      "input": 2.0,
+      "output": 10.0,
+      "tools": {
+       "web_search": 5.0
+      }
+     },
+     "valid_from": "2026-12-21T17:14:14Z"
     }
    ],
    "kimi-k3.1-pro-highspeed": [
@@ -8780,6 +9057,19 @@
       "output": 20.0
      },
      "valid_from": "2026-10-23T18:58:46Z"
+    },
+    {
+     "commit": "e2542e989569",
+     "rates": {
+      "cache_read": 0.2,
+      "cache_write": 4.0,
+      "input": 4.0,
+      "output": 20.0,
+      "tools": {
+       "web_search": 5.0
+      }
+     },
+     "valid_from": "2026-12-21T17:14:14Z"
     }
    ]
   },
@@ -9350,6 +9640,23 @@
       "output": 5.0
      },
      "valid_from": "2026-10-20T00:05:42Z"
+    },
+    {
+     "commit": "aa100f0560ee",
+     "rates": {
+      "input": 1.25,
+      "modalities": {
+       "audio": {
+        "input": 3.0
+       },
+       "text": {
+        "input": 1.25,
+        "output": 5.0
+       }
+      },
+      "output": 5.0
+     },
+     "valid_from": "2026-12-19T17:19:32Z"
     }
    ],
    "gpt-4o-mini-tts": [
@@ -9370,6 +9677,23 @@
       "output": 10.0
      },
      "valid_from": "2026-10-20T00:05:42Z"
+    },
+    {
+     "commit": "aa100f0560ee",
+     "rates": {
+      "input": 2.5,
+      "modalities": {
+       "audio": {
+        "input": 6.0
+       },
+       "text": {
+        "input": 2.5,
+        "output": 10.0
+       }
+      },
+      "output": 10.0
+     },
+     "valid_from": "2026-12-19T17:19:32Z"
     }
    ],
    "gpt-4o-transcribe-diarize": [
@@ -9380,6 +9704,23 @@
       "output": 10.0
      },
      "valid_from": "2026-10-20T00:05:42Z"
+    },
+    {
+     "commit": "aa100f0560ee",
+     "rates": {
+      "input": 2.5,
+      "modalities": {
+       "audio": {
+        "input": 6.0
+       },
+       "text": {
+        "input": 2.5,
+        "output": 10.0
+       }
+      },
+      "output": 10.0
+     },
+     "valid_from": "2026-12-19T17:19:32Z"
     }
    ],
    "gpt-5": [
@@ -12123,7 +12464,7 @@
      "valid_from": "2026-11-17T18:07:07Z"
     },
     {
-     "commit": "202f7fad6747",
+     "commit": "507c2edfee56",
      "rates": {
       "cache_read": 0.4,
       "cache_write": 10.0,
@@ -12320,7 +12661,7 @@
      "valid_from": "2026-11-17T18:07:07Z"
     },
     {
-     "commit": "202f7fad6747",
+     "commit": "507c2edfee56",
      "rates": {
       "cache_read": 0.1,
       "cache_write": 2.5,
@@ -13784,6 +14125,17 @@
      },
      "valid_from": "2026-11-24T17:46:43Z"
     }
+   ],
+   "stepaudio-3-chat": [
+    {
+     "commit": "76a72421575b",
+     "rates": {
+      "cache_read": 0.1,
+      "input": 0.5,
+      "output": 3.5
+     },
+     "valid_from": "2026-12-18T17:16:24Z"
+    }
    ]
   },
   "tencent-tokenhub": {
@@ -13836,6 +14188,18 @@
       "output": 0.528
      },
      "valid_from": "2026-11-24T17:24:36Z"
+    },
+    {
+     "commit": "739122e724df",
+     "rates": {
+      "cache_read": 0.033,
+      "input": 0.132,
+      "output": 0.528,
+      "tools": {
+       "web_search": 1.68
+      }
+     },
+     "valid_from": "2026-12-21T17:15:03Z"
     }
    ],
    "hy3-preview": [
@@ -13859,6 +14223,40 @@
       "output": 2.501
      },
      "valid_from": "2026-11-04T19:22:43Z"
+    },
+    {
+     "commit": "7aa8f125eaa6",
+     "rates": {
+      "cache_read": 0.021,
+      "input": 0.417,
+      "output": 1.2505
+     },
+     "valid_from": "2026-12-18T17:23:59Z"
+    },
+    {
+     "commit": "739122e724df",
+     "rates": {
+      "cache_read": 0.021,
+      "input": 0.417,
+      "output": 1.2505,
+      "tools": {
+       "web_search": 1.68
+      }
+     },
+     "valid_from": "2026-12-21T17:15:03Z"
+    },
+    {
+     "commit": "914ee06984ec",
+     "rates": {
+      "cache_read": 0.042,
+      "input": 0.834,
+      "output": 2.501,
+      "tools": {
+       "web_search": 1.68
+      }
+     },
+     "scheduled": true,
+     "valid_from": "2027-01-01T00:00:00Z"
     }
    ],
    "hy4-flash": [
@@ -13870,6 +14268,18 @@
       "output": 0.281
      },
      "valid_from": "2026-11-24T17:43:38Z"
+    },
+    {
+     "commit": "739122e724df",
+     "rates": {
+      "cache_read": 0.003,
+      "input": 0.07,
+      "output": 0.281,
+      "tools": {
+       "web_search": 1.68
+      }
+     },
+     "valid_from": "2026-12-21T17:15:03Z"
     }
    ],
    "hy4-preview": [
@@ -16863,6 +17273,13 @@
     },
     "input": 4
    },
+   "claude-opus-5-6": {
+    "cache_write": {
+     "1h": 8,
+     "5m": 5
+    },
+    "input": 4
+   },
    "claude-sonnet-4-6": {
     "cache_write": {
      "1h": 6,
@@ -16878,6 +17295,13 @@
     "input": 2
    },
    "claude-sonnet-5-5": {
+    "cache_write": {
+     "1h": 4,
+     "5m": 2.5
+    },
+    "input": 2
+   },
+   "claude-sonnet-5-6": {
     "cache_write": {
      "1h": 4,
      "5m": 2.5
@@ -17274,8 +17698,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "ebc10a64a520e50320ef00413dfbdf38a9ecde99",
- "source_committed_at": "2026-12-18T15:23:04Z",
+ "source_commit": "9287c9869ed5d9bce2ee080c555881916691d2df",
+ "source_committed_at": "2026-12-24T06:35:36Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17379,29 +17803,23 @@
    "gemini-2.5-flash-image-preview": "removed",
    "gemini-2.5-flash-lite-preview-06-17": "removed",
    "gemini-2.5-flash-lite-preview-09-2025": "removed",
-   "gemini-2.5-flash-native-audio-preview-12-2025": "deprecated",
    "gemini-2.5-flash-preview-04-17": "removed",
    "gemini-2.5-flash-preview-05-20": "removed",
    "gemini-2.5-flash-preview-09-2025": "removed",
-   "gemini-2.5-flash-preview-tts": "deprecated",
    "gemini-2.5-flash-tts": "removed",
    "gemini-2.5-pro": "deprecated",
    "gemini-2.5-pro-preview-03-25": "removed",
    "gemini-2.5-pro-preview-05-06": "removed",
    "gemini-2.5-pro-preview-06-05": "removed",
-   "gemini-2.5-pro-preview-tts": "deprecated",
    "gemini-3-pro-image-preview": "removed",
    "gemini-3-pro-preview": "removed",
    "gemini-3.1-flash-image": "deprecated",
    "gemini-3.1-flash-image-preview": "removed",
-   "gemini-3.1-flash-lite": "deprecated",
    "gemini-3.1-flash-lite-preview": "removed",
-   "gemini-3.1-flash-tts-preview": "deprecated",
    "gemini-3.1-pro": "removed",
    "gemini-3.5-flash": "deprecated",
    "gemini-3.7-flash": "deprecated",
    "gemini-4-argon": "deprecated",
-   "gemini-embedding-001": "deprecated",
    "gemini-live-2.5-flash": "removed",
    "gemini-live-2.5-flash-preview-native-audio": "removed",
    "gemini-omni-1.1-flash": "deprecated",
@@ -17545,7 +17963,6 @@
    "step-2-16k": "removed"
   },
   "tencent-tokenhub": {
-   "hy3": "deprecated",
    "hy3-preview": "removed",
    "hy4-preview": "removed"
   },

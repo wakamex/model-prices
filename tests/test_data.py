@@ -68,6 +68,15 @@ class CorrectionDataTests(unittest.TestCase):
                 continue
             start = _time(item["valid_from"])
             end = _time(item["valid_until"]) if "valid_until" in item else None
+            # An open-ended correction stops once models.dev records a different value for any
+            # of its `replaces`, as the compiler's correction() does.
+            for entry in entries:
+                if (item.get("replaces") and _time(entry["valid_from"]) > start
+                        and any(entry["rates"].get(key) != value
+                                for key, value in item["replaces"].items())
+                        and (end is None or _time(entry["valid_from"]) < end)):
+                    end = _time(entry["valid_from"])
+                    break
             covered = [entry for index, entry in enumerate(entries)
                        if (end is None or _time(entry["valid_from"]) < end)
                        and (index + 1 == len(entries) or _time(entries[index + 1]["valid_from"]) > start)]

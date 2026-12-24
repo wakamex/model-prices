@@ -419,16 +419,19 @@ def _date_rules(document: dict[str, Any], where: str) -> list[tuple[str | None, 
     """A schema 2 file's dated multipliers, as (UTC start, UTC end, other condition, factor):
     one applies from its `gte` date, if any, until its `lt` date, if any, either to every
     price or, with a service tier condition, such as OpenAI's ultrafast launch price, to that
-    tier's. Any other date condition stops the build until it is handled."""
+    tier's. A `not: batch` condition, such as Tencent's promotion that excludes batch
+    requests, leaves the rule for every price: models.dev has no batch mode, and batch
+    prices come from data/batch.toml, which no multiplier there changes. Any other date
+    condition stops the build until it is handled."""
     rules = []
     for item in (document.get("cost") or {}).get("multipliers") or []:
         when = item.get("when") or {}
         if "date" not in repr(when):
             continue
         bounds = when.get("date")
-        rest = {key: value for key, value in when.items() if key != "date"}
+        rest = {key: value for key, value in when.items() if key not in ("date", "not")}
         if (not isinstance(bounds, dict) or not bounds or set(bounds) - {"gte", "lt"}
-                or set(rest) - {"service_tier"}):
+                or set(rest) - {"service_tier"} or when.get("not", NOT_BATCH) != NOT_BATCH):
             raise ValueError(f"{where}: unsupported date condition {when}")
         rules.append((_day(bounds.get("gte")), _day(bounds.get("lt")), rest, item["factor"]))
     return rules

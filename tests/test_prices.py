@@ -457,6 +457,17 @@ class PriceTests(unittest.TestCase):
             {"when": {"region": {"equals": "us"}, "date": {"lt": "2027-01-01"}}, "factor": 2}]}}
         with self.assertRaisesRegex(ValueError, "unsupported date condition"):
             _date_rules(regional, "x")
+        # Tencent's promotion ends before 2027-01-01 and excludes batch requests, so its rule
+        # applies to every standard price, and to no other condition.
+        promotion = {"schema": 2, "cost": {"multipliers": [
+            {"when": {"date": {"lt": "2027-01-01"}, "not": {"batch": {"equals": True}}},
+             "factor": 0.5}]}}
+        self.assertEqual(_date_rules(promotion, "x"),
+                         [(None, "2027-01-01T00:00:00Z", {}, 0.5)])
+        with self.assertRaisesRegex(ValueError, "unsupported date condition"):
+            _date_rules({"schema": 2, "cost": {"multipliers": [
+                {"when": {"date": {"lt": "2027-01-01"}, "not": {"region": {"equals": "us"}}},
+                 "factor": 0.5}]}}, "x")
         # A service tier's price can change on a date: OpenAI's ultrafast launch price for
         # gpt-6.2-astra, as models.dev's file gives it on 2026-11-17, is 3 times standard
         # before 2027-03-01 and 6 times from then.

@@ -510,6 +510,19 @@ id = "plus"
 name = "Step Plan Plus"
 usd_per_month = 9.99
 source = "https://platform.stepfun.ai/step-plan"
+# The plan list Step Plan's page loads gave Plus (type 1) at 9.99 through the 2026-12-23T19:00Z
+# daily check and at an original_price of 1399 from 2026-12-24T07:39Z, with the same selling
+# price, so the list price changed, not a promotion. The run at 07:39Z is the first reading
+# that showed 13.99, so the change is dated from it.
+valid_until = "2026-12-24T07:39:04Z"
+
+[[plan]]
+provider = "stepfun-ai"
+id = "plus"
+name = "Step Plan Plus"
+usd_per_month = 13.99
+valid_from = "2026-12-24T07:39:04Z"
+source = "https://platform.stepfun.ai/step-plan"
 
 [[plan]]
 provider = "stepfun-ai"
