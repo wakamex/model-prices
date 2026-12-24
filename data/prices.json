@@ -72,7 +72,9 @@
    "glm-4.6v-flash": "glm-4.6v-flashx"
   }
  },
- "held": {},
+ "held": {
+  "stepfun-ai": "2026-12-24T06:35:36Z"
+ },
  "links": {
   "anthropic": {
    "claude-3-5-haiku-latest": "claude-3-5-haiku-20241022",
@@ -6387,7 +6389,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "d77231daf138",
+     "commit": "fc1cb8de9d4a",
      "rates": {
       "cache_read": 0.2,
       "cache_write": 5.0,
@@ -13982,17 +13984,6 @@
    ]
   },
   "stepfun-ai": {
-   "deepseek-v4.1-flash": [
-    {
-     "commit": "1cbfb3d573e9",
-     "rates": {
-      "cache_read": 0.003,
-      "input": 0.15,
-      "output": 0.6
-     },
-     "valid_from": "2026-12-24T17:43:01Z"
-    }
-   ],
    "step-1-32k": [
     {
      "commit": "5a2bcd704e99",
@@ -17705,69 +17696,12 @@
     },
     "input": 12.5
    }
-  },
-  "stepfun-ai": {
-   "deepseek-v4.1-flash": {
-    "multipliers": [
-     {
-      "factor": {
-       "text": 2
-      },
-      "when": {
-       "any": [
-        {
-         "all": [
-          {
-           "utc_hours": {
-            "gte": "01:00"
-           }
-          },
-          {
-           "utc_hours": {
-            "lt": "04:00"
-           }
-          }
-         ]
-        },
-        {
-         "all": [
-          {
-           "utc_hours": {
-            "gte": "06:00"
-           }
-          },
-          {
-           "utc_hours": {
-            "lt": "10:00"
-           }
-          }
-         ]
-        }
-       ],
-       "not": {
-        "holiday": {
-         "equals": "CN"
-        }
-       },
-       "utc_days": {
-        "in": [
-         "mon",
-         "tue",
-         "wed",
-         "thu",
-         "fri"
-        ]
-       }
-      }
-     }
-    ]
-   }
   }
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "3954243a9af482693edfd2fc0399aad0d7afd5f5",
- "source_committed_at": "2026-12-24T17:44:00Z",
+ "source_commit": "fc1cb8de9d4a231289da178385823708ded07cd3",
+ "source_committed_at": "2026-12-24T17:53:10Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
