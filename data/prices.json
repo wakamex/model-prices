@@ -13984,6 +13984,17 @@
    ]
   },
   "stepfun-ai": {
+   "deepseek-v4.1-flash": [
+    {
+     "commit": "1cbfb3d573e9",
+     "rates": {
+      "cache_read": 0.003,
+      "input": 0.15,
+      "output": 0.6
+     },
+     "valid_from": "2026-12-24T17:43:01Z"
+    }
+   ],
    "step-1-32k": [
     {
      "commit": "5a2bcd704e99",
@@ -17695,6 +17706,63 @@
      "30m": 15.625
     },
     "input": 12.5
+   }
+  },
+  "stepfun-ai": {
+   "deepseek-v4.1-flash": {
+    "multipliers": [
+     {
+      "factor": {
+       "text": 2
+      },
+      "when": {
+       "any": [
+        {
+         "all": [
+          {
+           "utc_hours": {
+            "gte": "01:00"
+           }
+          },
+          {
+           "utc_hours": {
+            "lt": "04:00"
+           }
+          }
+         ]
+        },
+        {
+         "all": [
+          {
+           "utc_hours": {
+            "gte": "06:00"
+           }
+          },
+          {
+           "utc_hours": {
+            "lt": "10:00"
+           }
+          }
+         ]
+        }
+       ],
+       "not": {
+        "holiday": {
+         "equals": "CN"
+        }
+       },
+       "utc_days": {
+        "in": [
+         "mon",
+         "tue",
+         "wed",
+         "thu",
+         "fri"
+        ]
+       }
+      }
+     }
+    ]
    }
   }
  },

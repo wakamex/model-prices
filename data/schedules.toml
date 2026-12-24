@@ -46,6 +46,24 @@ docs/deepseek-pricing-history.md."""
 en = "Off-peak rates are half of the peak rates. Peak hours are 01:00 - 04:00 and 06:00 - 10:00 UTC, Monday through Friday, excluding Chinese public holidays. All other hours are off-peak, including weekends and Chinese public holidays in full."
 zh = "空闲时段价格为高峰时段价格的一半。北京时间周一至周五（不含中国法定节假日）9:00 - 12:00、14:00 - 18:00 为高峰时段；其余时段，包括周末及中国法定节假日全天均为空闲时段。"
 
+# StepFun serves DeepSeek V4.1 Flash on the same peak hours as DeepSeek's own API. Its
+# pricing details page states the windows, weekdays, and Chinese holiday exclusion, and gives
+# the peak rates at twice the off-peak ones. models.dev recorded the model on 2026-12-24 at
+# 17:43Z, the earliest date this rule is known from, so it applies from then.
+[[schedule]]
+provider = "stepfun-ai"
+models = '^deepseek-v4\.1-flash$'
+valid_from = "2026-12-24T17:43:01Z"
+peak_multiplier = 2.0
+peak_hours_utc = [["01:00", "04:00"], ["06:00", "10:00"]]
+weekdays_only = true
+holidays = "cn"
+source = "https://platform.stepfun.ai/docs/en/guides/pricing/details.md"
+note = """
+StepFun's pricing details page gives deepseek-v4.1-flash off-peak prices of $0.15 input,
+$0.003 cache hit, and $0.60 output, and peak prices of $0.30, $0.006, and $1.20. Peak hours
+are Monday to Friday, 01:00-04:00 and 06:00-10:00 UTC, excluding Chinese public holidays."""
+
 # Mainland China public holidays (days off), local dates in UTC+8. Weekend make-up
 # workdays are not listed: DeepSeek treats all weekends as off-peak.
 [holidays.cn]

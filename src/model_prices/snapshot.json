@@ -57316,6 +57316,21 @@
    }
   },
   "stepfun-ai": {
+   "deepseek-v4.1-flash": {
+    "standard": [
+     {
+      "rates": {
+       "cache_read": 0.003,
+       "input": 0.15,
+       "output": 0.6,
+       "source": "https://github.com/sst/models.dev/commit/1cbfb3d573e9",
+       "valid_from": "2026-12-24T17:43:01Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "step-1-32k": {
     "standard": [
      {
@@ -63626,6 +63641,26 @@
     },
     "valid_from": "2026-08-16T16:00:00Z",
     "weekdays_only": true
+   },
+   {
+    "holidays": "cn",
+    "models": "^deepseek-v4\\.1-flash$",
+    "note": "StepFun's pricing details page gives deepseek-v4.1-flash off-peak prices of $0.15 input,\n$0.003 cache hit, and $0.60 output, and peak prices of $0.30, $0.006, and $1.20. Peak hours\nare Monday to Friday, 01:00-04:00 and 06:00-10:00 UTC, excluding Chinese public holidays.",
+    "peak_hours_utc": [
+     [
+      "01:00",
+      "04:00"
+     ],
+     [
+      "06:00",
+      "10:00"
+     ]
+    ],
+    "peak_multiplier": 2.0,
+    "provider": "stepfun-ai",
+    "source": "https://platform.stepfun.ai/docs/en/guides/pricing/details.md",
+    "valid_from": "2026-12-24T17:43:01Z",
+    "weekdays_only": true
    }
   ]
  },
@@ -63928,5 +63963,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-24T17:54:40Z"
+ "updated_at": "2026-12-24T17:59:09Z"
 }
