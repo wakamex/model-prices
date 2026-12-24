@@ -3,8 +3,8 @@ name: Update prices
 # Daily: record prices from official pages for models models.dev lacks, such as Cursor's,
 # and rebuild price history from models.dev. A changed models.dev provider whose prices all
 # match its official pricing page, or that has no official page to check against, goes
-# straight to main; one that fails its check is held in the update-prices pull request, which a
-# later run that holds nothing closes. Every run, and every push
+# straight to main; one that fails its check is held out of main and named in the run's summary
+# until a fix lands. Every run, and every push
 # that changes the data, publishes the compiled snapshot to the data branch, where
 # model_prices.refresh() fetches it.
 
@@ -81,6 +81,9 @@ jobs:
           done
           echo "HELD=$held" >> "$GITHUB_ENV"
           if [ -n "$held" ]; then
+            echo "Held after failing the official check:$held" >> "$GITHUB_STEP_SUMMARY"
+          fi
+          if [ -n "$held" ]; then
             git checkout -- data/prices.json src/model_prices/snapshot.json
             uv --no-config run --locked model-prices update "$RUNNER_TEMP/models.dev" --hold $held
           fi
@@ -88,33 +91,6 @@ jobs:
             git commit -am "Update prices from models.dev and the pricing pages"
             git push origin main
           fi
-
-      - name: Open or update the pull request for held providers
-        if: github.event_name != 'push' && env.HELD != ''
-        run: |
-          open="$(gh pr list --head update-prices --state open --json number --jq '.[].number')"
-          if [ -n "$open" ]; then
-            # Keep corrections added to the pull request. The generated files are rebuilt
-            # below, so take main's copies when the merge conflicts on them.
-            git switch -C update-prices origin/update-prices
-            git merge --no-edit origin/main || {
-              git checkout origin/main -- data/prices.json src/model_prices/snapshot.json
-              git commit --no-edit
-            }
-          else
-            git switch -C update-prices
-          fi
-          uv --no-config run --locked model-prices update "$RUNNER_TEMP/models.dev"
-          git add -A
-          git diff --cached --quiet || git commit -m "Update prices from models.dev"
-          if [ -n "$open" ]; then
-            git push origin update-prices
-          else
-            # No open pull request, so the branch holds nothing worth keeping.
-            git push --force origin update-prices
-            gh pr create --fill --body "Rebuilt from models.dev. Held after failing their official check:${HELD}. Fix each failure with a correction, or with a models.dev pull request when models.dev is wrong. Check each changed model's valid_from against the provider's announcement and add a correction when models.dev recorded the change late."
-          fi
-          git switch main
 
       - name: Close the held providers' pull request once nothing is held
         if: github.event_name != 'push' && env.HELD == ''
