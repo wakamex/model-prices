@@ -24,8 +24,6 @@ concurrency:
   group: prices
   cancel-in-progress: false
 
-# Opening the pull request needs the repository setting that allows GitHub Actions to
-# create pull requests.
 jobs:
   update:
     runs-on: ubuntu-24.04
