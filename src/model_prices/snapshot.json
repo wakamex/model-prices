@@ -3999,6 +3999,65 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:45Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.04,
+       "cache_read_explicit": 0.02,
+       "cache_write": 0.25,
+       "input": 0.2,
+       "output": 1.6,
+       "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+       "tiers": [
+        {
+         "above": 32000,
+         "cache_read": 0.06,
+         "cache_read_explicit": 0.03,
+         "cache_write": 0.375,
+         "input": 0.3,
+         "output": 2.4
+        },
+        {
+         "above": 128000,
+         "cache_read": 0.12,
+         "cache_read_explicit": 0.06,
+         "cache_write": 0.75,
+         "input": 0.6,
+         "output": 4.8
+        }
+       ],
+       "valid_from": "2026-10-09T18:18:19Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.04,
+       "cache_read_explicit": 0.02,
+       "cache_write": 0.25,
+       "input": 0.2,
+       "output": 1.6,
+       "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+       "tiers": [
+        {
+         "above": 32000,
+         "cache_read": 0.06,
+         "cache_read_explicit": 0.03,
+         "cache_write": 0.375,
+         "input": 0.3,
+         "output": 2.4
+        },
+        {
+         "above": 128000,
+         "cache_read": 0.12,
+         "cache_read_explicit": 0.06,
+         "cache_write": 0.75,
+         "input": 0.6,
+         "output": 4.8
+        }
+       ],
+       "valid_from": "2026-12-25T06:49:16Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-25T06:49:16Z"
      }
     ],
     "thinking": [
@@ -4236,6 +4295,65 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:45Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.04,
+       "cache_read_explicit": 0.02,
+       "cache_write": 0.25,
+       "input": 0.2,
+       "output": 1.6,
+       "source": "https://www.alibabacloud.com/help/en/model-studio/model-pricing",
+       "tiers": [
+        {
+         "above": 32000,
+         "cache_read": 0.06,
+         "cache_read_explicit": 0.03,
+         "cache_write": 0.375,
+         "input": 0.3,
+         "output": 2.4
+        },
+        {
+         "above": 128000,
+         "cache_read": 0.12,
+         "cache_read_explicit": 0.06,
+         "cache_write": 0.75,
+         "input": 0.6,
+         "output": 4.8
+        }
+       ],
+       "valid_from": "2026-10-09T18:18:19Z",
+       "valid_from_basis": "documented"
+      },
+      "recorded": {
+       "cache_read": 0.04,
+       "cache_read_explicit": 0.02,
+       "cache_write": 0.25,
+       "input": 0.2,
+       "output": 1.6,
+       "source": "https://docs.modelstudio.console.alibabacloud.com/en/model-studio/model-pricing.md",
+       "tiers": [
+        {
+         "above": 32000,
+         "cache_read": 0.06,
+         "cache_read_explicit": 0.03,
+         "cache_write": 0.375,
+         "input": 0.3,
+         "output": 2.4
+        },
+        {
+         "above": 128000,
+         "cache_read": 0.12,
+         "cache_read_explicit": 0.06,
+         "cache_write": 0.75,
+         "input": 0.6,
+         "output": 4.8
+        }
+       ],
+       "valid_from": "2026-12-25T06:49:16Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-25T06:49:16Z"
      }
     ]
    },
@@ -63963,5 +64081,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-24T17:59:09Z"
+ "updated_at": "2026-12-25T06:53:45Z"
 }
