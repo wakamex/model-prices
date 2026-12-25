@@ -72,9 +72,7 @@
    "glm-4.6v-flash": "glm-4.6v-flashx"
   }
  },
- "held": {
-  "stepfun-ai": "2026-12-24T06:35:36Z"
- },
+ "held": {},
  "links": {
   "anthropic": {
    "claude-3-5-haiku-latest": "claude-3-5-haiku-20241022",
@@ -6310,7 +6308,7 @@
      "valid_from": "2026-12-01T00:00:00Z"
     },
     {
-     "commit": "af7abdf8de8a",
+     "commit": "cfbcd039ff74",
      "rates": {
       "cache_read": 0.2,
       "cache_write": 5.0,
@@ -17768,8 +17766,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "fc1cb8de9d4a231289da178385823708ded07cd3",
- "source_committed_at": "2026-12-24T17:53:10Z",
+ "source_commit": "cfbcd039ff74cbb93ce7e54229181bef7009b9d0",
+ "source_committed_at": "2026-12-25T17:27:08Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
