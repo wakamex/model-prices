@@ -9071,6 +9071,21 @@
      },
      "valid_from": "2026-12-21T17:14:14Z"
     }
+   ],
+   "kimi-k3.2-flash": [
+    {
+     "commit": "a25af4cc6e99",
+     "rates": {
+      "cache_read": 0.006,
+      "cache_write": 0.3,
+      "input": 0.3,
+      "output": 1.2,
+      "tools": {
+       "web_search": 5.0
+      }
+     },
+     "valid_from": "2026-12-28T14:06:33Z"
+    }
    ]
   },
   "nova": {
@@ -17555,6 +17570,13 @@
      "5m": 4
     },
     "input": 4
+   },
+   "kimi-k3.2-flash": {
+    "cache_write": {
+     "1h": 0.6,
+     "5m": 0.3
+    },
+    "input": 0.3
    }
   },
   "openai": {
@@ -17766,8 +17788,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "cfbcd039ff74cbb93ce7e54229181bef7009b9d0",
- "source_committed_at": "2026-12-25T17:27:08Z",
+ "source_commit": "a25af4cc6e99ac477cc0f08bd15fa9da721ee338",
+ "source_committed_at": "2026-12-28T14:06:33Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
