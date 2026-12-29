@@ -113,8 +113,8 @@
   }
  ],
  "models_dev": {
-  "commit": "a25af4cc6e99ac477cc0f08bd15fa9da721ee338",
-  "committed_at": "2026-12-28T14:06:33Z",
+  "commit": "21c01268f4f7855b37fe31fe1765a98a4abb1a27",
+  "committed_at": "2026-12-29T17:38:05Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -57975,6 +57975,21 @@
      }
     ]
    },
+   "hy-decision-v0.1-flash": {
+    "standard": [
+     {
+      "rates": {
+       "cache_write_1h_multiple": 2.0,
+       "input": 0.044832,
+       "output": 0.0,
+       "source": "https://github.com/sst/models.dev/commit/21c01268f4f7",
+       "valid_from": "2026-12-29T17:38:05Z",
+       "valid_from_basis": "models.dev commit"
+      },
+      "start": null
+     }
+    ]
+   },
    "hy-mt2-lite": {
     "standard": [
      {
@@ -64094,5 +64109,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-28T14:08:50Z"
+ "updated_at": "2026-12-29T17:41:14Z"
 }
