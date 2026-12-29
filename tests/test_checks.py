@@ -443,6 +443,26 @@ class CheckTests(unittest.TestCase):
             ("deepseek-v4-1-flash", "deepseek-v4-pro-preview"))})
         self.assertNotIn(9.9, {item.yuan for item in found.values()})
 
+    def test_volcengine_cache_write_tiers_give_base_prices_once(self):
+        # Kimi-K3.2-Flash's cache-write tiers, 缓存写入（5min）and 缓存写入（1h）, each repeat its
+        # input, cache hit and output prices; the write fee is in a column the parser does not read.
+        # The rows follow this fixture's column order, which the parser reads by title.
+        page = json.loads(PAGES["volcengine"])
+        rows = ("|Kimi\\-K3.2\\-Flash |缓存写入（5min） |<br>2.00<br> |<br>\\-<br> |<br>2.00 元/M token<br> |"
+                "<br>0.04<br> |<br>\\-<br> |<br>8.00<br> |\n"
+                "||缓存写入（1h） |<br>2.00<br> |<br>\\-<br> |<br>4.00 元/M token<br> |"
+                "<br>0.04<br> |<br>\\-<br> |<br>8.00<br> |\n")
+        marker = "|---|---|---|---|---|---|---|---|\n"
+        page["Result"]["MDContent"] = page["Result"]["MDContent"].replace(marker, marker + rows, 1)
+        found = [(item.model, item.field, item.yuan) for item in
+                 checks.parse_volcengine(json.dumps(page), TODAY, PAGES.__getitem__)]
+
+        # The row's base prices are read once each, under the family's name as the page gives it.
+        kimi = sorted(item for item in found if item[0].lower().startswith("kimi"))
+        self.assertEqual(kimi, [("Kimi-K3-2-Flash", "cache_read", 0.04),
+                                ("Kimi-K3-2-Flash", "input", 2.0),
+                                ("Kimi-K3-2-Flash", "output", 8.0)])
+
     def test_a_yuan_price_matches_within_rounding_of_its_conversion(self):
         # models.dev lists doubao-seed-2-0-pro-260215's 16 yuan output as $2.37494, as the
         # conversion gives it; 17 yuan is a changed price.

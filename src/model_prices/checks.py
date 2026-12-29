@@ -1584,7 +1584,10 @@ def parse_volcengine(page: str, today: datetime, get: Callable[[str], str]) -> l
     such as doubao-seed-2-0-pro-260215, which Ark's model list gives; "正式版" (generally
     available) is the -ga id. An
     "输入长度 (32, 128]" row is the tier above 32K input tokens. Peak and off-peak rows,
-    and superseded "调整前价格" rows, are left out.
+    and superseded "调整前价格" rows, are left out. A model's cache-write tier rows, such as
+    "缓存写入（5min）" and "缓存写入（1h）", repeat its base input, cache hit and output prices
+    with the write fee in another column, which is not read; the first such row gives the
+    base prices, and the rest are left out.
     """
     try:
         markdown = json.loads(page)["Result"]["MDContent"]
@@ -1592,10 +1595,16 @@ def parse_volcengine(page: str, today: datetime, get: Callable[[str], str]) -> l
         raise ValueError("volcengine: no pricing document; the page format changed") from None
     ids = volcengine_ids(get(VOLCENGINE_MODELS))
     found = []
+    cache_tiered: set[str] = set()
     for name, condition, prices in ark_rows(markdown, "在线推理（常规）", "volcengine",
                                             VOLCENGINE_COLUMNS):
         if "调整前" in name or condition in {"空闲时段", "高峰时段"}:
             continue
+        if condition.startswith("缓存写入"):
+            if name in cache_tiered:
+                continue
+            cache_tiered.add(name)
+            condition = "-"
         family = name.split()[0].replace(".", "-").replace("正式版", "-ga").replace(
             "预览版", "-preview")
         tier = re.fullmatch(r"输入长度 ([\[(])(\d+), (\d+)\]", condition)
