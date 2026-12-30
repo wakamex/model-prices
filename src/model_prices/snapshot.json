@@ -19757,6 +19757,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.25,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.1,
+         "input": 0.5
+        },
+        "image": {
+         "cache_read": 0.05,
+         "input": 0.25
+        },
+        "text": {
+         "cache_read": 0.05,
+         "input": 0.25,
+         "output": 1.5
+        },
+        "video": {
+         "cache_read": 0.05,
+         "input": 0.25
+        }
+       },
+       "output": 1.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "flex": [
@@ -19821,6 +19854,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.25,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.1,
+         "input": 0.5
+        },
+        "image": {
+         "cache_read": 0.05,
+         "input": 0.25
+        },
+        "text": {
+         "cache_read": 0.05,
+         "input": 0.25,
+         "output": 1.5
+        },
+        "video": {
+         "cache_read": 0.05,
+         "input": 0.25
+        }
+       },
+       "output": 1.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "priority": [
@@ -19885,6 +19951,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.09,
+       "input": 0.9,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.18,
+         "input": 1.8
+        },
+        "image": {
+         "cache_read": 0.09,
+         "input": 0.9
+        },
+        "text": {
+         "cache_read": 0.09,
+         "input": 0.9,
+         "output": 5.4
+        },
+        "video": {
+         "cache_read": 0.09,
+         "input": 0.9
+        }
+       },
+       "output": 5.4,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -20025,6 +20124,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.5,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.1,
+         "input": 1.0
+        },
+        "image": {
+         "cache_read": 0.05,
+         "input": 0.5
+        },
+        "text": {
+         "cache_read": 0.05,
+         "input": 0.5,
+         "output": 3.0
+        },
+        "video": {
+         "cache_read": 0.05,
+         "input": 0.5
+        }
+       },
+       "output": 3.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -20079,6 +20211,29 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-15T22:57:01Z"
+     },
+     {
+      "rates": {
+       "input": 1.0,
+       "modalities": {
+        "image": {
+         "input": 1.0,
+         "output": 60.0
+        },
+        "text": {
+         "input": 1.0,
+         "output": 6.0
+        }
+       },
+       "output": 60.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -20180,6 +20335,29 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-15T22:57:01Z"
+     },
+     {
+      "rates": {
+       "input": 2.0,
+       "modalities": {
+        "image": {
+         "input": 2.0,
+         "output": 120.0
+        },
+        "text": {
+         "input": 2.0,
+         "output": 12.0
+        }
+       },
+       "output": 120.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -20618,6 +20796,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.125,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.025,
+         "input": 0.25
+        },
+        "image": {
+         "cache_read": 0.0125,
+         "input": 0.125
+        },
+        "text": {
+         "cache_read": 0.0125,
+         "input": 0.125,
+         "output": 0.75
+        },
+        "video": {
+         "cache_read": 0.0125,
+         "input": 0.125
+        }
+       },
+       "output": 0.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "flex": [
@@ -20682,6 +20893,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0125,
+       "input": 0.125,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.025,
+         "input": 0.25
+        },
+        "image": {
+         "cache_read": 0.0125,
+         "input": 0.125
+        },
+        "text": {
+         "cache_read": 0.0125,
+         "input": 0.125,
+         "output": 0.75
+        },
+        "video": {
+         "cache_read": 0.0125,
+         "input": 0.125
+        }
+       },
+       "output": 0.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "priority": [
@@ -20746,6 +20990,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.045,
+       "input": 0.45,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.09,
+         "input": 0.9
+        },
+        "image": {
+         "cache_read": 0.045,
+         "input": 0.45
+        },
+        "text": {
+         "cache_read": 0.045,
+         "input": 0.45,
+         "output": 2.7
+        },
+        "video": {
+         "cache_read": 0.045,
+         "input": 0.45
+        }
+       },
+       "output": 2.7,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -20857,6 +21134,39 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.025,
+       "input": 0.25,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.05,
+         "input": 0.5
+        },
+        "image": {
+         "cache_read": 0.025,
+         "input": 0.25
+        },
+        "text": {
+         "cache_read": 0.025,
+         "input": 0.25,
+         "output": 1.5
+        },
+        "video": {
+         "cache_read": 0.025,
+         "input": 0.25
+        }
+       },
+       "output": 1.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -21266,6 +21576,35 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -21438,6 +21777,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 1.0,
+       "output": 6.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 2.0,
+         "output": 9.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "flex": [
@@ -21488,6 +21849,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 1.0,
+       "output": 6.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 2.0,
+         "output": 9.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "priority": [
@@ -21538,6 +21921,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.36,
+       "input": 3.6,
+       "output": 21.6,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.72,
+         "input": 7.2,
+         "output": 32.4
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -21606,6 +22011,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 2.0,
+       "output": 12.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 4.0,
+         "output": 18.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -21680,6 +22107,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 1.0,
+       "output": 6.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 2.0,
+         "output": 9.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "flex": [
@@ -21730,6 +22179,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 1.0,
+       "output": 6.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 2.0,
+         "output": 9.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "priority": [
@@ -21780,6 +22251,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.36,
+       "input": 3.6,
+       "output": 21.6,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.72,
+         "input": 7.2,
+         "output": 32.4
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -21848,6 +22341,28 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
+       "input": 2.0,
+       "output": 12.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tiers": [
+        {
+         "above": 200000,
+         "cache_read": 0.4,
+         "input": 4.0,
+         "output": 18.0
+        }
+       ],
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -22060,6 +22575,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.015,
+       "input": 0.15,
+       "output": 1.25,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "flex": [
@@ -22094,6 +22623,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.02,
+       "input": 0.15,
+       "output": 1.25,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "priority": [
@@ -22128,6 +22671,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.05,
+       "input": 0.54,
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ],
     "standard": [
@@ -22172,6 +22729,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.03,
+       "input": 0.3,
+       "output": 2.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -22345,6 +22916,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.0375,
+       "input": 0.375,
+       "output": 1.875,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.075,
        "input": 0.75,
        "output": 3.75,
@@ -22393,6 +22978,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.0375,
+       "input": 0.375,
+       "output": 1.875,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.075,
        "input": 0.75,
        "output": 3.75,
@@ -22438,6 +23037,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.135,
+       "input": 1.35,
+       "output": 6.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -22535,6 +23148,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -22764,6 +23391,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.0375,
+       "input": 0.375,
+       "output": 1.875,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.075,
        "input": 0.75,
        "output": 3.75,
@@ -22812,6 +23453,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.0375,
+       "input": 0.375,
+       "output": 1.875,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.075,
        "input": 0.75,
        "output": 3.75,
@@ -22857,6 +23512,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.135,
+       "input": 1.35,
+       "output": 6.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -22915,6 +23584,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -23351,6 +24034,35 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -23449,6 +24161,35 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -23817,6 +24558,20 @@
      {
       "rates": {
        "cache_read": 0.1,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
        "cache_write": 0.0,
        "input": 2.0,
        "output": 10.0,
@@ -23894,6 +24649,20 @@
        "valid_from_basis": "scheduled"
       },
       "start": "2026-12-01T00:00:00Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.1,
+       "input": 2.0,
+       "output": 10.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -23979,6 +24748,20 @@
      {
       "rates": {
        "cache_read": 0.36,
+       "input": 7.2,
+       "output": 36.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.36,
        "cache_write": 9.0,
        "input": 7.2,
        "output": 36.0,
@@ -24060,6 +24843,20 @@
      {
       "rates": {
        "cache_read": 0.2,
+       "input": 4.0,
+       "output": 20.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.2,
        "cache_write": 5.0,
        "input": 4.0,
        "output": 20.0,
@@ -24111,6 +24908,20 @@
      {
       "rates": {
        "cache_read": 0.0375,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
        "cache_write": 0.0,
        "input": 0.75,
        "output": 3.75,
@@ -24152,6 +24963,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -24201,6 +25026,20 @@
      {
       "rates": {
        "cache_read": 0.135,
+       "input": 2.7,
+       "output": 13.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.135,
        "cache_write": 3.375,
        "input": 2.7,
        "output": 13.5,
@@ -24242,6 +25081,20 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T18:46:07Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -24383,6 +25236,35 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-03T20:51:46Z"
+     },
+     {
+      "rates": {
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "input": 1.0
+        },
+        "text": {
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -24477,6 +25359,20 @@
      {
       "rates": {
        "cache_read": 0.075,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
        "cache_write": 0.0,
        "input": 1.5,
        "output": 7.5,
@@ -24532,6 +25428,20 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -24595,6 +25505,20 @@
      {
       "rates": {
        "cache_read": 0.27,
+       "input": 5.4,
+       "output": 27.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.27,
        "cache_write": 6.75,
        "input": 5.4,
        "output": 27.0,
@@ -24650,6 +25574,20 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-11-18T22:06:46Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.15,
+       "input": 3.0,
+       "output": 15.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -25393,6 +26331,20 @@
      {
       "rates": {
        "cache_read": 0.0375,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
        "cache_write": 0.9375,
        "input": 0.75,
        "output": 3.75,
@@ -25448,6 +26400,20 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-18T17:28:05Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "input": 0.75,
+       "output": 3.75,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -25511,6 +26477,20 @@
      {
       "rates": {
        "cache_read": 0.135,
+       "input": 2.7,
+       "output": 13.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.135,
        "cache_write": 3.375,
        "input": 2.7,
        "output": 13.5,
@@ -25566,6 +26546,20 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-18T17:28:05Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.075,
+       "input": 1.5,
+       "output": 7.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -25687,6 +26681,40 @@
        "valid_from_basis": "models.dev commit"
       },
       "start": "2026-12-17T14:26:44Z"
+     },
+     {
+      "rates": {
+       "cache_read": 0.0375,
+       "input": 0.75,
+       "modalities": {
+        "audio": {
+         "cache_read": 0.15,
+         "input": 3.0,
+         "output": 12.0
+        },
+        "image": {
+         "cache_read": 0.05,
+         "input": 1.0
+        },
+        "text": {
+         "cache_read": 0.0375,
+         "input": 0.75,
+         "output": 4.5
+        },
+        "video": {
+         "cache_read": 0.05,
+         "input": 1.0
+        }
+       },
+       "output": 4.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      }
     ]
    },
@@ -26778,6 +27806,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.05,
+       "input": 0.5,
+       "output": 2.5,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.1,
        "input": 1.0,
        "output": 5.0,
@@ -26833,6 +27875,20 @@
      },
      {
       "rates": {
+       "cache_read": 0.1,
+       "input": 1.0,
+       "output": 5.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
+     },
+     {
+      "rates": {
        "cache_read": 0.2,
        "input": 2.0,
        "output": 10.0,
@@ -26884,6 +27940,19 @@
        "valid_from_basis": "first observed"
       },
       "start": "2026-11-12T05:14:49Z"
+     },
+     {
+      "rates": {
+       "input": 1.0,
+       "output": 5.0,
+       "source": "https://ai.google.dev/gemini-api/docs/pricing.md.txt",
+       "tools": {
+        "web_search": 14.0
+       },
+       "valid_from": "2026-12-30T05:56:19Z",
+       "valid_from_basis": "first observed"
+      },
+      "start": "2026-12-30T05:56:19Z"
      },
      {
       "rates": {
@@ -64109,5 +65178,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-29T17:41:14Z"
+ "updated_at": "2026-12-30T06:01:48Z"
 }
