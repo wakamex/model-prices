@@ -113,8 +113,8 @@
   }
  ],
  "models_dev": {
-  "commit": "21c01268f4f7855b37fe31fe1765a98a4abb1a27",
-  "committed_at": "2026-12-29T17:38:05Z",
+  "commit": "81bda1951fcb668d4b6daa2f48ce2e71d0a21e10",
+  "committed_at": "2026-12-31T16:26:08Z",
   "source": "https://github.com/sst/models.dev"
  },
  "plans": [
@@ -65119,6 +65119,7 @@
    "step-2-16k": "removed"
   },
   "tencent-tokenhub": {
+   "hy3": "deprecated",
    "hy3-preview": "removed",
    "hy4-preview": "removed"
   },
@@ -65178,5 +65179,5 @@
    "mimo-v2.5-pro-ultraspeed": "removed"
   }
  },
- "updated_at": "2026-12-30T06:01:48Z"
+ "updated_at": "2026-12-31T16:29:28Z"
 }

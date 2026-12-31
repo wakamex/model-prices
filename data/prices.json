@@ -17798,8 +17798,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "21c01268f4f7855b37fe31fe1765a98a4abb1a27",
- "source_committed_at": "2026-12-29T17:38:05Z",
+ "source_commit": "81bda1951fcb668d4b6daa2f48ce2e71d0a21e10",
+ "source_committed_at": "2026-12-31T16:26:08Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -18063,6 +18063,7 @@
    "step-2-16k": "removed"
   },
   "tencent-tokenhub": {
+   "hy3": "deprecated",
    "hy3-preview": "removed",
    "hy4-preview": "removed"
   },
