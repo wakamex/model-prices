@@ -17798,8 +17798,8 @@
  },
  "schema_version": 1,
  "source": "https://github.com/sst/models.dev",
- "source_commit": "81bda1951fcb668d4b6daa2f48ce2e71d0a21e10",
- "source_committed_at": "2026-12-31T16:26:08Z",
+ "source_commit": "dd109b26617345845afa1289c3cfe961f0edd8b6",
+ "source_committed_at": "2026-12-31T16:30:44Z",
  "status": {
   "ai21": {
    "jamba-large": "removed",
@@ -17987,9 +17987,9 @@
    "kimi-k2-thinking-turbo": "removed",
    "kimi-k2-turbo-preview": "removed",
    "kimi-k2.5": "removed",
-   "kimi-k2.6": "deprecated",
-   "kimi-k2.7-code": "deprecated",
-   "kimi-k2.7-code-highspeed": "deprecated"
+   "kimi-k2.6": "removed",
+   "kimi-k2.7-code": "removed",
+   "kimi-k2.7-code-highspeed": "removed"
   },
   "openai": {
    "chatgpt-image-latest": "removed",
